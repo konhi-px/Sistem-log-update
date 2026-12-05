@@ -410,7 +410,7 @@
     color: var(--text-muted);
   }
 
-  /* ROADMAP 4 CARDS (DISESUAIKAN DENGAN UPDATE TERBARU) */
+  /* ROADMAP 4 CARDS */
   .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -758,6 +758,20 @@
         <p>Pencatatan pencapaian (milestone) ekstrem secara otomatis di SISTEM LOG yang memberikan efek pasif permanen sekaligus membuka jalur prasyarat menuju Unique World Job seperti HERO, SAINT, maupun RAJA IBLIS.</p>
       </article>
 
+      <!-- DATA PROTECTION (FINAL: LOCAL AUTO-SAVE & CHECKSUM SAVE CODE) -->
+      <article class="log-entry highlight-new" data-pillar="data">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-new">BARU · FINAL</span>
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Data Protection</span>
+          </div>
+          <span class="pill pill-state ready">● ARSITEKTUR LOKAL SIAP</span>
+        </div>
+        <h3>Dual-Slot Auto-Save Lokal &amp; Ekspor/Impor Kode Save Ber-Checksum</h3>
+        <p>Penyimpanan lokal ringan berbasis browser (tanpa registrasi akun) dengan slot cadangan otomatis (Primary &amp; Backup), penjaga batas nilai (Sanitizer) untuk mencegah error tampilan status, serta fitur salin/tempel Kode Save ber-checksum agar pemain tetap bisa memindahkan saldo Koin Gold 1:1, Skill, Artefak, dan Gelar lintas perangkat.</p>
+      </article>
+
       <!-- 4 RENCANA INTI SEBELUMNYA -->
       <article class="log-entry" data-pillar="features">
         <div class="log-meta">
@@ -805,19 +819,6 @@
         </div>
         <h3>Optimalisasi Sistem In-Game, Alur TOKO &amp; Performa Inti</h3>
         <p>Penyempurnaan menyeluruh pada mekanisme in-game, responsivitas transaksi TOKO, dan kestabilan sistem utama agar pengalaman bermain berjalan semakin mulus.</p>
-      </article>
-
-      <!-- DATA PROTECTION -->
-      <article class="log-entry" data-pillar="data">
-        <div class="log-meta">
-          <div class="log-tags">
-            <span class="pill pill-ver">UPCOMING</span>
-            <span class="pill pill-cat">Data Protection</span>
-          </div>
-          <span class="pill pill-state ready">● STANDAR KEAMANAN DATA</span>
-        </div>
-        <h3>Proteksi Progres Karakter, Aset Koin Gold 1:1 &amp; Validasi Save</h3>
-        <p>Pengamanan penyimpanan progres pemain agar saldo Koin Gold, koleksi Skill, hasil Appraisal/Fusi Artefak, serta catatan Gelar dan Unique World Job tetap sinkron dan terlindungi saat perpindahan patch.</p>
       </article>
 
       <div class="empty-filter" id="empty-filter">
@@ -882,10 +883,10 @@
           <span class="card-tag">PILLAR 04</span>
         </div>
         <h3>Data Protection</h3>
-        <p>Perlindungan menyeluruh pada penyimpanan progres pemain, aset langka, dan catatan pencapaian.</p>
+        <p>Penyimpanan progres lokal anti-ribet dengan cadangan otomatis dan fitur pindah perangkat lewat Kode Save.</p>
         <ul class="pillar-list">
-          <li>Keamanan saldo Koin Gold 1:1, Artefak &amp; koleksi Skill</li>
-          <li>Validasi save Gelar (Title) &amp; status Unique World Job</li>
+          <li>Dual-Slot Auto-Save lokal (Primary &amp; Backup) + Sanitizer nilai status</li>
+          <li>Ekspor/Impor Kode Save ber-checksum untuk pindah HP/PC tanpa akun</li>
         </ul>
         <button type="button" class="pillar-jump" onclick="jumpToPillar('data')">Lihat Log Pilar 04 →</button>
       </div>
@@ -978,4 +979,4 @@
 </script>
 
 </body>
-  </html>
+            </html>
