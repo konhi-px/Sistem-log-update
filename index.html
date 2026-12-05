@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SISTEM - ALTA | Log Perubahan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #080406;
+      color: #d4d4d8;
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background-color: #11080b;
+      border: 1px solid #7f1d32;
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 0 24px rgba(159, 18, 57, 0.22);
+      height: fit-content;
+    }
+
+    .intro {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #a1a1aa;
+      margin-bottom: 18px;
+    }
+
+    .version-card {
+      background-color: #160b0f;
+      border: 1px solid #4c1322;
+      border-radius: 10px;
+      padding: 16px 14px;
+    }
+
+    .version-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .version-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .version-num {
+      color: #5ce1e6;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .badge-latest {
+      background-color: #11424d;
+      color: #5ce1e6;
+      border: 1px solid #1e6b7b;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .version-date {
+      color: #71717a;
+      font-size: 12px;
+    }
+
+    .version-title {
+      color: #f3d999;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tag {
+      flex-shrink: 0;
+      width: 48px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 0;
+      border-radius: 4px;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-baru {
+      background-color: #133e2b;
+      color: #4ade80;
+      border: 1px solid #1f6344;
+    }
+
+    .tag-ubah {
+      background-color: #331952;
+      color: #c084fc;
+      border: 1px solid #522882;
+    }
+
+    .log-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #d4d4d8;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="intro">Catatan perubahan SISTEM - ALTA. Yang terbaru ada di paling atas.</p>
+
+    <section class="version-card">
+      <div class="version-header">
+        <div class="version-left">
+          <span class="version-num">v1.9</span>
+          <span class="badge-latest">TERBARU</span>
+        </div>
+        <span class="version-date">5 Des 2026</span>
+      </div>
+
+      <h1 class="version-title">Update Endgame: Pasif Unique Job, Upgrade Kristal &amp; Medan Menara</h1>
+
+      <div class="log-list">
+        <div class="log-item">
+          <span class="tag tag-baru">BARU</span>
+          <p class="log-text">Pasif &amp; Skill Eksklusif Unique Job: Hero (Cahaya Penakluk &amp; Tebasan Pahlawan), Saint (Berkah Keabadian &amp; Penghakiman Suci), dan Raja Iblis (Otoritas Kegelapan &amp; Gerhana Kehancuran) kini memiliki kemampuan khusus otomatis saat dibangkitkan.</p>
+        </div>
+
+        <div class="log-item">
+          <span class="tag tag-baru">BARU</span>
+          <p class="log-text">Upgrade Level Skill (Lv.1–Lv.5): Gunakan Kristal Skill kembar dan Gold untuk menaikkan level skill (+15% efek &amp; -5% biaya MP per level). Kristal berlebih dapat dilebur menjadi +75 Gold.</p>
+        </div>
+
+        <div class="log-item">
+          <span class="tag tag-baru">BARU</span>
+          <p class="log-text">Efek Medan Menara &amp; Elemental Break (Lantai 41+): Zona Hampa Oksigen, Distorsi Elemen, dan Tekanan Abyss kini aktif di lantai tinggi. Gunakan Potion Oksigen Prima, Pelapis Elemen, atau item Fusi untuk menangkal penalti dan memicu Elemental Break (+40% damage).</p>
+        </div>
+
+        <div class="log-item">
+          <span class="tag tag-ubah">UBAH</span>
+          <p class="log-text">Filter Inventaris &amp; Navigasi Mobile: Penambahan kategori filter tas (Semua, Equip, Alkimia, Kristal) serta penyesuaian tata letak 6 tombol menu bawah agar seluruh label tab tampil utuh di layar ponsel.</p>
+        </div>
+
+        <div class="log-item">
+          <span class="tag tag-ubah">UBAH</span>
+          <p class="log-text">Kompatibilitas Save ALTA2: Data progres dari v1.8 otomatis dimuat dan disesuaikan ke struktur v1.9 tanpa menghapus karakter maupun item yang sudah dimiliki.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
