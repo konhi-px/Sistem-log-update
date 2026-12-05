@@ -3,31 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | Serah-Terima Audit & Blueprint v1.9</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>SISTEM - ALTA | Update Log & Blueprint v1.9-REV2</title>
   <style>
     :root {
-      --bg-base: #06070b;
-      --bg-surface: #10121b;
-      --bg-elevated: #171a26;
-      --bg-code: #090b10;
-      --border-subtle: rgba(255, 255, 255, 0.15);
-      --border-crimson: rgba(251, 113, 133, 0.48);
-      --border-cyan: rgba(56, 189, 248, 0.48);
-      --border-emerald: rgba(52, 211, 153, 0.48);
-      --border-amber: rgba(251, 191, 36, 0.52);
-      --text-primary: #ffffff;
-      --text-body: #f1f5f9;
-      --text-label: #dbeafe;
-      --accent-crimson: #fda4af;
-      --accent-cyan: #7dd3fc;
-      --accent-gold: #fde047;
-      --accent-emerald: #6ee7b7;
-      --accent-violet: #d8b4fe;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-alt: #172033;
+      --border: #26334d;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
     }
 
     * {
@@ -36,1717 +30,384 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 40%);
-      color: var(--text-body);
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding: 16px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
     }
 
-    .wrapper {
-      max-width: 880px;
+    .container {
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    /* Hero Header */
-    .hero {
-      background: linear-gradient(145deg, #16111c, #0f131f);
-      border: 1px solid var(--border-amber);
-      border-radius: 20px;
+    header {
+      background: linear-gradient(145deg, var(--panel), var(--panel-alt));
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 22px 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-crimson), var(--accent-cyan));
-    }
-
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(251, 191, 36, 0.18);
-      border: 1px solid var(--border-amber);
-      color: var(--accent-gold);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .sys-tag {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
+      margin-bottom: 10px;
     }
 
-    .date-tag {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-label);
-    }
-
-    .hero-title {
-      font-size: clamp(20px, 4.5vw, 26px);
+    h1 {
+      font-size: 1.55rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      margin-bottom: 8px;
-      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
     }
 
-    .hero-desc {
-      font-size: 14px;
-      color: var(--text-body);
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 14px;
-    }
-
-    .blueprint-notice {
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid var(--border-amber);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13px;
-      color: var(--text-primary);
-      margin-bottom: 16px;
-    }
-
-    .blueprint-notice strong {
-      color: var(--accent-gold);
     }
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
     }
 
-    .meta-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-    }
-
-    .meta-pill span {
+    .meta-item span {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--accent-cyan);
+      color: var(--muted);
+      font-size: 0.75rem;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      letter-spacing: 0.05em;
     }
 
-    .meta-pill strong {
-      color: var(--text-primary);
-      font-weight: 700;
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
-    /* Sticky Module Navigation */
-    .nav-strip {
-      position: sticky;
-      top: 10px;
-      z-index: 50;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 8px;
-      margin-bottom: 18px;
-      background: rgba(12, 14, 22, 0.96);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      scrollbar-width: none;
+      padding: 20px;
+      margin-bottom: 18px;
     }
 
-    .nav-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-strip a {
-      flex-shrink: 0;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.2s ease;
-    }
-
-    .nav-strip a.nav-handover {
-      color: var(--accent-gold);
-      border-color: var(--border-amber);
-      background: rgba(251, 191, 36, 0.16);
-    }
-
-    .nav-strip a.nav-hotfix {
-      color: var(--accent-emerald);
-      border-color: var(--border-emerald);
-      background: rgba(52, 211, 153, 0.14);
-    }
-
-    .nav-strip a:hover,
-    .nav-strip a:focus {
-      color: var(--accent-cyan);
-      border-color: var(--border-cyan);
-      background: rgba(56, 189, 248, 0.15);
-    }
-
-    /* Module Cards */
-    .module-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-      scroll-margin-top: 68px;
-    }
-
-    .module-card.handover-highlight {
-      border: 1.5px solid var(--border-amber);
-      background: linear-gradient(165deg, #1b1712, #10131e);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
-    }
-
-    .module-card.audit-highlight {
-      border-color: var(--border-cyan);
-      background: linear-gradient(160deg, #111924, #10121b);
-    }
-
-    .module-card.patch-highlight {
-      border-color: var(--border-emerald);
-      background: linear-gradient(160deg, #101f1d, #111420);
-    }
-
-    .module-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
+    h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .module-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .mod-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-crimson);
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid var(--border-crimson);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .mod-num.audit-num {
-      color: var(--accent-gold);
-      background: rgba(251, 191, 36, 0.18);
-      border-color: var(--border-amber);
-    }
-
-    .mod-num.cyan-num {
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--border-cyan);
-    }
-
-    .mod-num.patch-num {
-      color: var(--accent-emerald);
-      background: rgba(52, 211, 153, 0.18);
-      border-color: var(--border-emerald);
-    }
-
-    .module-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .tag-audit {
-      background: rgba(251, 191, 36, 0.18);
-      color: var(--accent-gold);
-      border: 1px solid var(--border-amber);
-    }
-
-    .tag-high {
-      background: rgba(244, 63, 94, 0.22);
-      color: var(--accent-crimson);
-      border: 1px solid var(--border-crimson);
-    }
-
-    .tag-med {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--accent-cyan);
-      border: 1px solid var(--border-cyan);
-    }
-
-    .tag-baru {
-      background: rgba(52, 211, 153, 0.18);
-      color: var(--accent-emerald);
-      border: 1px solid var(--border-emerald);
-    }
-
-    .tag-buff {
-      background: rgba(52, 211, 153, 0.2);
-      color: var(--accent-emerald);
-      border: 1px solid var(--border-emerald);
-    }
-
-    .tag-nerf {
-      background: rgba(244, 63, 94, 0.2);
-      color: var(--accent-crimson);
-      border: 1px solid var(--border-crimson);
-    }
-
-    .tag-ubah {
-      background: rgba(192, 132, 252, 0.2);
-      color: var(--accent-violet);
-      border: 1px solid rgba(216, 180, 254, 0.45);
-    }
-
-    .tag-inti {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--accent-cyan);
-      border: 1px solid var(--border-cyan);
-    }
-
-    .sub-heading {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin: 16px 0 8px;
-    }
-
-    .spec-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 13.5px;
-      color: var(--text-body);
-    }
-
-    .spec-list li {
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .spec-list li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--accent-cyan);
-      font-weight: bold;
-    }
-
-    .spec-list strong {
-      color: var(--text-primary);
-    }
-
-    code.inline {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-cyan);
-      padding: 1px 6px;
-      border-radius: 5px;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-
-    /* Handover Specific Styling */
-    .handover-block {
-      background: #0b0d14;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
-    }
-
-    .handover-block-title {
-      display: flex;
+      justify-content: space-between;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      font-size: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
-    }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 8px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 13px;
-      color: var(--text-body);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-
-    .check-item:hover {
-      border-color: var(--border-cyan);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .check-item input[type="checkbox"] {
-      accent-color: #34d399;
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .check-item.checked {
-      border-color: var(--border-emerald);
-      background: rgba(52, 211, 153, 0.1);
-    }
-
-    .check-item.checked span {
-      text-decoration: line-through;
-      color: var(--accent-emerald);
-    }
-
-    .priority-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .priority-box {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 13px;
-    }
-
-    .priority-box.high {
-      border-left: 3px solid var(--accent-crimson);
-    }
-
-    .priority-box.med {
-      border-left: 3px solid var(--accent-cyan);
-    }
-
-    .priority-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .priority-head strong {
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-
-    .test-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--text-body);
-    }
-
-    .test-steps li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-    }
-
-    .test-num {
-      flex-shrink: 0;
-      width: 21px;
-      height: 21px;
+      padding: 3px 9px;
       border-radius: 6px;
-      background: rgba(251, 191, 36, 0.18);
-      border: 1px solid var(--border-amber);
-      color: var(--accent-gold);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-
-    .release-lock {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid var(--border-crimson);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .release-lock strong {
-      color: var(--accent-crimson);
-    }
-
-    .signoff-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-label);
-    }
-
-    .signoff-bar strong {
-      color: var(--accent-gold);
-    }
-
-    /* Audit Grid */
-    .audit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .audit-item {
-      background: #0b0d14;
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 10px;
-      padding: 11px 13px;
-    }
-
-    .audit-item-head {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      margin-bottom: 4px;
-    }
-
-    .audit-item p {
-      font-size: 13px;
-      color: var(--text-body);
-    }
-
-    /* Balance Split Grid */
-    .balance-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .balance-card {
-      background: #0b0d14;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .balance-card.buff-box {
-      border-left: 3px solid var(--accent-emerald);
-    }
-
-    .balance-card.nerf-box {
-      border-left: 3px solid var(--accent-crimson);
-    }
-
-    .balance-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .balance-head strong {
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-
-    .stat-shift {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-body);
-      padding: 7px 9px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 7px;
-      margin-bottom: 6px;
-    }
-
-    .stat-shift:last-child {
-      margin-bottom: 0;
-    }
-
-    .val-old {
-      color: var(--text-label);
-      text-decoration: line-through;
-      opacity: 0.85;
-    }
-
-    .val-new-buff {
-      color: var(--accent-emerald);
-      font-weight: 700;
-    }
-
-    .val-new-nerf {
-      color: var(--accent-crimson);
-      font-weight: 700;
-    }
-
-    /* Section Divider */
-    .section-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 24px 0 16px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-gold);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
     }
 
-    .section-divider::before,
-    .section-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-subtle);
+    .badge-live {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
-    /* Responsive Tables */
+    .badge-patch {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-hold {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .badge-locked {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
     .table-wrap {
-      width: 100%;
       overflow-x: auto;
-      margin-top: 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      background: #0b0d14;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 580px;
-      font-size: 13.5px;
+      font-size: 0.88rem;
     }
 
-    th {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-primary);
-      font-weight: 700;
+    th, td {
       text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    td {
-      padding: 11px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-body);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
 
-    td strong {
-      color: var(--text-primary);
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.02);
     }
 
     tr:last-child td {
       border-bottom: none;
     }
 
-    .job-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
     }
 
-    .job-hero {
-      background: rgba(251, 191, 36, 0.18);
-      color: var(--accent-gold);
-      border: 1px solid rgba(253, 224, 71, 0.45);
-    }
-
-    .job-saint {
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--accent-cyan);
-      border: 1px solid var(--border-cyan);
-    }
-
-    .job-demon {
-      background: rgba(244, 63, 94, 0.2);
-      color: var(--accent-crimson);
-      border: 1px solid var(--border-crimson);
-    }
-
-    /* Pipeline Steps */
-    .pipeline {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .step-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
+    ul.clean-list li {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      color: var(--text-body);
-    }
-
-    .step-row strong {
-      color: var(--text-primary);
-    }
-
-    .step-idx {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid var(--border-cyan);
-      color: var(--accent-cyan);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-
-    /* Code Container + Copy Button */
-    .code-card {
-      margin-top: 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-code);
-    }
-
-    .code-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .code-lang {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-label);
-      font-weight: 600;
-    }
-
-    .copy-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid var(--border-cyan);
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(56, 189, 248, 0.28);
-    }
-
-    .copy-btn.copied {
-      color: var(--accent-emerald);
-      border-color: var(--border-emerald);
-      background: rgba(52, 211, 153, 0.2);
-    }
-
-    pre {
       padding: 12px 14px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.55;
-      color: #f8fafc;
     }
 
-    /* In-Game Log Preview Box */
-    .ingame-log-list {
-      display: flex;
-      flex-direction: column;
+    ul.clean-list li strong {
+      color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #cbd5e1;
+    }
+
+    .fix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
 
-    .ingame-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
+    .fix-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      color: var(--text-body);
+      padding: 12px;
+      font-size: 0.87rem;
     }
 
-    .ingame-item strong {
-      color: var(--text-primary);
+    .fix-card .num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
     }
 
-    .footer {
+    footer {
       text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
       margin-top: 24px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-label);
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <!-- HERO HEADER -->
-    <header class="hero">
-      <div class="status-bar">
-        <span class="live-badge">🟡 DRAF REVIEW INTERNAL • ALTA v1.9</span>
-        <span class="date-tag">5 Des 2026</span>
-      </div>
-      <h1 class="hero-title">ALTA v1.9 | Draf Serah-Terima Audit &amp; Blueprint Teknis</h1>
-      <p class="hero-desc">Dokumen serah-terima resmi dari Tim Audit / Admin Dev kepada Core Dev (Dev Inti) untuk pemeriksaan sistem, validasi kode, pengujian keamanan data pemain, dan persetujuan masuk tahap beta testing.</p>
-
-      <div class="blueprint-notice">
-        <strong>PERINGATAN STATUS RILIS:</strong> Dokumen ini belum merupakan persetujuan rilis final. Build live game utama tetap berada di <strong>v1.8</strong> sampai implementasi <strong>Blueprint v1.9</strong> dinyatakan lolos pengujian Dev Inti dan beta testing.
-      </div>
-
+  <div class="container">
+    <header>
+      <div class="sys-tag">ALTA UPDATE CENTER • LOG RESMI SISTEM</div>
+      <h1>SISTEM - ALTA | Changelog &amp; Blueprint v1.9-REV2</h1>
+      <p class="subtitle">Dokumentasi pembaruan sistem, penyelarasan arsitektur runtime, dan status modul pengembangan dunia ALTA.</p>
       <div class="meta-grid">
-        <div class="meta-pill">
-          <span>Tujuan</span>
-          <strong>Core Dev / Dev Inti</strong>
+        <div class="meta-item">
+          <span>Versi Dokumen</span>
+          <strong>v1.9-REV2 (Revisi Terselaras)</strong>
         </div>
-        <div class="meta-pill">
-          <span>Status</span>
-          <strong>🟡 DRAF REVIEW INTERNAL</strong>
+        <div class="meta-item">
+          <span>Baseline Canon</span>
+          <strong>Build Live v1.8</strong>
         </div>
-        <div class="meta-pill">
-          <span>Build Live</span>
-          <strong>v1.8</strong>
+        <div class="meta-item">
+          <span>Skema Penyimpanan</span>
+          <strong>SISTEM_ALTA_CANON_V6 (v19)</strong>
         </div>
-        <div class="meta-pill">
-          <span>Blueprint / Balance</span>
-          <strong>v1.9 / Patch v1.9.1</strong>
+        <div class="meta-item">
+          <span>Status Log</span>
+          <strong>Aktif &amp; Terverifikasi Runtime</strong>
         </div>
       </div>
     </header>
 
-    <!-- STICKY NAVIGATION -->
-    <nav class="nav-strip" aria-label="Navigasi Modul ALTA">
-      <a href="#serah-terima" class="nav-handover">★ Serah-Terima Audit</a>
-      <a href="#audit-admin">Ringkasan Audit</a>
-      <a href="#patch-191" class="nav-hotfix">Balance v1.9.1</a>
-      <a href="#modul-1">1. Unique Job</a>
-      <a href="#modul-2">2. Skill Lv.1–5</a>
-      <a href="#modul-3">3. Elemental &amp; Medan</a>
-      <a href="#modul-4">4. Regen &amp; UI</a>
-      <a href="#modul-5">5. Combat Pipeline</a>
-      <a href="#modul-6">6. Save Migration</a>
-      <a href="#modul-7">7. Draft Changelog</a>
-    </nav>
-
-    <!-- FITUR SERAH TERIMA DARI TIM AUDIT -->
-    <section id="serah-terima" class="module-card handover-highlight">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num audit-num">SERAH-TERIMA AUDIT</span>
-          <h2 class="module-title">Draf Serah-Terima Audit Admin Dev → Dev Inti</h2>
-        </div>
-        <span class="tag tag-audit">MENUNGGU PEMERIKSAAN</span>
-      </div>
-
-      <!-- 1. Tujuan Review -->
-      <div class="handover-block">
-        <div class="handover-block-title">
-          <span>1. Tujuan Review</span>
-        </div>
-        <p style="font-size: 13.5px; color: var(--text-body); margin-bottom: 6px;">
-          Blueprint <strong>v1.9</strong> diserahkan kepada seluruh <strong>Dev Inti</strong> untuk dilakukan pemeriksaan menyeluruh terhadap rancangan sistem, validasi kode, keamanan data pemain, keseimbangan gameplay, dan kesiapan implementasi.
-        </p>
-        <p style="font-size: 13px; color: var(--accent-gold); font-weight: 600;">
-          Dokumen ini belum merupakan persetujuan rilis final.
-        </p>
-      </div>
-
-      <!-- 2. Modul yang Wajib Dicek Dev Inti -->
-      <div class="handover-block">
-        <div class="handover-block-title">
-          <span>2. Modul yang Wajib Dicek Dev Inti</span>
-          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-cyan);" id="check-counter">0 / 9 Dicek</span>
-        </div>
-        <div class="checklist-grid" id="dev-checklist">
-          <label class="check-item"><input type="checkbox" data-check="m1" /><span>Unique Job: HERO, SAINT, DEMON_LORD</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m2" /><span>Skill Upgrade Lv.1–5 dan perhitungan scaling</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m3" /><span>Elemental Break dan anti-multiplier ganda</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m4" /><span>HP Regen, MP Regen, serta validasi fase</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m5" /><span>Combat Pipeline dan trigger pasif Saint</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m6" /><span>Save Migration ALTA1/ALTA2 ke schemaVersion 19</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m7" /><span>UI Mobile, navigasi 6 tab, dan filter inventaris</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m8" /><span>Balance v1.9.1</span></label>
-          <label class="check-item"><input type="checkbox" data-check="m9" /><span>Draft changelog game utama</span></label>
-        </div>
-      </div>
-
-      <!-- 3. Temuan Audit Awal -->
-      <div class="handover-block">
-        <div class="handover-block-title">
-          <span>3. Temuan Audit Awal</span>
-        </div>
-        <div class="priority-grid">
-          <div class="priority-box high">
-            <div class="priority-head">
-              <strong>Prioritas Tinggi</strong>
-              <span class="tag tag-high">KRITIS</span>
-            </div>
-            <ul class="spec-list">
-              <li>Pastikan backup save benar-benar berhasil sebelum migrasi. Jika penyimpanan backup gagal, migrasi sebaiknya dibatalkan, bukan tetap diteruskan.</li>
-              <li>Verifikasi proses migrasi tidak menimpa save asli ketika validasi gagal.</li>
-              <li>Uji seluruh jalur HP berubah agar trigger Saint tidak berulang atau terlewat.</li>
-              <li>Pastikan Elemental Break tidak dihitung dua kali oleh skill dan combat pipeline.</li>
-            </ul>
-          </div>
-
-          <div class="priority-box med">
-            <div class="priority-head">
-              <strong>Prioritas Menengah</strong>
-              <span class="tag tag-med">VERIFIKASI</span>
-            </div>
-            <ul class="spec-list">
-              <li>Periksa konsistensi formula skill, pembulatan, cooldown, dan batas minimum.</li>
-              <li>Uji regen saat pergantian fase, HP penuh, timer tidak valid, dan jeda permainan.</li>
-              <li>Uji tombol salin kode dengan fallback apabila Clipboard API tidak tersedia.</li>
-              <li>Periksa UI di layar mobile dan desktop.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Permintaan Pengujian Dev Inti -->
-      <div class="handover-block">
-        <div class="handover-block-title">
-          <span>4. Permintaan Pengujian Dev Inti</span>
-        </div>
-        <ol class="test-steps">
-          <li><span class="test-num">1</span><span>Static code review seluruh modul.</span></li>
-          <li><span class="test-num">2</span><span>Pengujian integrasi antar-modul.</span></li>
-          <li><span class="test-num">3</span><span>Pengujian save lama, save rusak, dan migrasi berulang.</span></li>
-          <li><span class="test-num">4</span><span>Pengujian combat serta balance ketiga Unique Job.</span></li>
-          <li><span class="test-num">5</span><span>Pengujian UI dan fungsi interaktif.</span></li>
-          <li><span class="test-num">6</span><span>Dokumentasi bug, hasil pengujian, serta status perbaikan.</span></li>
-          <li><span class="test-num">7</span><span>Konfirmasi apakah blueprint siap masuk tahap beta testing.</span></li>
-        </ol>
-      </div>
-
-      <!-- 5. Keputusan Rilis -->
-      <div class="release-lock">
-        <strong>5. Keputusan Rilis:</strong> Blueprint v1.9 belum boleh dianggap sebagai fitur live sampai implementasi selesai, hasil pengujian Dev Inti dinyatakan lolos, dan beta testing memberikan persetujuan. Changelog rilis game utama hanya boleh dipublikasikan setelah fitur benar-benar terpasang dan tervalidasi.
-      </div>
-
-      <div class="signoff-bar">
-        <span>Diterbitkan oleh: <strong>Admin Dev / Tim Audit ALTA</strong></span>
-        <span>Status akhir: <strong>Menunggu pemeriksaan Dev Inti</strong></span>
-      </div>
-    </section>
-
-    <!-- RINGKASAN REVISI AUDIT ADMIN DEV -->
-    <section id="audit-admin" class="module-card audit-highlight">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num cyan-num">REVISI AUDIT</span>
-          <h2 class="module-title">Penyesuaian Teknis yang Sudah Diterapkan di Blueprint v1.9</h2>
-        </div>
-        <span class="tag tag-inti">TERINTEGRASI</span>
-      </div>
-
-      <div class="audit-grid">
-        <div class="audit-item">
-          <div class="audit-item-head">1. COMBAT PIPELINE</div>
-          <p>Trigger pasif <strong>Saint</strong> dipantau lewat fungsi terpusat <code class="inline">applyHpChange()</code> setiap kali HP berubah, dikunci maksimal <code class="inline">1x/battle</code>, dan dilarang aktif di luar fase <code class="inline">IN_BATTLE</code>.</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">2. ELEMENTAL BREAK</div>
-          <p>Bonus damage <code class="inline">+40%</code> hanya dihitung satu kali lewat satu sumber kalkulasi <code class="inline">resolveElementalDamage()</code> tanpa menumpuk perkalian <em>weakness</em> ganda.</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">3. SKILL UPGRADE (LV.1–5)</div>
-          <p>Aturan skala eksplisit untuk <em>Damage/Healing</em>, <em>Status Effect</em>, <em>Durasi Skill</em>, <em>Summon/Skill Khusus</em>, serta pembulatan pasti (<code class="inline">Math.floor</code>).</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">4. HP REGEN</div>
-          <p>Validasi timer regen non-negatif (<code class="inline">Math.max(0, t)</code>), penguncian batas atas <code class="inline">Max HP</code>, dan pemblokiran regen saat fase terlarang (<code class="inline">IN_BATTLE</code> / <code class="inline">DEFEAT</code> / <code class="inline">PAUSED</code>).</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">5. SAVE MIGRATION (STRICT BACKUP)</div>
-          <p>Backup mentah (<code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>) wajib sukses tersimpan sebelum migrasi; jika gagal, migrasi dibatalkan total dan progres lama tetap utuh.</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">6. JOB BALANCING</div>
-          <p>Rebalance angka <code class="inline">HERO</code>, <code class="inline">SAINT</code>, dan <code class="inline">DEMON_LORD</code> agar punya identitas eksklusif dan <em>trade-off</em> jelas tanpa satu pilihan mutlak terbaik.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PATCH BALANCE v1.9.1 -->
-    <section id="patch-191" class="module-card patch-highlight">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num patch-num">BALANCE v1.9.1</span>
-          <h2 class="module-title">Penyesuaian Regenerasi Vital &amp; Batas Segel Menara</h2>
-        </div>
-        <span class="tag tag-ubah">REVISI ANGKA</span>
-      </div>
-
-      <div class="balance-grid">
-        <div class="balance-card buff-box">
-          <div class="balance-head">
-            <strong>Regenerasi Alami HP &amp; MP</strong>
-            <span class="tag tag-buff">BUFF ↑</span>
-          </div>
-          <div class="stat-shift">
-            <span>HP Regen</span>
-            <span><span class="val-old">1 / 40s</span> → <span class="val-new-buff">1 / 25s (+60%)</span></span>
-          </div>
-          <div class="stat-shift">
-            <span>MP Regen</span>
-            <span><span class="val-old">0.2 / s</span> → <span class="val-new-buff">0.3 / s (+50%)</span></span>
-          </div>
-        </div>
-
-        <div class="balance-card nerf-box">
-          <div class="balance-head">
-            <strong>Batas Toleransi Segel Menara</strong>
-            <span class="tag tag-nerf">NERF ↓</span>
-          </div>
-          <div class="stat-shift">
-            <span>Syarat Buka Segel</span>
-            <span><span class="val-old">50% Max HP</span> → <span class="val-new-nerf">30% Max HP</span></span>
-          </div>
-          <div class="stat-shift">
-            <span>Contoh (92 Max HP)</span>
-            <span><span class="val-old">46 HP</span> → <span class="val-new-nerf">28 HP</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider">SPESIFIKASI TEKNIS TERAUDIT • BLUEPRINT v1.9</div>
-
-    <!-- MODUL 1: JOB BALANCING -->
-    <section id="modul-1" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 01</span>
-          <h2 class="module-title">Rebalance Unique World Job (Hero, Saint, Raja Iblis)</h2>
-        </div>
-        <span class="tag tag-audit">REVISI BALANCE</span>
-      </div>
-
-      <ul class="spec-list">
-        <li><strong>Prinsip Keseimbangan:</strong> Tidak ada satu Unique Job yang menjadi pilihan mutlak terbaik di semua situasi. Setiap jalur memiliki keunggulan spesifik sekaligus celah/biaya yang menjaga relevansi item Alkimia, Fusi, dan strategi lantai Menara.</li>
-        <li><strong>Slot Skill Eksklusif:</strong> Menempati <strong>1 slot khusus permanen</strong> di panel Arena (tidak memakan slot skill drop monster, tidak dapat dilepas/dijual/dilebur, dan dikunci pada <code class="inline">Lv.1</code>).</li>
-      </ul>
-
+    <!-- BAGIAN 1: MATRIKS MODUL -->
+    <section>
+      <h2>
+        <span>I. Status Modul Sistem v1.9-REV2</span>
+        <span class="badge badge-patch">Penyelarasan Aktif</span>
+      </h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width: 18%;">Unique Job</th>
-              <th style="width: 41%;">Pasif Mutlak (Teraudit)</th>
-              <th style="width: 41%;">Skill Eksklusif &amp; Peran</th>
+              <th>Modul</th>
+              <th>Cakupan Sistem</th>
+              <th>Status</th>
+              <th>Keterangan Teknis</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="job-badge job-hero">HERO</span><br /><small style="color: var(--accent-cyan);">Boss Slayer</small></td>
-              <td>
-                <strong>Cahaya Penakluk:</strong><br />
-                • <code class="inline">+25%</code> Total Damage ke <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code>.<br />
-                • Mengurangi efek penalti Medan Menara sebesar <code class="inline">50%</code> (agar Potion &amp; item Fusi tetap relevan).
-              </td>
-              <td>
-                <strong>Tebasan Pahlawan</strong> (<code class="inline">job_hero_slash</code>)<br />
-                • Biaya: <code class="inline">45 MP</code> | Cooldown: <code class="inline">3 giliran</code><br />
-                • Efek: <code class="inline">240% ATK</code> + adopsi elemen kelemahan target. Unggul di Boss, namun tetap butuh sustain eksternal.
-              </td>
+              <td><strong>MOD-01</strong></td>
+              <td>Sanitasi Data &amp; Struktur Runtime</td>
+              <td><span class="badge badge-patch">Siap Patch</span></td>
+              <td>Selaras dengan <code>worldState</code>, 8 elemen <code>ELEMENT_ORDER</code>, dan key Job aktual.</td>
             </tr>
             <tr>
-              <td><span class="job-badge job-saint">SAINT</span><br /><small style="color: var(--accent-cyan);">Sustain &amp; Anchor</small></td>
-              <td>
-                <strong>Berkah Keabadian:</strong><br />
-                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+45%</code>.<br />
-                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP turun ke <code class="inline">1%–25% Max HP</code> di fase <code class="inline">IN_BATTLE</code>, pulih <code class="inline">35% Max HP</code>.
-              </td>
-              <td>
-                <strong>Penghakiman Suci</strong> (<code class="inline">job_saint_judgment</code>)<br />
-                • Biaya: <code class="inline">55 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">190% Max(ATK, MATK)</code> + pulih <code class="inline">15% Max HP</code> pemain. Survivability tertinggi, namun DPS lebih lambat.
-              </td>
+              <td><strong>MOD-02</strong></td>
+              <td>Tingkat Level Skill (Lv. 1–5)</td>
+              <td><span class="badge badge-locked">Ditahan</span></td>
+              <td>Mempertahankan hukum canon skill statis tanpa level.</td>
             </tr>
             <tr>
-              <td><span class="job-badge job-demon">RAJA IBLIS</span><br /><code class="inline">DEMON_LORD</code></td>
-              <td>
-                <strong>Otoritas Kegelapan:</strong><br />
-                • <strong>Lifesteal:</strong> Pulih HP <code class="inline">12%</code> &amp; MP <code class="inline">4%</code> dari <em>final damage</em>.<br />
-                • <strong>Trade-off Risiko:</strong> Menerima <code class="inline">+10%</code> damage dari musuh.<br />
-                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+12%</code>.
-              </td>
-              <td>
-                <strong>Gerhana Kehancuran</strong> (<code class="inline">job_demon_eclipse</code>)<br />
-                • Biaya: <code class="inline">65 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">275% Max(ATK, MATK)</code> + tembus <code class="inline">25% DEF</code>. Burst &amp; farming tinggi, tetapi rentan tumbang jika terkena burst/stun.
-              </td>
+              <td><strong>MOD-03</strong></td>
+              <td>Kalkulasi Elemen &amp; Elemental Break</td>
+              <td><span class="badge badge-hold">Menunggu Keputusan</span></td>
+              <td>Kalkulasi tunggal dikunci pada <code>getElementMultiplier()</code>; efek lanjutan menunggu ketetapan.</td>
+            </tr>
+            <tr>
+              <td><strong>MOD-04</strong></td>
+              <td>Vitalitas, Regenerasi &amp; Segel Menara</td>
+              <td><span class="badge badge-hold">Menunggu Keputusan</span></td>
+              <td>Baseline dikoreksi ke MP <code>+0.1/s</code> &amp; HP <code>+1/40s</code>; usulan penyesuaian menunggu ketetapan.</td>
+            </tr>
+            <tr>
+              <td><strong>MOD-05</strong></td>
+              <td>Sentralisasi <code>applyHpChange()</code> &amp; Pasif Saint</td>
+              <td><span class="badge badge-patch">Siap Patch</span></td>
+              <td>Terikat ke <code>worldState.activeBattle</code> dan <code>b.rescueUsed</code> (1x per pertempuran).</td>
+            </tr>
+            <tr>
+              <td><strong>MOD-06</strong></td>
+              <td>Inventaris &amp; Peleburan Kristal Skill</td>
+              <td><span class="badge badge-locked">Ditahan</span></td>
+              <td>Modul ekspansi ditangguhkan di luar paket rilis v1.9.</td>
+            </tr>
+            <tr>
+              <td><strong>PATCH-RT</strong></td>
+              <td>Stabilitas Runtime &amp; Migrasi Save</td>
+              <td><span class="badge badge-patch">Siap Patch</span></td>
+              <td>Mencakup strict backup, 7 perbaikan logika tempur/UI, dan fallback salin mobile.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- MODUL 2: SKILL UPGRADE -->
-    <section id="modul-2" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 02</span>
-          <h2 class="module-title">Aturan Lengkap Skill Upgrade (Lv.1–Lv.5) &amp; Pembulatan</h2>
-        </div>
-        <span class="tag tag-audit">REVISI SCALING</span>
-      </div>
+    <!-- BAGIAN 2: HUKUM CANON AKTIF -->
+    <section>
+      <h2>
+        <span>II. Parameter Canon Aktif</span>
+        <span class="badge badge-live">Canon Live v1.8</span>
+      </h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Regenerasi Vitalitas &amp; Oksigen Real-Time:</strong> Pemulihan HP alami berjalan pada <code>+1 HP / 40 detik</code> (<code>char.hpAccumMs</code>), sedangkan pemulihan MP dasar berjalan pada <code>+0.1 MP / detik</code> dan meningkat menjadi <code>+0.15 MP / detik</code> dengan pasif <em>Pernapasan Mana Oksigen</em>.
+        </li>
+        <li>
+          <strong>Sumber Tunggal 8 Elemen Murni:</strong> Validasi elemen menggunakan <code>ELEMENT_ORDER</code> (<em>Api, Air, Tanah, Angin, Petir, Es, Cahaya, Gelap</em>) dengan satu fungsi pengali tunggal <code>getElementMultiplier()</code>: <code>1.5x</code> (unggul), <code>2.0x</code> (Resonansi Elemen), <code>1.0x</code> (netral), dan <code>0.75x</code> (lemah/sesama elemen).
+        </li>
+        <li>
+          <strong>Struktur Skill &amp; Kasta MP:</strong> Seluruh skill bersifat statis tanpa level dengan biaya MP tetap: <em>Skill</em> (<code>15–25 MP</code>), <em>Unique Skill</em> (<code>45–65 MP</code>), dan <em>Ultimate Skill</em> (<code>90–130 MP</code>).
+        </li>
+        <li>
+          <strong>Unique World Job &amp; Menara 100 Lantai:</strong> Tiga Job tunggal dunia menggunakan identifikasi <code>Hero</code>, <code>Saint</code>, dan <code>Raja Iblis</code>. Setiap lantai Menara terdiri dari <code>35 gelombang</code> dengan hukum Medan Zona aktif.
+        </li>
+      </ul>
+    </section>
 
-      <ul class="spec-list">
-        <li><strong>Material &amp; Biaya Gold:</strong> Membutuhkan <code class="inline">1 Kristal Skill</code> (<code class="inline">crystal.skillId === skill.id</code>) + Gold <code class="inline">250 × targetLevel</code> (<code class="inline">Lv.2</code>: 500G, <code class="inline">Lv.3</code>: 750G, <code class="inline">Lv.4</code>: 1.000G, <code class="inline">Lv.5</code>: 1.250G). Kristal berlebih dapat dilebur menjadi <code class="inline">+75 Gold</code>.</li>
-        <li><strong>Aturan Pembulatan Pasti:</strong> Seluruh hasil kalkulasi <em>Damage</em>, <em>Healing</em>, <em>Shield</em>, dan stat <em>Summon</em> dibulatkan ke bawah dengan <code class="inline">Math.floor(val)</code> (minimum <code class="inline">1</code>). Biaya MP menggunakan <code class="inline">Math.max(1, Math.floor(mpCost))</code>. Peluang status dibulatkan 2 desimal (<code class="inline">Math.round(rate * 100) / 100</code>) dan dibatasi maksimal <code class="inline">1.0</code> (<code class="inline">100%</code>).</li>
+    <!-- BAGIAN 3: RINCIAN PATCH RUNTIME -->
+    <section>
+      <h2>
+        <span>III. Rincian Perbaikan Runtime &amp; Keamanan Data</span>
+        <span class="badge badge-patch">Paket v1.9-REV2</span>
+      </h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Protokol Migrasi Save &amp; Strict Backup-Abort:</strong> Pembuatan cadangan <code>ALTA_SAVE_BACKUP_PRE_V19</code> saat transisi ke <code>schemaVersion: 19</code> bersifat idempoten. Jika penyimpanan cadangan gagal dan belum ada backup pra-v19 yang valid, migrasi dibatalkan secara aman tanpa mengubah save utama.
+        </li>
+        <li>
+          <strong>Sentralisasi Mutasi HP Tempur:</strong> Seluruh pengurangan dan pemulihan HP selama pertempuran aktif (<code>worldState.activeBattle</code>) disatukan melalui <code>applyHpChange()</code> agar pemicu pasif <em>Penyelamatan Mutlak Saint</em> berjalan akurat satu kali per pertempuran.
+        </li>
+        <li>
+          <strong>Kompatibilitas Salin Kode Cadangan Mobile:</strong> Ekspor kode cadangan <code>ALTA2:</code> dilengkapi fungsi <code>copyTextWithFallback()</code> agar tetap berfungsi optimal pada browser perangkat seluler.
+        </li>
       </ul>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 24%;">Kategori Scaling</th>
-              <th style="width: 44%;">Rumus &amp; Aturan Lv.1 – Lv.5</th>
-              <th style="width: 32%;">Hasil per Level &amp; Pembulatan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Damage &amp; Healing</strong></td>
-              <td><code class="inline">BaseVal × (1 + 0.15 × (Lvl - 1))</code></td>
-              <td><code class="inline">100% / 115% / 130% / 145% / 160%</code><br />Dibulatkan <code class="inline">Math.floor()</code> (min <code class="inline">1</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>2. Efek Status</strong><br /><small style="color: var(--accent-cyan);">(Buff / Debuff / DoT)</small></td>
-              <td>Potensi efek: <code class="inline">BasePotency × (1 + 0.10 × (Lvl - 1))</code><br />Peluang aktif: <code class="inline">min(100%, BaseChance + 3% × (Lvl - 1))</code></td>
-              <td>Potensi: <code class="inline">100% / 110% / 120% / 130% / 140%</code><br />Chance naik <code class="inline">+3%</code> per level (cap <code class="inline">100%</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>3. Durasi Skill</strong></td>
-              <td>Skill instan tetap <code class="inline">0 giliran</code>. Skill berdurasi (<code class="inline">BaseTurns &gt;= 1</code>) mendapat <code class="inline">+1 giliran</code> hanya pada <code class="inline">Lv.3</code> dan <code class="inline">Lv.5</code>.</td>
-              <td><code class="inline">Lv.1–2: Base</code><br /><code class="inline">Lv.3–4: Base + 1</code><br /><code class="inline">Lv.5: Base + 2</code></td>
-            </tr>
-            <tr>
-              <td><strong>4. Summon &amp; Skill Khusus</strong></td>
-              <td>• <strong>Summon:</strong> Stat warisan naik <code class="inline">+15%/lvl</code> (<code class="inline">Math.floor</code>) &amp; durasi <code class="inline">+1 giliran</code> di <code class="inline">Lv.5</code>.<br />• <strong>Skill Eksklusif Job &amp; Utility:</strong> Skill Job terkunci di <code class="inline">Lv.1</code>; skill utility mendapat <code class="inline">-1 CD</code> hanya di <code class="inline">Lv.5</code> (min CD <code class="inline">1</code>).</td>
-              <td>Mencegah loop <em>cooldown</em> 0 giliran maupun <em>over-scaling</em> pada skill eksklusif Job.</td>
-            </tr>
-            <tr>
-              <td><strong>5. Efisiensi Biaya MP</strong></td>
-              <td><code class="inline">max(1, floor(BaseMP × (1 - 0.05 × (Lvl - 1))))</code></td>
-              <td><code class="inline">100% / 95% / 90% / 85% / 80%</code><br />Selalu bulat ke bawah, minimal <code class="inline">1 MP</code>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MODUL 3: ELEMENTAL BREAK & MEDAN MENARA -->
-    <section id="modul-3" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 03</span>
-          <h2 class="module-title">Elemental Break (Single Source) &amp; Efek Medan Menara</h2>
+      <div class="fix-grid">
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #01</span>
+          Reset otomatis debuff <code>b.enemyDebuffs</code> (<em>Retak Elemen</em>) di dalam <code>handleMonsterDefeated()</code> saat berpindah gelombang.
         </div>
-        <span class="tag tag-audit">REVISI ELEMENTAL</span>
-      </div>
-
-      <h3 class="sub-heading">Aturan Anti-Perkalian Ganda Elemental Break</h3>
-      <ul class="spec-list">
-        <li><strong>Satu Sumber Kalkulasi (<code class="inline">resolveElementalDamage</code>):</strong> Seluruh pengali elemen dan kelemahan dihitung di dalam <strong>satu fungsi tunggal</strong> pada tahap kalkulasi damage. Fungsi skill <strong>dilarang</strong> mengalikan <em>weakness</em> secara terpisah sebelum masuk ke pipeline combat.</li>
-        <li><strong>Penerapan Tunggal (+40% Sekali Saja):</strong> Setiap aksi serangan memiliki penanda <code class="inline">elementalBreakApplied = false</code>. Jika <code class="inline">attackElement === enemy.weakness</code> dan <code class="inline">!elementalBreakApplied</code>, sistem menetapkan <code class="inline">elementalMultiplier = 1.40</code> (menggantikan pengali weakness standar agar tidak terjadi tumpukan <code class="inline">1.5 × 1.4</code>), menunda giliran musuh <code class="inline">25%</code>, dan mengunci <code class="inline">elementalBreakApplied = true</code>.</li>
-        <li><strong>Durasi Pelapis Elemen:</strong> Awal aktif <code class="inline">10 giliran</code>; berkurang <code class="inline">-1</code> <strong>hanya saat pemain mengeksekusi aksi serang/skill</strong> dan reset ke <code class="inline">null</code> saat mencapai <code class="inline">0</code>.</li>
-      </ul>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 17%;">Lantai</th>
-              <th style="width: 23%;">Nama Medan</th>
-              <th style="width: 30%;">Efek Negatif Medan</th>
-              <th style="width: 30%;">Penangkal (Teraudit)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code class="inline">Lt. 1 – 40</code></td>
-              <td><strong>Zona Normal</strong></td>
-              <td>Tidak ada penalti lingkungan.</td>
-              <td>Pertarungan standar.</td>
-            </tr>
-            <tr>
-              <td><code class="inline">Lt. 41 – 60</code></td>
-              <td><strong>Zona Hampa Oksigen</strong></td>
-              <td><code class="inline">MP Regen</code> alami <code class="inline">-50%</code> dan biaya MP seluruh skill naik <code class="inline">+20%</code>.</td>
-              <td><strong>Hilang 100%</strong> jika <code class="inline">Potion Oksigen Prima</code> aktif. Job <code class="inline">HERO</code> mengurangi penalti menjadi setengah (<code class="inline">-25%</code> regen / <code class="inline">+10%</code> MP).</td>
-            </tr>
-            <tr>
-              <td><code class="inline">Lt. 61 – 80</code></td>
-              <td><strong>Zona Distorsi Elemen</strong></td>
-              <td>Musuh mendapat <code class="inline">+25% DEF</code> terhadap serangan elemen <code class="inline">NETRAL</code>.</td>
-              <td>Gunakan <code class="inline">Pelapis Elemen</code> (Alkimia) agar serangan mengadopsi elemen &amp; memicu <strong>Elemental Break</strong>.</td>
-            </tr>
-            <tr>
-              <td><code class="inline">Lt. 81 – 100</code></td>
-              <td><strong>Zona Tekanan Abyss</strong></td>
-              <td>Mengurangi <code class="inline">15%</code> stat dasar pemain (<code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code>).</td>
-              <td><strong>Hilang 100%</strong> jika memakai minimal <code class="inline">1</code> item hasil <code class="inline">Fusi</code>. Job <code class="inline">HERO</code> tanpa item Fusi hanya terkena penalti <code class="inline">7.5%</code>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MODUL 4: VALIDASI HP REGEN & UI MOBILE -->
-    <section id="modul-4" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 04</span>
-          <h2 class="module-title">Validasi HP Regen (Anti-Negatif/Overcap) &amp; UI Mobile</h2>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #02</span>
+          Inisialisasi <code>playerPattern</code> pada gelombang baru serta pencatatan hitung skill di <code>battleUseSkill()</code> dan <code>battleJobSkill()</code>.
         </div>
-        <span class="tag tag-audit">REVISI REGEN</span>
-      </div>
-
-      <ul class="spec-list">
-        <li><strong>Pemblokiran Fase Terlarang:</strong> Siklus HP Regen alami <strong>wajib berhenti</strong> saat game berada pada fase <code class="inline">IN_BATTLE</code>, <code class="inline">DEFEAT</code>, <code class="inline">MIGRATING</code>, atau <code class="inline">PAUSED</code>. Regen hanya berjalan pada fase aman (<code class="inline">EXPLORE</code> / <code class="inline">TOWN</code> / <code class="inline">IDLE</code>).</li>
-        <li><strong>Cegah Overcap &amp; Timer Negatif:</strong> Jika <code class="inline">player.hp &gt;= player.maxHp</code>, kunci <code class="inline">player.hp = player.maxHp</code> dan reset <code class="inline">regenTimerSec = 0</code>. Seluruh kalkulasi sisa waktu wajib dibungkus <code class="inline">Math.max(0, Math.ceil(remaining))</code> agar UI tidak pernah menampilkan angka minus.</li>
-        <li><strong>Navigasi Bawah 6 Tab &amp; Filter Tas:</strong> Label menu bawah tanpa tanda kurung siku (<code class="inline">Status</code>, <code class="inline">Menara</code>, <code class="inline">Toko</code>, <code class="inline">Bantuan</code>, <code class="inline">Karakter</code>, <code class="inline">Log</code>) dengan grid 6 kolom responsif, ditambah 4 filter inventaris (<code class="inline">Semua</code>, <code class="inline">Equip</code>, <code class="inline">Alkimia</code>, <code class="inline">Kristal</code>) serta baris indikator medan &amp; buff di Arena.</li>
-      </ul>
-
-      <div class="code-card">
-        <div class="code-topbar">
-          <span class="code-lang">JavaScript • Validator Siklus HP Regen Aman (Anti-Negatif &amp; Phase-Locked)</span>
-          <button class="copy-btn" data-copy="js-regen-safe">Salin Kode</button>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #03</span>
+          Pengurangan durasi aktif <code>c.coat.turns</code> (<em>Pelapis Elemen</em>) saat mengeksekusi <code>battleJobSkill()</code>.
         </div>
-        <pre id="js-regen-safe">const ALLOWED_REGEN_PHASES = ['IDLE', 'TOWN', 'EXPLORE'];
-const HP_REGEN_INTERVAL_SEC = 25;
-
-function tickSafeHpRegen(player, gameState, deltaSec) {
-  // 1. Tolak regen pada fase terlarang (IN_BATTLE, DEFEAT, MIGRATING, PAUSED)
-  if (!ALLOWED_REGEN_PHASES.includes(gameState.phase)) {
-    return;
-  }
-
-  // 2. Validasi delta waktu &amp; cegah overcap Max HP
-  const safeDelta = Number.isFinite(deltaSec) &amp;&amp; deltaSec &gt; 0 ? deltaSec : 0;
-  if (player.hp &gt;= player.maxHp) {
-    player.hp = player.maxHp;
-    player.hpRegenElapsed = 0;
-    return;
-  }
-
-  // 3. Validasi timer &amp; cegah nilai negatif
-  const currentElapsed = Number.isFinite(player.hpRegenElapsed)
-    ? Math.max(0, player.hpRegenElapsed)
-    : 0;
-  const totalElapsed = currentElapsed + safeDelta;
-
-  if (totalElapsed &gt;= HP_REGEN_INTERVAL_SEC) {
-    const ticks = Math.floor(totalElapsed / HP_REGEN_INTERVAL_SEC);
-    const healPerTick = Math.max(1, Math.floor(1 * (player.regenMultiplier || 1)));
-    player.hp = Math.min(player.maxHp, player.hp + ticks * healPerTick);
-    player.hpRegenElapsed = player.hp &gt;= player.maxHp
-      ? 0
-      : Math.max(0, totalElapsed % HP_REGEN_INTERVAL_SEC);
-  } else {
-    player.hpRegenElapsed = totalElapsed;
-  }
-}
-
-function getRemainingHpRegenSeconds(player) {
-  if (player.hp &gt;= player.maxHp) return 0;
-  const elapsed = Number.isFinite(player.hpRegenElapsed) ? Math.max(0, player.hpRegenElapsed) : 0;
-  return Math.max(0, Math.ceil(HP_REGEN_INTERVAL_SEC - elapsed));
-}</pre>
-      </div>
-    </section>
-
-    <!-- MODUL 5: COMBAT PIPELINE -->
-    <section id="modul-5" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 05</span>
-          <h2 class="module-title">Combat Pipeline Teraudit (Single Elemental &amp; Saint Watcher)</h2>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #04</span>
+          Sinkronisasi biaya MP aktual <code>skillMpCost()</code> pada log tempur dan tampilan elemen <code>getAtkEl(char)</code> pada tombol skill.
         </div>
-        <span class="tag tag-inti">PIPELINE INTI</span>
-      </div>
-
-      <div class="pipeline">
-        <div class="step-row">
-          <span class="step-idx">1</span>
-          <div><strong>Stat Efektif Pemain:</strong> Ambil stat dasar + equip + gelar. Jika <code class="inline">floor &gt;= 81 &amp;&amp; !hasFusedEquip</code>, kalikan <code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code> dengan <code class="inline">0.925</code> (jika <code class="inline">HERO</code>) atau <code class="inline">0.85</code> (job lain).</div>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #05</span>
+          Aktivasi efek <code>o2Turns = 12</code> dari <em>Potion Oksigen Prima</em> tetap berjalan meskipun MP sedang penuh.
         </div>
-        <div class="step-row">
-          <span class="step-idx">2</span>
-          <div><strong>Resolusi Elemen Tunggal:</strong> Tentukan <code class="inline">attackElement</code> (elemen skill → jika netral, pakai <code class="inline">activeBuffs.element</code> → jika <em>Tebasan Pahlawan</em>, pakai kelemahan target). Set flag aksi <code class="inline">elementalBreakApplied = false</code>.</div>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #06</span>
+          Perlindungan imunitas status <em>Kelelahan</em> pada <code>consumePlayerMp()</code> ketika buff <em>Aliran Oksigen Murni</em> aktif.
         </div>
-        <div class="step-row">
-          <span class="step-idx">3</span>
-          <div><strong>Raw Damage:</strong> <code class="inline">Math.floor(Stat × EffectiveSkillMultiplier)</code> (serangan dasar <code class="inline">Multiplier = 1.0</code>).</div>
-        </div>
-        <div class="step-row">
-          <span class="step-idx">4</span>
-          <div><strong>DEF Efektif Musuh:</strong> Jika <code class="inline">floor 61..80</code> &amp; elemen <code class="inline">NEUTRAL</code>, kalikan <code class="inline">enemyDef × 1.25</code>. Jika <em>Gerhana Kehancuran</em> (<code class="inline">DEMON_LORD</code>), kalikan <code class="inline">enemyDef × 0.75</code>. Hitung <code class="inline">baseDmg = Math.max(1, Math.floor(rawDmg - effectiveDef))</code>.</div>
-        </div>
-        <div class="step-row">
-          <span class="step-idx">5</span>
-          <div><strong>Pengali Pasif Job:</strong> Jika <code class="inline">job === 'HERO'</code> dan target <code class="inline">UNIQUE</code> atau <code class="inline">FLOOR_BOSS</code>, kalikan <code class="inline">baseDmg</code> dengan <code class="inline">1.25</code>.</div>
-        </div>
-        <div class="step-row">
-          <span class="step-idx">6</span>
-          <div><strong>Single Source Elemental Break:</strong> Panggil <code class="inline">resolveElementalDamage(baseDmg, attackElement, enemy)</code>. Jika <code class="inline">attackElement === enemy.weakness &amp;&amp; !elementalBreakApplied</code>, kalikan <code class="inline">1.40</code> <strong>hanya sekali</strong>, tunda giliran musuh <code class="inline">25%</code>, dan set <code class="inline">elementalBreakApplied = true</code>. Bulatkan hasil akhir dengan <code class="inline">Math.floor()</code>.</div>
-        </div>
-        <div class="step-row">
-          <span class="step-idx">7</span>
-          <div><strong>Lifesteal Raja Iblis:</strong> Jika <code class="inline">job === 'DEMON_LORD'</code>, terapkan <code class="inline">applyHpChange(player, Math.floor(finalDamage * 0.12), 'IN_BATTLE')</code> dan <code class="inline">MP += Math.floor(finalDamage * 0.04)</code>.</div>
-        </div>
-        <div class="step-row">
-          <span class="step-idx">8</span>
-          <div><strong>Pengawas HP Saint &amp; Durasi Pelapis:</strong> Kurangi <code class="inline">elementTurns -= 1</code> (reset jika <code class="inline">&lt;= 0</code>). Setiap perubahan HP pemain di fase <code class="inline">IN_BATTLE</code> melewati <code class="inline">applyHpChange()</code>; jika <code class="inline">player.hp &gt; 0 &amp;&amp; player.hp &lt; Math.ceil(player.maxHp * 0.25) &amp;&amp; job === 'SAINT' &amp;&amp; !battleRuntime.saintReviveUsed</code>, kunci <code class="inline">saintReviveUsed = true</code> dan pulihkan <code class="inline">Math.floor(player.maxHp * 0.35)</code> HP.</div>
-        </div>
-      </div>
-
-      <div class="code-card">
-        <div class="code-topbar">
-          <span class="code-lang">JavaScript • Fungsi Terpusat applyHpChange() &amp; resolveElementalDamage()</span>
-          <button class="copy-btn" data-copy="js-combat-audit">Salin Kode</button>
-        </div>
-        <pre id="js-combat-audit">// 1. Pengawas perubahan HP terpusat (menjamin trigger Saint konsisten &amp; fase valid)
-function applyHpChange(player, deltaHp, currentPhase, battleRuntime) {
-  const prevHp = player.hp;
-  player.hp = Math.min(player.maxHp, Math.max(0, Math.floor(prevHp + deltaHp)));
-
-  // Trigger Saint hanya sah di fase IN_BATTLE, HP masih &gt; 0, di bawah 25%, dan 1x/battle
-  if (
-    currentPhase === 'IN_BATTLE' &amp;&amp;
-    player.job === 'SAINT' &amp;&amp;
-    !battleRuntime.saintReviveUsed &amp;&amp;
-    player.hp &gt; 0 &amp;&amp;
-    player.hp &lt; Math.ceil(player.maxHp * 0.25)
-  ) {
-    battleRuntime.saintReviveUsed = true; // Kunci sebelum heal agar anti-reentry
-    const rescueHeal = Math.max(1, Math.floor(player.maxHp * 0.35));
-    player.hp = Math.min(player.maxHp, player.hp + rescueHeal);
-    return { triggeredSaintRescue: true, rescueHeal };
-  }
-
-  return { triggeredSaintRescue: false, rescueHeal: 0 };
-}
-
-// 2. Satu sumber kalkulasi elemental (mencegah perkalian weakness ganda)
-function resolveElementalDamage(damageAfterJob, attackElement, enemy, actionContext) {
-  if (
-    attackElement &amp;&amp;
-    attackElement !== 'NEUTRAL' &amp;&amp;
-    attackElement === enemy.weakness &amp;&amp;
-    !actionContext.elementalBreakApplied
-  ) {
-    actionContext.elementalBreakApplied = true;
-    return {
-      finalDamage: Math.max(1, Math.floor(damageAfterJob * 1.40)),
-      isElementalBreak: true,
-      delayRatio: 0.25
-    };
-  }
-
-  return {
-    finalDamage: Math.max(1, Math.floor(damageAfterJob)),
-    isElementalBreak: false,
-    delayRatio: 0
-  };
-}</pre>
-      </div>
-    </section>
-
-    <!-- MODUL 6: SAVE MIGRATION -->
-    <section id="modul-6" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 06</span>
-          <h2 class="module-title">Save Migration Aman (Strict Backup, Idempoten &amp; Rollback)</h2>
-        </div>
-        <span class="tag tag-high">PRIORITAS TINGGI</span>
-      </div>
-
-      <ul class="spec-list">
-        <li><strong>Strict Auto-Backup Pra-Migrasi:</strong> Sebelum memodifikasi save lama (<code class="inline">ALTA1</code> atau <code class="inline">ALTA2</code> v1.8), sistem wajib menyimpan dan memverifikasi salinan mentah ke <code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>. <strong>Jika penyimpanan backup gagal, migrasi wajib dibatalkan</strong> dan progres asli dipertahankan.</li>
-        <li><strong>Idempoten (Anti-Migrasi Berulang):</strong> Gunakan penanda <code class="inline">schemaVersion: 19</code>. Jika save sudah memiliki <code class="inline">schemaVersion &gt;= 19</code>, lewati proses migrasi dan langsung jalankan validasi sanitizer ringan.</li>
-        <li><strong>Proteksi Kegagalan (Rollback Otomatis):</strong> Seluruh proses dibungkus <code class="inline">try { ... } catch (err) { ... }</code>. Jika terjadi error parsing atau validasi, <strong>jangan timpa save utama</strong>; pertahankan data asli dan tampilkan peringatan pembatalan migrasi.</li>
-      </ul>
-
-      <div class="code-card">
-        <div class="code-topbar">
-          <span class="code-lang">JavaScript • safeMigrateToV19() dengan Strict Backup-Abort &amp; Rollback</span>
-          <button class="copy-btn" data-copy="js-save-migration">Salin Kode</button>
-        </div>
-        <pre id="js-save-migration">const BACKUP_KEY_V19 = 'ALTA_SAVE_BACKUP_PRE_V19';
-
-function safeMigrateToV19(rawSaveString, parseLegacySaveFn, validSkillIds) {
-  try {
-    if (typeof rawSaveString !== 'string' || !rawSaveString.trim()) {
-      throw new Error('String save kosong atau tidak valid.');
-    }
-
-    const decoded = parseLegacySaveFn(rawSaveString);
-    if (!decoded || typeof decoded !== 'object') {
-      throw new Error('Payload save tidak valid atau korup.');
-    }
-
-    // 1. Cek idempoten: jika sudah v1.9+, jangan migrasi ulang
-    if (decoded.schemaVersion &gt;= 19) {
-      return { ok: true, data: sanitizePlayerV19(decoded, validSkillIds), migrated: false };
-    }
-
-    // 2. STRICT BACKUP: Wajib berhasil disimpan dan terverifikasi sebelum migrasi lanjut
-    try {
-      localStorage.setItem(BACKUP_KEY_V19, rawSaveString);
-      const verifiedBackup = localStorage.getItem(BACKUP_KEY_V19);
-      if (verifiedBackup !== rawSaveString) {
-        throw new Error('Verifikasi isi backup tidak cocok.');
-      }
-    } catch (backupErr) {
-      throw new Error('Gagal membuat backup save pra-migrasi. Migrasi dibatalkan.');
-    }
-
-    // 3. Klona objek agar save asli tidak pernah berubah sebelum validasi lulus penuh
-    const draft = JSON.parse(JSON.stringify(decoded));
-    draft.skillLevels = draft.skillLevels || {};
-    draft.crystals = Array.isArray(draft.crystals) ? draft.crystals : [];
-    draft.activeBuffs = draft.activeBuffs || {
-      element: null,
-      elementTurns: 0,
-      oxygenActive: false
-    };
-
-    const sanitized = sanitizePlayerV19(draft, validSkillIds);
-    sanitized.schemaVersion = 19;
-
-    return { ok: true, data: sanitized, migrated: true };
-  } catch (err) {
-    // 4. Rollback total: jangan hapus atau timpa save asli apabila backup/migrasi gagal
-    console.error('[ALTA Save Migration Aborted]', err);
-    return {
-      ok: false,
-      data: null,
-      error: err.message || 'Migrasi v1.9 dibatalkan demi keamanan data. Save asli tetap utuh.'
-    };
-  }
-}
-
-function sanitizePlayerV19(player, validSkillIds) {
-  const cleanSkillLevels = {};
-  if (player.skillLevels &amp;&amp; typeof player.skillLevels === 'object') {
-    for (const [skillId, lvl] of Object.entries(player.skillLevels)) {
-      if (validSkillIds.includes(skillId)) {
-        const parsed = parseInt(lvl, 10);
-        cleanSkillLevels[skillId] = Number.isFinite(parsed)
-          ? Math.min(5, Math.max(1, parsed))
-          : 1;
-      }
-    }
-  }
-  if (Array.isArray(player.learnedSkills)) {
-    player.learnedSkills.forEach((id) =&gt; {
-      if (validSkillIds.includes(id) &amp;&amp; !cleanSkillLevels[id]) {
-        cleanSkillLevels[id] = 1;
-      }
-    });
-  }
-  player.skillLevels = cleanSkillLevels;
-
-  const crystalMap = new Map();
-  if (Array.isArray(player.crystals)) {
-    player.crystals.forEach((entry) =&gt; {
-      if (entry &amp;&amp; validSkillIds.includes(entry.skillId)) {
-        const qty = parseInt(entry.qty, 10);
-        if (Number.isFinite(qty) &amp;&amp; qty &gt; 0) {
-          crystalMap.set(entry.skillId, (crystalMap.get(entry.skillId) || 0) + Math.min(999, qty));
-        }
-      }
-    });
-  }
-  player.crystals = Array.from(crystalMap.entries()).map(([skillId, qty]) =&gt; ({
-    skillId,
-    qty
-  }));
-
-  const allowedElements = ['FIRE', 'WATER', 'ICE', 'WIND', 'LIGHT', 'DARK'];
-  const rawBuffs = (player.activeBuffs &amp;&amp; typeof player.activeBuffs === 'object')
-    ? player.activeBuffs
-    : {};
-  const validEl = allowedElements.includes(rawBuffs.element) ? rawBuffs.element : null;
-  const rawTurns = parseInt(rawBuffs.elementTurns, 10);
-  const validTurns = validEl &amp;&amp; Number.isFinite(rawTurns)
-    ? Math.min(10, Math.max(0, rawTurns))
-    : 0;
-
-  player.activeBuffs = {
-    element: validTurns &gt; 0 ? validEl : null,
-    elementTurns: validTurns,
-    oxygenActive: Boolean(rawBuffs.oxygenActive)
-  };
-
-  return player;
-}</pre>
-      </div>
-    </section>
-
-    <!-- MODUL 7: DRAFT LOG IN-GAME -->
-    <section id="modul-7" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 07</span>
-          <h2 class="module-title">Draft Changelog Game Utama (Terkunci Hingga Lolos Beta)</h2>
-        </div>
-        <span class="tag tag-audit">BELUM LIVE</span>
-      </div>
-
-      <p style="font-size: 13px; color: var(--accent-gold); margin-bottom: 10px;">
-        Aturan Keputusan Rilis: Teks di bawah ini <strong>dilarang dipublikasikan ke tab Log game utama</strong> sebelum implementasi selesai, pengujian Dev Inti dinyatakan lolos, dan beta testing memberikan persetujuan.
-      </p>
-
-      <div class="ingame-log-list">
-        <div class="ingame-item">
-          <span class="tag tag-buff">BUFF ↑</span>
-          <div><strong>Regenerasi Alami HP &amp; MP:</strong> Pemulihan alami HP dipercepat dari 1/40 detik menjadi 1/25 detik (+60%) dengan validasi fase aman, dan pemulihan alami MP ditingkatkan dari 0.2/detik menjadi 0.3/detik (+50%).</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-nerf">NERF ↓</span>
-          <div><strong>Penurunan Batas Segel Menara:</strong> Ambang batas minimal HP untuk membuka segel Menara ALTA 100 Lantai saat kondisi sekarat diturunkan dari 50% menjadi 30% Max HP.</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-baru">BARU</span>
-          <div><strong>Pasif &amp; Skill Eksklusif Unique World Job:</strong> Hero (Cahaya Penakluk: +25% damage Monster Unik/Boss, reduksi penalti medan 50%, &amp; Tebasan Pahlawan), Saint (Berkah Keabadian: Regen +45%, penyelamatan 35% Max HP 1x/battle saat HP &lt; 25%, &amp; Penghakiman Suci), dan Raja Iblis (Otoritas Kegelapan: Lifesteal 12% HP / 4% MP, drop Artefak Tersegel +12%, +10% damage diterima, &amp; Gerhana Kehancuran).</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-baru">BARU</span>
-          <div><strong>Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal:</strong> Gabungkan Kristal Skill + Gold (250G × level tujuan) untuk meningkatkan damage/healing (+15%/lvl), potensi status (+10%/lvl), dan durasi skill (+1 giliran di Lv.3 &amp; Lv.5). Kristal berlebih dapat dilebur menjadi +75 Gold.</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-baru">BARU</span>
-          <div><strong>Efek Medan Menara (Lt. 41–100) &amp; Elemental Break:</strong> Zona Hampa Oksigen, Distorsi Elemen, dan Tekanan Abyss aktif di lantai tinggi. Gunakan Potion Oksigen Prima, Pelapis Elemen, atau item Fusi untuk menangkal penalti serta memicu Elemental Break (+40% damage &amp; tunda giliran musuh 25%).</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-ubah">UBAH</span>
-          <div><strong>Filter Inventaris, Navigasi Mobile &amp; Migrasi Save ALTA2:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), grid 6 tombol bawah anti-terpotong, serta sistem migrasi save ALTA2 dengan validasi backup ketat.</div>
+        <div class="fix-card">
+          <span class="num">PERBAIKAN #07</span>
+          Koreksi label antarmuka gelombang awal pada <code>#bt-wave-badge</code> menjadi <code>GELOMBANG 1 / 35</code>.
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      SISTEM - ALTA • Draf Serah-Terima Audit Admin Dev &amp; Blueprint v1.9 (Menunggu Pemeriksaan Dev Inti)
+    <footer>
+      SISTEM - ALTA • Update Log &amp; Arsitektur Sistem • Disusun oleh Tim Log ALTA
     </footer>
   </div>
-
-  <script>
-    // 1. Copy to Clipboard dengan Fallback Aman (Temuan Audit Prioritas Menengah)
-    function copyTextWithFallback(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
-      }
-      return legacyCopy(text);
-    }
-
-    function legacyCopy(text) {
-      return new Promise((resolve, reject) => {
-        try {
-          const textarea = document.createElement('textarea');
-          textarea.value = text;
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'fixed';
-          textarea.style.top = '-9999px';
-          textarea.style.left = '-9999px';
-          document.body.appendChild(textarea);
-          textarea.select();
-          textarea.setSelectionRange(0, textarea.value.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(textarea);
-          if (ok) resolve();
-          else reject(new Error('execCommand copy gagal'));
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-copy');
-        const codeEl = document.getElementById(targetId);
-        if (!codeEl) return;
-
-        copyTextWithFallback(codeEl.textContent)
-          .then(() => {
-            const original = btn.textContent;
-            btn.textContent = 'Tersalin!';
-            btn.classList.add('copied');
-            setTimeout(() => {
-              btn.textContent = original;
-              btn.classList.remove('copied');
-            }, 1800);
-          })
-          .catch(() => {
-            const original = btn.textContent;
-            btn.textContent = 'Gagal Salin';
-            setTimeout(() => {
-              btn.textContent = original;
-            }, 1800);
-          });
-      });
-    });
-
-    // 2. Checklist Interaktif Pemeriksaan Modul Dev Inti
-    const CHECKLIST_STORAGE_KEY = 'ALTA_AUDIT_REVIEW_CHECKLIST_V19';
-    const checklistInputs = document.querySelectorAll('#dev-checklist input[type="checkbox"]');
-    const checkCounter = document.getElementById('check-counter');
-
-    function loadChecklistState() {
-      try {
-        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveChecklistState(state) {
-      try {
-        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    function updateChecklistUI() {
-      const state = loadChecklistState();
-      let checkedCount = 0;
-      checklistInputs.forEach((input) => {
-        const key = input.getAttribute('data-check');
-        const isChecked = Boolean(state[key]);
-        input.checked = isChecked;
-        input.closest('.check-item').classList.toggle('checked', isChecked);
-        if (isChecked) checkedCount++;
-      });
-      if (checkCounter) {
-        checkCounter.textContent = `${checkedCount} / ${checklistInputs.length} Dicek`;
-      }
-    }
-
-    checklistInputs.forEach((input) => {
-      input.addEventListener('change', () => {
-        const state = loadChecklistState();
-        state[input.getAttribute('data-check')] = input.checked;
-        saveChecklistState(state);
-        updateChecklistUI();
-      });
-    });
-
-    updateChecklistUI();
-  </script>
 </body>
 </html>
