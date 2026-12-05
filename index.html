@@ -398,6 +398,18 @@
     line-height: 1.6;
   }
 
+  .empty-filter {
+    display: none;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(11, 20, 38, 0.65);
+    border: 1px dashed rgba(92, 225, 255, 0.25);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
   /* ROADMAP 4 CARDS */
   .cards {
     display: grid;
@@ -622,31 +634,72 @@
   <section class="section" id="dev-log">
     <div class="sec-head">
       <h2>◈ Sistem Log Update</h2>
-      <span class="sec-meta">Catatan Rencana Update Mendatang</span>
+      <span class="sec-meta">8 Rencana &amp; Fitur Update Mendatang</span>
     </div>
 
     <div class="filter-bar">
-      <button type="button" class="filter-chip active" onclick="filterLog('all', this)">Semua (5)</button>
-      <button type="button" class="filter-chip" onclick="filterLog('system', this)">System Enhancement</button>
-      <button type="button" class="filter-chip" onclick="filterLog('features', this)">New Features</button>
-      <button type="button" class="filter-chip" onclick="filterLog('gameplay', this)">Gameplay Evolution</button>
+      <button type="button" class="filter-chip active" onclick="filterLog('all', this)">Semua (8)</button>
+      <button type="button" class="filter-chip" onclick="filterLog('features', this)">New Features (2)</button>
+      <button type="button" class="filter-chip" onclick="filterLog('gameplay', this)">Gameplay Evolution (4)</button>
+      <button type="button" class="filter-chip" onclick="filterLog('system', this)">System Enhancement (2)</button>
       <button type="button" class="filter-chip" onclick="filterLog('data', this)">Data Protection</button>
     </div>
 
     <div class="log-stream" id="log-stream">
-      <article class="log-entry highlight-new" data-pillar="data">
+      <!-- 4 FITUR BARU HASIL RANCANGAN -->
+      <article class="log-entry highlight-new" data-pillar="gameplay">
         <div class="log-meta">
           <div class="log-tags">
-            <span class="pill pill-new">BARU</span>
+            <span class="pill pill-new">BARU · RANCANGAN</span>
             <span class="pill pill-ver">UPCOMING</span>
-            <span class="pill pill-cat">Data Protection</span>
+            <span class="pill pill-cat">Gameplay Evolution</span>
           </div>
-          <span class="pill pill-state ready">● DALAM PENGEMBANGAN</span>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
         </div>
-        <h3>Menyimpan Perubahan User Secara Lokal (Permanen)</h3>
-        <p>Setiap perubahan, pengaturan, dan progres user akan tersimpan secara otomatis dan permanen di penyimpanan lokal perangkat agar tidak hilang atau ter-reset.</p>
+        <h3>Papan Kontrak &amp; Bounty Guild (Perburuan Monster Unik)</h3>
+        <p>Integrasi sistem Guild Rank dengan perburuan Monster Unik. Pemain dapat mengambil kontrak perburuan sesuai rank untuk melacak kemunculan Monster Unik, meraih imbalan Koin Gold, serta meningkatkan peluang memperoleh drop skill acak (Skill, Uniq Skill, maupun Ultimate Skill).</p>
       </article>
 
+      <article class="log-entry highlight-new" data-pillar="features">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-new">BARU · RANCANGAN</span>
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">New Features</span>
+          </div>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
+        </div>
+        <h3>Sistem Appraisal &amp; Fusi Artefak</h3>
+        <p>Pelengkap ekosistem TOKO dan jarahan monster untuk mengidentifikasi Artefak, Senjata, atau kristal skill dalam kondisi tersegel, sekaligus fitur peleburan (fusi) menggunakan Koin Gold 1:1 guna memicu efek pasif baru tanpa mengubah aturan skill tanpa level.</p>
+      </article>
+
+      <article class="log-entry highlight-new" data-pillar="system">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-new">BARU · RANCANGAN</span>
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">System Enhancement</span>
+          </div>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
+        </div>
+        <h3>Alkimia Potion &amp; Manajemen Kapasitas Oksigen (MP)</h3>
+        <p>Pendalaman mekanisme MP yang terikat pada oksigen serta interaksi kelemahan antar-elemen. Pemain dapat meracik dan memodifikasi Potion khusus untuk pemulihan kapasitas napas/MP maupun pelapis elemen senjata sebelum pertarungan.</p>
+      </article>
+
+      <article class="log-entry highlight-new" data-pillar="gameplay">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-new">BARU · RANCANGAN</span>
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Gameplay Evolution</span>
+          </div>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
+        </div>
+        <h3>Sistem Gelar (Title) &amp; Pemicu Unique World Job</h3>
+        <p>Pencatatan pencapaian (milestone) ekstrem secara otomatis di SISTEM LOG yang memberikan efek pasif permanen sekaligus membuka jalur prasyarat menuju Unique World Job seperti HERO, SAINT, maupun RAJA IBLIS.</p>
+      </article>
+
+      <!-- 4 RENCANA INTI SEBELUMNYA -->
       <article class="log-entry" data-pillar="features">
         <div class="log-meta">
           <div class="log-tags">
@@ -655,8 +708,8 @@
           </div>
           <span class="pill pill-state">● DALAM PERENCANAAN</span>
         </div>
-        <h3>Ekspansi Konten &amp; Fitur Interaktif Baru</h3>
-        <p>Penambahan fitur-fitur baru yang dirancang untuk memperluas eksplorasi dan pengalaman bermain di dunia ALTA pada rilis berikutnya.</p>
+        <h3>Fitur Baru: Sistem TOKO (Skill, Potion, Artefak &amp; Senjata)</h3>
+        <p>Hadirnya fitur TOKO terpadu di dalam ALTA yang menyediakan beragam Skill, Potion pemulihan, serta Artefak dan Senjata untuk memperkuat karakter, lengkap dengan optimalisasi sistem TOKO.</p>
       </article>
 
       <article class="log-entry" data-pillar="gameplay">
@@ -665,10 +718,22 @@
             <span class="pill pill-ver">UPCOMING</span>
             <span class="pill pill-cat">Gameplay Evolution</span>
           </div>
-          <span class="pill pill-state">● DALAM PENGEMBANGAN</span>
+          <span class="pill pill-state ready">● DALAM PENGEMBANGAN</span>
         </div>
-        <h3>Penyempurnaan Mekanisme &amp; Kedalaman Interaksi</h3>
-        <p>Penyesuaian alur permainan dan interaksi antar elemen agar ritme pertarungan maupun progres terasa semakin dinamis.</p>
+        <h3>Perolehan Skill Acak (Random) dari Monster Unik</h3>
+        <p>Koleksi skill karakter kini dapat bertambah secara langsung ketika berhasil melawan dan menaklukkan Monster Unik dengan sistem perolehan skill acak (random).</p>
+      </article>
+
+      <article class="log-entry" data-pillar="gameplay">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Gameplay Evolution</span>
+          </div>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
+        </div>
+        <h3>Mata Uang Koin Gold (Nilai Eksklusif 1:1)</h3>
+        <p>Penambahan mata uang koin Gold yang sangat berharga dengan rasio kelangkaan 1:1 sebagai alat tukar utama untuk membeli skill maupun perlengkapan di TOKO.</p>
       </article>
 
       <article class="log-entry" data-pillar="system">
@@ -679,21 +744,13 @@
           </div>
           <span class="pill pill-state ready">● OPTIMALISASI BERKELANJUTAN</span>
         </div>
-        <h3>Peningkatan Arsitektur &amp; Efisiensi Sistem</h3>
-        <p>Optimalisasi performa lintas perangkat agar transisi antarmuka dan pemrosesan sistem berjalan semakin ringan dan responsif.</p>
+        <h3>Optimalisasi Sistem In-Game, Alur TOKO &amp; Performa Inti</h3>
+        <p>Penyempurnaan menyeluruh pada mekanisme in-game, responsivitas transaksi TOKO, dan kestabilan sistem utama agar pengalaman bermain berjalan semakin mulus.</p>
       </article>
 
-      <article class="log-entry" data-pillar="data">
-        <div class="log-meta">
-          <div class="log-tags">
-            <span class="pill pill-ver">UPCOMING</span>
-            <span class="pill pill-cat">Data Protection</span>
-          </div>
-          <span class="pill pill-state">● TAHAP RANCANGAN</span>
-        </div>
-        <h3>Sistem Cadangan &amp; Perlindungan Progres Pemain</h3>
-        <p>Penguatan mekanisme penyimpanan serta opsi pencadangan progres agar data perjalanan pemain tetap aman di berbagai kondisi.</p>
-      </article>
+      <div class="empty-filter" id="empty-filter">
+        Belum ada catatan tambahan pada pilar ini untuk gelombang update mendatang.
+      </div>
     </div>
   </section>
 
@@ -781,14 +838,21 @@
     document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
     if (btn) btn.classList.add('active');
 
+    let visibleCount = 0;
     document.querySelectorAll('#log-stream .log-entry').forEach(card => {
       const match = pillar === 'all' || card.getAttribute('data-pillar') === pillar;
       card.style.display = match ? 'block' : 'none';
+      if (match) visibleCount++;
     });
+
+    const emptyBox = document.getElementById('empty-filter');
+    if (emptyBox) {
+      emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
   }
 
   function copyUpdateInfo() {
-    const text = 'ALTA | Update Center — THE NEXT EVOLUTION. Pantau rencana pengembangan fitur baru, peningkatan sistem, dan status rilis resmi ALTA.';
+    const text = 'ALTA | Update Center — THE NEXT EVOLUTION. Pantau 8 rencana pengembangan fitur baru, peningkatan sistem, dan status rilis resmi ALTA.';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('✓ Info ALTA Update Center tersalin!'));
     } else {
@@ -805,4 +869,4 @@
 </script>
 
 </body>
-  </html>
+          </html>
