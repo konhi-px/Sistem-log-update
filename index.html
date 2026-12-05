@@ -410,7 +410,7 @@
     color: var(--text-muted);
   }
 
-  /* ROADMAP 4 CARDS */
+  /* ROADMAP 4 CARDS (DISESUAIKAN DENGAN UPDATE TERBARU) */
   .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -418,6 +418,8 @@
   }
 
   .card {
+    display: flex;
+    flex-direction: column;
     padding: 22px;
     border-radius: 16px;
     background: var(--bg-card);
@@ -431,11 +433,16 @@
     box-shadow: 0 10px 26px rgba(92, 225, 255, 0.1);
   }
 
+  .card.pillar-features { border-top: 2px solid var(--violet); }
+  .card.pillar-gameplay { border-top: 2px solid var(--emerald); }
+  .card.pillar-system { border-top: 2px solid var(--cyan); }
+  .card.pillar-data { border-top: 2px solid var(--amber); }
+
   .card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .card .icon {
@@ -454,7 +461,7 @@
     font-size: 10px;
     font-weight: 700;
     color: var(--cyan);
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 6px;
     background: rgba(92, 225, 255, 0.08);
     border: 1px solid rgba(92, 225, 255, 0.22);
@@ -469,9 +476,61 @@
   .card p,
   .muted {
     color: var(--text-muted);
-    line-height: 1.7;
+    line-height: 1.65;
     margin: 0;
-    font-size: 14.5px;
+    font-size: 14px;
+  }
+
+  .pillar-list {
+    list-style: none;
+    padding: 12px 0 0;
+    margin: 12px 0 16px;
+    border-top: 1px solid rgba(92, 225, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+  }
+
+  .pillar-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13.5px;
+    color: #dce8fa;
+    line-height: 1.5;
+  }
+
+  .pillar-list li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .card.pillar-features .pillar-list li::before { color: var(--violet); }
+  .card.pillar-gameplay .pillar-list li::before { color: var(--emerald); }
+  .card.pillar-data .pillar-list li::before { color: var(--amber); }
+
+  .pillar-jump {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(92, 225, 255, 0.3);
+    background: rgba(92, 225, 255, 0.08);
+    color: var(--cyan);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .pillar-jump:hover {
+    background: rgba(92, 225, 255, 0.18);
+    border-color: var(--cyan);
+    color: #ffffff;
   }
 
   /* DEVELOPMENT STATUS & TIMELINE */
@@ -634,15 +693,15 @@
   <section class="section" id="dev-log">
     <div class="sec-head">
       <h2>◈ Sistem Log Update</h2>
-      <span class="sec-meta">8 Rencana &amp; Fitur Update Mendatang</span>
+      <span class="sec-meta">9 Rencana &amp; Fitur Update Mendatang</span>
     </div>
 
     <div class="filter-bar">
-      <button type="button" class="filter-chip active" onclick="filterLog('all', this)">Semua (8)</button>
-      <button type="button" class="filter-chip" onclick="filterLog('features', this)">New Features (2)</button>
-      <button type="button" class="filter-chip" onclick="filterLog('gameplay', this)">Gameplay Evolution (4)</button>
-      <button type="button" class="filter-chip" onclick="filterLog('system', this)">System Enhancement (2)</button>
-      <button type="button" class="filter-chip" onclick="filterLog('data', this)">Data Protection</button>
+      <button type="button" class="filter-chip active" data-tab="all" onclick="filterLog('all', this)">Semua (9)</button>
+      <button type="button" class="filter-chip" data-tab="features" onclick="filterLog('features', this)">New Features (2)</button>
+      <button type="button" class="filter-chip" data-tab="gameplay" onclick="filterLog('gameplay', this)">Gameplay Evolution (4)</button>
+      <button type="button" class="filter-chip" data-tab="system" onclick="filterLog('system', this)">System Enhancement (2)</button>
+      <button type="button" class="filter-chip" data-tab="data" onclick="filterLog('data', this)">Data Protection (1)</button>
     </div>
 
     <div class="log-stream" id="log-stream">
@@ -748,50 +807,87 @@
         <p>Penyempurnaan menyeluruh pada mekanisme in-game, responsivitas transaksi TOKO, dan kestabilan sistem utama agar pengalaman bermain berjalan semakin mulus.</p>
       </article>
 
+      <!-- DATA PROTECTION -->
+      <article class="log-entry" data-pillar="data">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Data Protection</span>
+          </div>
+          <span class="pill pill-state ready">● STANDAR KEAMANAN DATA</span>
+        </div>
+        <h3>Proteksi Progres Karakter, Aset Koin Gold 1:1 &amp; Validasi Save</h3>
+        <p>Pengamanan penyimpanan progres pemain agar saldo Koin Gold, koleksi Skill, hasil Appraisal/Fusi Artefak, serta catatan Gelar dan Unique World Job tetap sinkron dan terlindungi saat perpindahan patch.</p>
+      </article>
+
       <div class="empty-filter" id="empty-filter">
         Belum ada catatan tambahan pada pilar ini untuk gelombang update mendatang.
       </div>
     </div>
   </section>
 
-  <!-- ROADMAP -->
+  <!-- ROADMAP (4 PILAR UTAMA UPDATE ALTA - DIPERBARUI SESUAI RANCANGAN) -->
   <section class="section" id="roadmap">
     <div class="sec-head">
       <h2>◈ Rencana Pengembangan</h2>
       <span class="sec-meta">4 Pilar Utama Update ALTA</span>
     </div>
     <div class="cards">
-      <div class="card">
+      <div class="card pillar-system">
         <div class="card-top">
           <div class="icon">⚙️</div>
           <span class="card-tag">PILLAR 01</span>
         </div>
         <h3>System Enhancement</h3>
-        <p>Optimalisasi performa dan peningkatan stabilitas sistem.</p>
+        <p>Optimalisasi performa inti, kestabilan alur transaksi TOKO, dan pendalaman manajemen MP berbasis oksigen.</p>
+        <ul class="pillar-list">
+          <li>Optimalisasi sistem in-game, alur TOKO &amp; performa inti</li>
+          <li>Alkimia Potion &amp; manajemen kapasitas oksigen (MP)</li>
+        </ul>
+        <button type="button" class="pillar-jump" onclick="jumpToPillar('system')">Lihat Log Pilar 01 →</button>
       </div>
-      <div class="card">
+
+      <div class="card pillar-features">
         <div class="card-top">
           <div class="icon">✨</div>
           <span class="card-tag">PILLAR 02</span>
         </div>
         <h3>New Features</h3>
-        <p>Fitur-fitur baru untuk memperluas pengalaman bermain.</p>
+        <p>Ekosistem fitur baru untuk belanja perlengkapan, identifikasi item tersegel, dan peleburan artefak.</p>
+        <ul class="pillar-list">
+          <li>Sistem TOKO terpadu (Skill, Potion, Artefak &amp; Senjata)</li>
+          <li>Sistem Appraisal &amp; Fusi Artefak berbasis Koin Gold 1:1</li>
+        </ul>
+        <button type="button" class="pillar-jump" onclick="jumpToPillar('features')">Lihat Log Pilar 02 →</button>
       </div>
-      <div class="card">
+
+      <div class="card pillar-gameplay">
         <div class="card-top">
           <div class="icon">🎮</div>
           <span class="card-tag">PILLAR 03</span>
         </div>
         <h3>Gameplay Evolution</h3>
-        <p>Penyempurnaan mekanisme dan interaksi dalam game.</p>
+        <p>Evolusi perburuan Monster Unik, ekonomi Koin Gold 1:1, dan jalur progresi menuju Unique World Job.</p>
+        <ul class="pillar-list">
+          <li>Papan Kontrak &amp; Bounty Guild (pelacakan Monster Unik)</li>
+          <li>Perolehan Skill acak (random) &amp; mata uang Koin Gold 1:1</li>
+          <li>Sistem Gelar (Title) &amp; pemicu HERO, SAINT, RAJA IBLIS</li>
+        </ul>
+        <button type="button" class="pillar-jump" onclick="jumpToPillar('gameplay')">Lihat Log Pilar 03 →</button>
       </div>
-      <div class="card">
+
+      <div class="card pillar-data">
         <div class="card-top">
           <div class="icon">💾</div>
           <span class="card-tag">PILLAR 04</span>
         </div>
         <h3>Data Protection</h3>
-        <p>Perhatian khusus pada penyimpanan progres pemain.</p>
+        <p>Perlindungan menyeluruh pada penyimpanan progres pemain, aset langka, dan catatan pencapaian.</p>
+        <ul class="pillar-list">
+          <li>Keamanan saldo Koin Gold 1:1, Artefak &amp; koleksi Skill</li>
+          <li>Validasi save Gelar (Title) &amp; status Unique World Job</li>
+        </ul>
+        <button type="button" class="pillar-jump" onclick="jumpToPillar('data')">Lihat Log Pilar 04 →</button>
       </div>
     </div>
   </section>
@@ -836,7 +932,12 @@
 <script>
   function filterLog(pillar, btn) {
     document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const targetTab = document.querySelector(`.filter-chip[data-tab="${pillar}"]`);
+      if (targetTab) targetTab.classList.add('active');
+    }
 
     let visibleCount = 0;
     document.querySelectorAll('#log-stream .log-entry').forEach(card => {
@@ -851,8 +952,16 @@
     }
   }
 
+  function jumpToPillar(pillar) {
+    filterLog(pillar, null);
+    const devLogSec = document.getElementById('dev-log');
+    if (devLogSec) {
+      devLogSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function copyUpdateInfo() {
-    const text = 'ALTA | Update Center — THE NEXT EVOLUTION. Pantau 8 rencana pengembangan fitur baru, peningkatan sistem, dan status rilis resmi ALTA.';
+    const text = 'ALTA | Update Center — THE NEXT EVOLUTION. Pantau 9 rencana pengembangan fitur baru, peningkatan sistem, dan status rilis resmi ALTA.';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('✓ Info ALTA Update Center tersalin!'));
     } else {
@@ -869,4 +978,4 @@
 </script>
 
 </body>
-          </html>
+  </html>
