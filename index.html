@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | v1.9 Master Blueprint & Log Inti</title>
+  <title>SISTEM - ALTA | v1.9.1 Patch & Master Blueprint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #07070b;
-      --bg-surface: rgba(18, 18, 26, 0.88);
-      --bg-elevated: rgba(26, 27, 38, 0.92);
-      --bg-code: #0b0c12;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-crimson: rgba(244, 63, 94, 0.32);
-      --border-cyan: rgba(56, 189, 248, 0.32);
-      --text-primary: #f4f4f6;
-      --text-secondary: #a1a1b5;
-      --text-muted: #71718a;
-      --accent-crimson: #fb7185;
-      --accent-cyan: #38bdf8;
-      --accent-gold: #fbbf24;
-      --accent-emerald: #34d399;
-      --accent-violet: #c084fc;
+      --bg-base: #06070b;
+      --bg-surface: #10121b;
+      --bg-elevated: #171a26;
+      --bg-code: #090b10;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-crimson: rgba(251, 113, 133, 0.45);
+      --border-cyan: rgba(56, 189, 248, 0.45);
+      --border-emerald: rgba(52, 211, 153, 0.45);
+      --text-primary: #ffffff;
+      --text-body: #f1f5f9;
+      --text-label: #dbeafe;
+      --accent-crimson: #fda4af;
+      --accent-cyan: #7dd3fc;
+      --accent-gold: #fde047;
+      --accent-emerald: #6ee7b7;
+      --accent-violet: #d8b4fe;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', 'Courier New', monospace;
     }
@@ -41,11 +42,11 @@
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.14) 0%, transparent 42%),
         radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 40%);
-      color: var(--text-primary);
+      color: var(--text-body);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       padding: 16px 14px 48px;
     }
@@ -57,11 +58,11 @@
 
     /* Hero Header */
     .hero {
-      background: linear-gradient(145deg, rgba(24, 16, 26, 0.95), rgba(14, 16, 24, 0.95));
+      background: linear-gradient(145deg, #16111c, #0f131f);
       border: 1px solid var(--border-crimson);
       border-radius: 20px;
       padding: 22px 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(225, 29, 72, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
@@ -73,8 +74,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-cyan), var(--accent-gold));
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan), var(--accent-crimson));
     }
 
     .status-bar {
@@ -90,9 +91,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--border-cyan);
-      color: var(--accent-cyan);
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid var(--border-emerald);
+      color: var(--accent-emerald);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
@@ -118,7 +119,8 @@
     .date-tag {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-label);
     }
 
     .hero-title {
@@ -127,14 +129,12 @@
       letter-spacing: -0.02em;
       line-height: 1.3;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #ffffff, #f3d999);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text-primary);
     }
 
     .hero-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
+      font-size: 14px;
+      color: var(--text-body);
       margin-bottom: 16px;
     }
 
@@ -145,25 +145,26 @@
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
     }
 
     .meta-pill span {
       display: block;
       font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent-cyan);
       text-transform: uppercase;
       margin-bottom: 2px;
     }
 
     .meta-pill strong {
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* Sticky Module Navigation */
@@ -176,7 +177,7 @@
       overflow-x: auto;
       padding: 8px;
       margin-bottom: 18px;
-      background: rgba(13, 13, 19, 0.88);
+      background: rgba(12, 14, 22, 0.96);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
@@ -190,34 +191,44 @@
     .nav-strip a {
       flex-shrink: 0;
       text-decoration: none;
-      color: var(--text-secondary);
+      color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
       padding: 6px 11px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       transition: all 0.2s ease;
+    }
+
+    .nav-strip a.nav-hotfix {
+      color: var(--accent-emerald);
+      border-color: var(--border-emerald);
+      background: rgba(52, 211, 153, 0.14);
     }
 
     .nav-strip a:hover,
     .nav-strip a:focus {
       color: var(--accent-cyan);
       border-color: var(--border-cyan);
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.15);
     }
 
     /* Module Cards */
     .module-card {
       background: var(--bg-surface);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       scroll-margin-top: 68px;
+    }
+
+    .module-card.patch-highlight {
+      border-color: var(--border-emerald);
+      background: linear-gradient(160deg, #101f1d, #111420);
     }
 
     .module-header {
@@ -242,14 +253,20 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--accent-crimson);
-      background: rgba(244, 63, 94, 0.12);
+      background: rgba(244, 63, 94, 0.18);
       border: 1px solid var(--border-crimson);
       padding: 3px 8px;
       border-radius: 6px;
     }
 
+    .mod-num.patch-num {
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--border-emerald);
+    }
+
     .module-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -264,25 +281,37 @@
     }
 
     .tag-baru {
-      background: rgba(52, 211, 153, 0.14);
+      background: rgba(52, 211, 153, 0.18);
       color: var(--accent-emerald);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid var(--border-emerald);
+    }
+
+    .tag-buff {
+      background: rgba(52, 211, 153, 0.2);
+      color: var(--accent-emerald);
+      border: 1px solid var(--border-emerald);
+    }
+
+    .tag-nerf {
+      background: rgba(244, 63, 94, 0.2);
+      color: var(--accent-crimson);
+      border: 1px solid var(--border-crimson);
     }
 
     .tag-ubah {
-      background: rgba(192, 132, 252, 0.14);
+      background: rgba(192, 132, 252, 0.2);
       color: var(--accent-violet);
-      border: 1px solid rgba(192, 132, 252, 0.3);
+      border: 1px solid rgba(216, 180, 254, 0.45);
     }
 
     .tag-inti {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.2);
       color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid var(--border-cyan);
     }
 
     .sub-heading {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--accent-gold);
       margin: 14px 0 8px;
@@ -292,9 +321,9 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 13.5px;
-      color: var(--text-secondary);
+      color: var(--text-body);
     }
 
     .spec-list li {
@@ -317,11 +346,101 @@
     code.inline {
       font-family: var(--font-mono);
       font-size: 12px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--accent-cyan);
       padding: 1px 6px;
       border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Balance Split Grid */
+    .balance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .balance-card {
+      background: #0b0d14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .balance-card.buff-box {
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .balance-card.nerf-box {
+      border-left: 3px solid var(--accent-crimson);
+    }
+
+    .balance-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .balance-head strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .stat-shift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-body);
+      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 7px;
+      margin-bottom: 6px;
+    }
+
+    .stat-shift:last-child {
+      margin-bottom: 0;
+    }
+
+    .val-old {
+      color: var(--text-label);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .val-new-buff {
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    .val-new-nerf {
+      color: var(--accent-crimson);
+      font-weight: 700;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
     }
 
     /* Responsive Tables */
@@ -331,18 +450,18 @@
       margin-top: 12px;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      background: rgba(10, 11, 16, 0.7);
+      background: #0b0d14;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 560px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     th {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text-primary);
       font-weight: 700;
       text-align: left;
@@ -355,9 +474,13 @@
 
     td {
       padding: 11px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-body);
       vertical-align: top;
+    }
+
+    td strong {
+      color: var(--text-primary);
     }
 
     tr:last-child td {
@@ -375,21 +498,21 @@
     }
 
     .job-hero {
-      background: rgba(251, 191, 36, 0.14);
+      background: rgba(251, 191, 36, 0.18);
       color: var(--accent-gold);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(253, 224, 71, 0.45);
     }
 
     .job-saint {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.18);
       color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid var(--border-cyan);
     }
 
     .job-demon {
-      background: rgba(244, 63, 94, 0.16);
+      background: rgba(244, 63, 94, 0.2);
       color: var(--accent-crimson);
-      border: 1px solid rgba(244, 63, 94, 0.38);
+      border: 1px solid var(--border-crimson);
     }
 
     /* Formula Box */
@@ -409,26 +532,26 @@
     }
 
     .formula-label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .formula-math {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--accent-cyan);
-      background: rgba(0, 0, 0, 0.3);
-      padding: 6px 8px;
+      background: #080a0f;
+      padding: 7px 9px;
       border-radius: 6px;
       margin-bottom: 6px;
       overflow-x: auto;
     }
 
     .formula-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--text-label);
     }
 
     /* Pipeline Steps */
@@ -443,12 +566,16 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    .step-row strong {
+      color: var(--text-primary);
     }
 
     .step-idx {
@@ -456,7 +583,7 @@
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.18);
       border: 1px solid var(--border-cyan);
       color: var(--accent-cyan);
       font-family: var(--font-mono);
@@ -482,14 +609,14 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .code-lang {
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--text-label);
       font-weight: 600;
     }
 
@@ -498,7 +625,7 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.16);
       border: 1px solid var(--border-cyan);
       padding: 4px 10px;
       border-radius: 6px;
@@ -507,13 +634,13 @@
     }
 
     .copy-btn:hover {
-      background: rgba(56, 189, 248, 0.24);
+      background: rgba(56, 189, 248, 0.28);
     }
 
     .copy-btn.copied {
       color: var(--accent-emerald);
-      border-color: rgba(52, 211, 153, 0.4);
-      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--border-emerald);
+      background: rgba(52, 211, 153, 0.2);
     }
 
     pre {
@@ -522,7 +649,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.55;
-      color: #e2e8f0;
+      color: #f8fafc;
     }
 
     /* In-Game Log Preview Box */
@@ -537,20 +664,25 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    .ingame-item strong {
+      color: var(--text-primary);
     }
 
     .footer {
       text-align: center;
       margin-top: 24px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-label);
     }
   </style>
 </head>
@@ -559,11 +691,11 @@
     <!-- HERO HEADER -->
     <header class="hero">
       <div class="status-bar">
-        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • v1.9 TERBARU</span>
+        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • v1.9.1 PATCH TERBARU</span>
         <span class="date-tag">5 Des 2026</span>
       </div>
-      <h1 class="hero-title">Master Blueprint &amp; Log Perubahan v1.9</h1>
-      <p class="hero-desc">Dokumen spesifikasi teknis inti untuk Admin Dev &amp; Core Programmer: Pasif Mutlak Unique World Job, Upgrade Kristal Skill (Lv.1–Lv.5), Efek Medan Menara (Lt. 41–100), Pipeline Combat, dan Skema Save ALTA2.</p>
+      <h1 class="hero-title">Patch Minor v1.9.1 &amp; Master Blueprint v1.9</h1>
+      <p class="hero-desc">Laporan pembaruan inti untuk Admin Dev &amp; Core Programmer: Rebalance regenerasi vitalitas HP/MP, penurunan ambang segel Menara kondisi sekarat, serta spesifikasi lengkap sistem endgame v1.9.</p>
 
       <div class="meta-grid">
         <div class="meta-pill">
@@ -582,7 +714,8 @@
     </header>
 
     <!-- STICKY NAVIGATION -->
-    <nav class="nav-strip" aria-label="Navigasi Modul v1.9">
+    <nav class="nav-strip" aria-label="Navigasi Modul ALTA">
+      <a href="#patch-191" class="nav-hotfix">★ v1.9.1 Patch</a>
       <a href="#modul-1">1. Unique Job</a>
       <a href="#modul-2">2. Kristal Skill</a>
       <a href="#modul-3">3. Medan Menara</a>
@@ -591,6 +724,85 @@
       <a href="#modul-6">6. Save &amp; Sanitizer</a>
       <a href="#modul-7">7. Log In-Game</a>
     </nav>
+
+    <!-- PATCH MINOR v1.9.1 -->
+    <section id="patch-191" class="module-card patch-highlight">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num patch-num">PATCH v1.9.1</span>
+          <h2 class="module-title">Balance Update: Regenerasi Vital &amp; Batas Segel Menara</h2>
+        </div>
+        <span class="tag tag-baru">TERBARU</span>
+      </div>
+
+      <div class="balance-grid">
+        <div class="balance-card buff-box">
+          <div class="balance-head">
+            <strong>Regenerasi Alami HP &amp; MP</strong>
+            <span class="tag tag-buff">BUFF ↑</span>
+          </div>
+          <div class="stat-shift">
+            <span>HP Regen</span>
+            <span><span class="val-old">1 / 40s</span> → <span class="val-new-buff">1 / 25s (+60%)</span></span>
+          </div>
+          <div class="stat-shift">
+            <span>MP Regen</span>
+            <span><span class="val-old">0.2 / s</span> → <span class="val-new-buff">0.3 / s (+50%)</span></span>
+          </div>
+        </div>
+
+        <div class="balance-card nerf-box">
+          <div class="balance-head">
+            <strong>Batas Toleransi Segel Menara</strong>
+            <span class="tag tag-nerf">NERF ↓</span>
+          </div>
+          <div class="stat-shift">
+            <span>Syarat Buka Segel</span>
+            <span><span class="val-old">50% Max HP</span> → <span class="val-new-nerf">30% Max HP</span></span>
+          </div>
+          <div class="stat-shift">
+            <span>Contoh (92 Max HP)</span>
+            <span><span class="val-old">46 HP</span> → <span class="val-new-nerf">28 HP</span></span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Rincian Teknis Implementasi untuk Core Dev</h3>
+      <ul class="spec-list">
+        <li><strong>Percepatan Interval HP Regen (<code class="inline">40s → 25s</code>):</strong> Ubah konstanta interval pemulihan pasif HP alami dari <code class="inline">40</code> detik menjadi <code class="inline">25</code> detik (<code class="inline">+1 HP / 25s</code>). Pastikan bonus pengali dari item Fusi, Gelar, dan Pasif Mutlak <em>Saint</em> (<code class="inline">+60%</code>) tetap dihitung di atas laju baru ini.</li>
+        <li><strong>Peningkatan Laju MP Regen (<code class="inline">0.2/s → 0.3/s</code>):</strong> Ubah laju pemulihan dasar MP per detik dari <code class="inline">0.2</code> menjadi <code class="inline">0.3</code> (<code class="inline">+50%</code>).</li>
+        <li><strong>Penurunan Ambang Batas Segel Menara (<code class="inline">50% → 30%</code>):</strong> Pada mekanik <em>Peringatan Kritis Darurat: Kondisi Sekarat</em>, segel <strong>Menara ALTA 100 Lantai</strong> otomatis terbuka kembali segera setelah HP pemain mencapai minimal <code class="inline">Math.ceil(maxHp * 0.30)</code> (turun dari sebelumnya <code class="inline">50%</code>).</li>
+        <li><strong>Sinkronisasi Teks &amp; Kalkulasi Timer UI (Tab Status):</strong>
+          Perbarui teks peringatan darurat menjadi: <em>"Segel otomatis terbuka saat HP pulih mencapai 30%."</em> serta perbarui indikator kecepatan dan hitung mundur buka segel menjadi <code class="inline">(+1/25s)</code> dengan rumus <code class="inline">sisaDetik = kekuranganHpKe30Persen * 25</code>.</li>
+      </ul>
+
+      <div class="code-card">
+        <div class="code-topbar">
+          <span class="code-lang">JavaScript • Konstanta Balance v1.9.1 &amp; Helper Segel Menara</span>
+          <button class="copy-btn" data-copy="js-balance-191">Salin Kode</button>
+        </div>
+        <pre id="js-balance-191">const BALANCE_V191 = {
+  HP_REGEN_SECONDS: 25,       // Diubah dari 40s -> 25s (+1 HP setiap 25 detik)
+  MP_REGEN_PER_SEC: 0.3,      // Diubah dari 0.2/s -> 0.3/s
+  TOWER_UNLOCK_HP_RATIO: 0.30 // Diubah dari 0.50 (50%) -> 0.30 (30% Max HP)
+};
+
+function getTowerSealStatus(currentHp, maxHp) {
+  const requiredHp = Math.ceil(maxHp * BALANCE_V191.TOWER_UNLOCK_HP_RATIO);
+  const missingHp = Math.max(0, requiredHp - Math.floor(currentHp));
+  const unlockSeconds = missingHp * BALANCE_V191.HP_REGEN_SECONDS;
+
+  return {
+    isSealed: Math.floor(currentHp) &lt; requiredHp,
+    requiredHp,
+    missingHp,
+    unlockSeconds
+  };
+}</pre>
+      </div>
+    </section>
+
+    <div class="section-divider">ARSIP SPESIFIKASI INTI • MASTER BLUEPRINT v1.9</div>
 
     <!-- MODUL 1 -->
     <section id="modul-1" class="module-card">
@@ -938,6 +1150,14 @@ function sanitizePlayerV19(player, validSkillIds) {
 
       <div class="ingame-log-list">
         <div class="ingame-item">
+          <span class="tag tag-buff">BUFF ↑</span>
+          <div><strong>Regenerasi Alami HP &amp; MP (v1.9.1):</strong> Pemulihan alami HP dipercepat dari 1/40 detik menjadi 1/25 detik (+60%), dan pemulihan alami MP ditingkatkan dari 0.2/detik menjadi 0.3/detik (+50%).</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-nerf">NERF ↓</span>
+          <div><strong>Penurunan Batas Segel Menara (v1.9.1):</strong> Ambang batas minimal HP untuk membuka segel Menara ALTA 100 Lantai saat kondisi sekarat diturunkan dari 50% menjadi 30% Max HP.</div>
+        </div>
+        <div class="ingame-item">
           <span class="tag tag-baru">BARU</span>
           <div><strong>Pasif Mutlak Unique World Job:</strong> Hero (Cahaya Penakluk: +35% damage Monster Unik/Boss &amp; kebal medan Menara), Saint (Berkah Keabadian: Regen +60% &amp; pemulihan darurat 40% Max HP 1x/battle saat HP &lt; 25%), dan Raja Iblis (Otoritas Kegelapan: Lifesteal 18% HP / 8% MP &amp; drop Artefak Tersegel +15%).</div>
         </div>
@@ -959,13 +1179,13 @@ function sanitizePlayerV19(player, validSkillIds) {
         </div>
         <div class="ingame-item">
           <span class="tag tag-ubah">UBAH</span>
-          <div><strong>Kompatibilitas Save ALTA2:</strong> Migrasi otomatis data progres dari v1.8 ke v1.9 dengan validasi sanitizer penuh.</div>
+          <div><strong>Kompatibilitas Save ALTA2:</strong> Migrasi otomatis data progres dari v1.8 ke v1.9+ dengan validasi sanitizer penuh.</div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      SISTEM - ALTA • Portal Log Perubahan &amp; Laporan Teknis v1.9
+      SISTEM - ALTA • Portal Log Perubahan &amp; Laporan Teknis v1.9.1
     </footer>
   </div>
 
