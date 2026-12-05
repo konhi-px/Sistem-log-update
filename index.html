@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | v1.9 Blueprint & Audit Revisi Admin Dev</title>
+  <title>SISTEM - ALTA | Serah-Terima Audit & Blueprint v1.9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +13,11 @@
       --bg-surface: #10121b;
       --bg-elevated: #171a26;
       --bg-code: #090b10;
-      --border-subtle: rgba(255, 255, 255, 0.14);
-      --border-crimson: rgba(251, 113, 133, 0.45);
-      --border-cyan: rgba(56, 189, 248, 0.45);
-      --border-emerald: rgba(52, 211, 153, 0.45);
-      --border-amber: rgba(251, 191, 36, 0.48);
+      --border-subtle: rgba(255, 255, 255, 0.15);
+      --border-crimson: rgba(251, 113, 133, 0.48);
+      --border-cyan: rgba(56, 189, 248, 0.48);
+      --border-emerald: rgba(52, 211, 153, 0.48);
+      --border-amber: rgba(251, 191, 36, 0.52);
       --text-primary: #ffffff;
       --text-body: #f1f5f9;
       --text-label: #dbeafe;
@@ -76,7 +76,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan), var(--accent-emerald));
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-crimson), var(--accent-cyan));
     }
 
     .status-bar {
@@ -92,29 +92,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(251, 191, 36, 0.18);
       border: 1px solid var(--border-amber);
       color: var(--accent-gold);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       letter-spacing: 0.4px;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-gold);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-gold);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .date-tag {
@@ -140,10 +126,10 @@
     }
 
     .blueprint-notice {
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(251, 191, 36, 0.14);
       border: 1px solid var(--border-amber);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       font-size: 13px;
       color: var(--text-primary);
       margin-bottom: 16px;
@@ -155,12 +141,12 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 8px;
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 9px 12px;
@@ -213,14 +199,14 @@
       padding: 6px 11px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       transition: all 0.2s ease;
     }
 
-    .nav-strip a.nav-audit {
+    .nav-strip a.nav-handover {
       color: var(--accent-gold);
       border-color: var(--border-amber);
-      background: rgba(251, 191, 36, 0.14);
+      background: rgba(251, 191, 36, 0.16);
     }
 
     .nav-strip a.nav-hotfix {
@@ -247,9 +233,15 @@
       scroll-margin-top: 68px;
     }
 
+    .module-card.handover-highlight {
+      border: 1.5px solid var(--border-amber);
+      background: linear-gradient(165deg, #1b1712, #10131e);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    }
+
     .module-card.audit-highlight {
-      border-color: var(--border-amber);
-      background: linear-gradient(160deg, #1d1911, #111420);
+      border-color: var(--border-cyan);
+      background: linear-gradient(160deg, #111924, #10121b);
     }
 
     .module-card.patch-highlight {
@@ -291,6 +283,12 @@
       border-color: var(--border-amber);
     }
 
+    .mod-num.cyan-num {
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--border-cyan);
+    }
+
     .mod-num.patch-num {
       color: var(--accent-emerald);
       background: rgba(52, 211, 153, 0.18);
@@ -316,6 +314,18 @@
       background: rgba(251, 191, 36, 0.18);
       color: var(--accent-gold);
       border: 1px solid var(--border-amber);
+    }
+
+    .tag-high {
+      background: rgba(244, 63, 94, 0.22);
+      color: var(--accent-crimson);
+      border: 1px solid var(--border-crimson);
+    }
+
+    .tag-med {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-cyan);
     }
 
     .tag-baru {
@@ -352,7 +362,7 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--accent-gold);
-      margin: 14px 0 8px;
+      margin: 16px 0 8px;
     }
 
     .spec-list {
@@ -384,11 +394,174 @@
     code.inline {
       font-family: var(--font-mono);
       font-size: 12px;
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
       color: var(--accent-cyan);
       padding: 1px 6px;
       border-radius: 5px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    /* Handover Specific Styling */
+    .handover-block {
+      background: #0b0d14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+
+    .handover-block-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: #34d399;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      border-color: var(--border-emerald);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--accent-emerald);
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .priority-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+
+    .priority-box.high {
+      border-left: 3px solid var(--accent-crimson);
+    }
+
+    .priority-box.med {
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .priority-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .priority-head strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .test-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .test-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .test-num {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid var(--border-amber);
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .release-lock {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid var(--border-crimson);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .release-lock strong {
+      color: var(--accent-crimson);
+    }
+
+    .signoff-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-label);
+    }
+
+    .signoff-bar strong {
+      color: var(--accent-gold);
     }
 
     /* Audit Grid */
@@ -402,7 +575,7 @@
     .audit-item {
       background: #0b0d14;
       border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-gold);
+      border-left: 3px solid var(--accent-cyan);
       border-radius: 10px;
       padding: 11px 13px;
     }
@@ -411,7 +584,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--accent-cyan);
       margin-bottom: 4px;
     }
 
@@ -582,45 +755,6 @@
       border: 1px solid var(--border-crimson);
     }
 
-    /* Formula Box */
-    .formula-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .formula-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .formula-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 5px;
-    }
-
-    .formula-math {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-cyan);
-      background: #080a0f;
-      padding: 7px 9px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      overflow-x: auto;
-    }
-
-    .formula-note {
-      font-size: 12px;
-      color: var(--text-label);
-    }
-
     /* Pipeline Steps */
     .pipeline {
       display: flex;
@@ -758,35 +892,40 @@
     <!-- HERO HEADER -->
     <header class="hero">
       <div class="status-bar">
-        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • BLUEPRINT v1.9 (REVISI AUDIT)</span>
+        <span class="live-badge">🟡 DRAF REVIEW INTERNAL • ALTA v1.9</span>
         <span class="date-tag">5 Des 2026</span>
       </div>
-      <h1 class="hero-title">ALTA v1.9 | Blueprint Teknis &amp; Revisi Audit Admin Dev</h1>
-      <p class="hero-desc">Dokumen acuan implementasi resmi untuk Tim DV ATLA: mencakup seluruh hasil audit teknis Admin Dev (Combat Pipeline, Elemental Break, Scaling Skill Lv.1–5, Validasi HP Regen, Migrasi Save Aman, dan Rebalance Unique Job) beserta arsip patch balance v1.9.1.</p>
+      <h1 class="hero-title">ALTA v1.9 | Draf Serah-Terima Audit &amp; Blueprint Teknis</h1>
+      <p class="hero-desc">Dokumen serah-terima resmi dari Tim Audit / Admin Dev kepada Core Dev (Dev Inti) untuk pemeriksaan sistem, validasi kode, pengujian keamanan data pemain, dan persetujuan masuk tahap beta testing.</p>
 
       <div class="blueprint-notice">
-        <strong>STATUS DOKUMEN — BLUEPRINT &amp; REVISI KONSEP v1.9:</strong> Seluruh fitur pada v1.9 masih berstatus <em>rancangan teknis teraudit</em> sebagai acuan implementasi Core Programmer dan <strong>belum diterapkan ke build live game utama</strong> (build live saat ini berjalan di v1.8).
+        <strong>PERINGATAN STATUS RILIS:</strong> Dokumen ini belum merupakan persetujuan rilis final. Build live game utama tetap berada di <strong>v1.8</strong> sampai implementasi <strong>Blueprint v1.9</strong> dinyatakan lolos pengujian Dev Inti dan beta testing.
       </div>
 
       <div class="meta-grid">
         <div class="meta-pill">
-          <span>Status Rilis</span>
-          <strong>Blueprint v1.9 (Siap Eksekusi Kode)</strong>
+          <span>Tujuan</span>
+          <strong>Core Dev / Dev Inti</strong>
         </div>
         <div class="meta-pill">
-          <span>Alur Tim DV ATLA</span>
-          <strong>Audit Admin Dev → Core Dev → Beta Test</strong>
+          <span>Status</span>
+          <strong>🟡 DRAF REVIEW INTERNAL</strong>
         </div>
         <div class="meta-pill">
-          <span>Keamanan Save</span>
-          <strong>ALTA2 + Auto-Backup Pra-Migrasi</strong>
+          <span>Build Live</span>
+          <strong>v1.8</strong>
+        </div>
+        <div class="meta-pill">
+          <span>Blueprint / Balance</span>
+          <strong>v1.9 / Patch v1.9.1</strong>
         </div>
       </div>
     </header>
 
     <!-- STICKY NAVIGATION -->
     <nav class="nav-strip" aria-label="Navigasi Modul ALTA">
-      <a href="#audit-admin" class="nav-audit">★ Audit Admin Dev</a>
+      <a href="#serah-terima" class="nav-handover">★ Serah-Terima Audit</a>
+      <a href="#audit-admin">Ringkasan Audit</a>
       <a href="#patch-191" class="nav-hotfix">Balance v1.9.1</a>
       <a href="#modul-1">1. Unique Job</a>
       <a href="#modul-2">2. Skill Lv.1–5</a>
@@ -794,22 +933,121 @@
       <a href="#modul-4">4. Regen &amp; UI</a>
       <a href="#modul-5">5. Combat Pipeline</a>
       <a href="#modul-6">6. Save Migration</a>
-      <a href="#modul-7">7. Draft Log Game</a>
+      <a href="#modul-7">7. Draft Changelog</a>
     </nav>
 
-    <!-- AUDIT & REVISI ADMIN DEV -->
+    <!-- FITUR SERAH TERIMA DARI TIM AUDIT -->
+    <section id="serah-terima" class="module-card handover-highlight">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num audit-num">SERAH-TERIMA AUDIT</span>
+          <h2 class="module-title">Draf Serah-Terima Audit Admin Dev → Dev Inti</h2>
+        </div>
+        <span class="tag tag-audit">MENUNGGU PEMERIKSAAN</span>
+      </div>
+
+      <!-- 1. Tujuan Review -->
+      <div class="handover-block">
+        <div class="handover-block-title">
+          <span>1. Tujuan Review</span>
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-body); margin-bottom: 6px;">
+          Blueprint <strong>v1.9</strong> diserahkan kepada seluruh <strong>Dev Inti</strong> untuk dilakukan pemeriksaan menyeluruh terhadap rancangan sistem, validasi kode, keamanan data pemain, keseimbangan gameplay, dan kesiapan implementasi.
+        </p>
+        <p style="font-size: 13px; color: var(--accent-gold); font-weight: 600;">
+          Dokumen ini belum merupakan persetujuan rilis final.
+        </p>
+      </div>
+
+      <!-- 2. Modul yang Wajib Dicek Dev Inti -->
+      <div class="handover-block">
+        <div class="handover-block-title">
+          <span>2. Modul yang Wajib Dicek Dev Inti</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-cyan);" id="check-counter">0 / 9 Dicek</span>
+        </div>
+        <div class="checklist-grid" id="dev-checklist">
+          <label class="check-item"><input type="checkbox" data-check="m1" /><span>Unique Job: HERO, SAINT, DEMON_LORD</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m2" /><span>Skill Upgrade Lv.1–5 dan perhitungan scaling</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m3" /><span>Elemental Break dan anti-multiplier ganda</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m4" /><span>HP Regen, MP Regen, serta validasi fase</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m5" /><span>Combat Pipeline dan trigger pasif Saint</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m6" /><span>Save Migration ALTA1/ALTA2 ke schemaVersion 19</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m7" /><span>UI Mobile, navigasi 6 tab, dan filter inventaris</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m8" /><span>Balance v1.9.1</span></label>
+          <label class="check-item"><input type="checkbox" data-check="m9" /><span>Draft changelog game utama</span></label>
+        </div>
+      </div>
+
+      <!-- 3. Temuan Audit Awal -->
+      <div class="handover-block">
+        <div class="handover-block-title">
+          <span>3. Temuan Audit Awal</span>
+        </div>
+        <div class="priority-grid">
+          <div class="priority-box high">
+            <div class="priority-head">
+              <strong>Prioritas Tinggi</strong>
+              <span class="tag tag-high">KRITIS</span>
+            </div>
+            <ul class="spec-list">
+              <li>Pastikan backup save benar-benar berhasil sebelum migrasi. Jika penyimpanan backup gagal, migrasi sebaiknya dibatalkan, bukan tetap diteruskan.</li>
+              <li>Verifikasi proses migrasi tidak menimpa save asli ketika validasi gagal.</li>
+              <li>Uji seluruh jalur HP berubah agar trigger Saint tidak berulang atau terlewat.</li>
+              <li>Pastikan Elemental Break tidak dihitung dua kali oleh skill dan combat pipeline.</li>
+            </ul>
+          </div>
+
+          <div class="priority-box med">
+            <div class="priority-head">
+              <strong>Prioritas Menengah</strong>
+              <span class="tag tag-med">VERIFIKASI</span>
+            </div>
+            <ul class="spec-list">
+              <li>Periksa konsistensi formula skill, pembulatan, cooldown, dan batas minimum.</li>
+              <li>Uji regen saat pergantian fase, HP penuh, timer tidak valid, dan jeda permainan.</li>
+              <li>Uji tombol salin kode dengan fallback apabila Clipboard API tidak tersedia.</li>
+              <li>Periksa UI di layar mobile dan desktop.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Permintaan Pengujian Dev Inti -->
+      <div class="handover-block">
+        <div class="handover-block-title">
+          <span>4. Permintaan Pengujian Dev Inti</span>
+        </div>
+        <ol class="test-steps">
+          <li><span class="test-num">1</span><span>Static code review seluruh modul.</span></li>
+          <li><span class="test-num">2</span><span>Pengujian integrasi antar-modul.</span></li>
+          <li><span class="test-num">3</span><span>Pengujian save lama, save rusak, dan migrasi berulang.</span></li>
+          <li><span class="test-num">4</span><span>Pengujian combat serta balance ketiga Unique Job.</span></li>
+          <li><span class="test-num">5</span><span>Pengujian UI dan fungsi interaktif.</span></li>
+          <li><span class="test-num">6</span><span>Dokumentasi bug, hasil pengujian, serta status perbaikan.</span></li>
+          <li><span class="test-num">7</span><span>Konfirmasi apakah blueprint siap masuk tahap beta testing.</span></li>
+        </ol>
+      </div>
+
+      <!-- 5. Keputusan Rilis -->
+      <div class="release-lock">
+        <strong>5. Keputusan Rilis:</strong> Blueprint v1.9 belum boleh dianggap sebagai fitur live sampai implementasi selesai, hasil pengujian Dev Inti dinyatakan lolos, dan beta testing memberikan persetujuan. Changelog rilis game utama hanya boleh dipublikasikan setelah fitur benar-benar terpasang dan tervalidasi.
+      </div>
+
+      <div class="signoff-bar">
+        <span>Diterbitkan oleh: <strong>Admin Dev / Tim Audit ALTA</strong></span>
+        <span>Status akhir: <strong>Menunggu pemeriksaan Dev Inti</strong></span>
+      </div>
+    </section>
+
+    <!-- RINGKASAN REVISI AUDIT ADMIN DEV -->
     <section id="audit-admin" class="module-card audit-highlight">
       <div class="module-header">
         <div class="module-title-wrap">
-          <span class="mod-num audit-num">AUDIT &amp; REVISI</span>
-          <h2 class="module-title">Hasil Audit Teknis Admin Dev — ALTA v1.9</h2>
+          <span class="mod-num cyan-num">REVISI AUDIT</span>
+          <h2 class="module-title">Penyesuaian Teknis yang Sudah Diterapkan di Blueprint v1.9</h2>
         </div>
-        <span class="tag tag-audit">REVISI KONSEP</span>
+        <span class="tag tag-inti">TERINTEGRASI</span>
       </div>
-
-      <p style="font-size: 13.5px; color: var(--text-body); margin-bottom: 10px;">
-        Seluruh 7 poin koreksi di bawah ini telah dikunci ke dalam spesifikasi teknis v1.9 untuk mencegah celah eksploitasi, perkalian ganda, maupun risiko kerusakan data penyimpanan pemain:
-      </p>
 
       <div class="audit-grid">
         <div class="audit-item">
@@ -826,19 +1064,15 @@
         </div>
         <div class="audit-item">
           <div class="audit-item-head">4. HP REGEN</div>
-          <p>Validasi timer regen non-negatif (<code class="inline">Math.max(0, t)</code>), penguncian batas atas <code class="inline">Max HP</code>, dan pemblokiran regen saat fase terlarang (<code class="inline">IN_BATTLE</code> / <code class="inline">DEFEAT</code>).</p>
+          <p>Validasi timer regen non-negatif (<code class="inline">Math.max(0, t)</code>), penguncian batas atas <code class="inline">Max HP</code>, dan pemblokiran regen saat fase terlarang (<code class="inline">IN_BATTLE</code> / <code class="inline">DEFEAT</code> / <code class="inline">PAUSED</code>).</p>
         </div>
         <div class="audit-item">
-          <div class="audit-item-head">5. SAVE MIGRATION</div>
-          <p>Wajib membuat cadangan mentah (<code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>) sebelum migrasi, bersifat idempoten (<code class="inline">schemaVersion: 19</code>), dan otomatis <em>rollback</em> tanpa menghapus progres jika gagal.</p>
+          <div class="audit-item-head">5. SAVE MIGRATION (STRICT BACKUP)</div>
+          <p>Backup mentah (<code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>) wajib sukses tersimpan sebelum migrasi; jika gagal, migrasi dibatalkan total dan progres lama tetap utuh.</p>
         </div>
         <div class="audit-item">
           <div class="audit-item-head">6. JOB BALANCING</div>
           <p>Rebalance angka <code class="inline">HERO</code>, <code class="inline">SAINT</code>, dan <code class="inline">DEMON_LORD</code> agar punya identitas eksklusif dan <em>trade-off</em> jelas tanpa satu pilihan mutlak terbaik.</p>
-        </div>
-        <div class="audit-item">
-          <div class="audit-item-head">7. SISTEM LOG</div>
-          <p>Seluruh revisi tercatat sebagai pembaruan rancangan blueprint v1.9 tanpa menghapus fitur lama dan tanpa klaim rilis sebelum kode utama terpasang.</p>
         </div>
       </div>
     </section>
@@ -917,40 +1151,40 @@
               <td><span class="job-badge job-hero">HERO</span><br /><small style="color: var(--accent-cyan);">Boss Slayer</small></td>
               <td>
                 <strong>Cahaya Penakluk:</strong><br />
-                • <code class="inline">+25%</code> Total Damage ke <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code> (revisi dari <code class="inline">+35%</code>).<br />
-                • Mengurangi efek penalti Medan Menara sebesar <code class="inline">50%</code> (revisi dari kebal <code class="inline">100%</code> agar Potion &amp; Fusi tetap berguna).
+                • <code class="inline">+25%</code> Total Damage ke <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code>.<br />
+                • Mengurangi efek penalti Medan Menara sebesar <code class="inline">50%</code> (agar Potion &amp; item Fusi tetap relevan).
               </td>
               <td>
                 <strong>Tebasan Pahlawan</strong> (<code class="inline">job_hero_slash</code>)<br />
                 • Biaya: <code class="inline">45 MP</code> | Cooldown: <code class="inline">3 giliran</code><br />
-                • Efek: <code class="inline">240% ATK</code> (revisi dari <code class="inline">260%</code>) + adopsi elemen kelemahan target. Unggul di Boss, namun tetap butuh sustain eksternal.
+                • Efek: <code class="inline">240% ATK</code> + adopsi elemen kelemahan target. Unggul di Boss, namun tetap butuh sustain eksternal.
               </td>
             </tr>
             <tr>
               <td><span class="job-badge job-saint">SAINT</span><br /><small style="color: var(--accent-cyan);">Sustain &amp; Anchor</small></td>
               <td>
                 <strong>Berkah Keabadian:</strong><br />
-                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+45%</code> (revisi dari <code class="inline">+60%</code>).<br />
-                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP turun ke <code class="inline">1%–25% Max HP</code> di fase <code class="inline">IN_BATTLE</code>, pulih <code class="inline">35% Max HP</code> (revisi dari <code class="inline">40%</code>).
+                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+45%</code>.<br />
+                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP turun ke <code class="inline">1%–25% Max HP</code> di fase <code class="inline">IN_BATTLE</code>, pulih <code class="inline">35% Max HP</code>.
               </td>
               <td>
                 <strong>Penghakiman Suci</strong> (<code class="inline">job_saint_judgment</code>)<br />
                 • Biaya: <code class="inline">55 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">190% Max(ATK, MATK)</code> + pulih <code class="inline">15% Max HP</code> (revisi dari <code class="inline">210%</code> / <code class="inline">20%</code>). Survivability tertinggi, namun DPS lebih lambat.
+                • Efek: <code class="inline">190% Max(ATK, MATK)</code> + pulih <code class="inline">15% Max HP</code> pemain. Survivability tertinggi, namun DPS lebih lambat.
               </td>
             </tr>
             <tr>
               <td><span class="job-badge job-demon">RAJA IBLIS</span><br /><code class="inline">DEMON_LORD</code></td>
               <td>
                 <strong>Otoritas Kegelapan:</strong><br />
-                • <strong>Lifesteal:</strong> Pulih HP <code class="inline">12%</code> &amp; MP <code class="inline">4%</code> dari <em>final damage</em> (revisi dari <code class="inline">18%</code> / <code class="inline">8%</code>).<br />
+                • <strong>Lifesteal:</strong> Pulih HP <code class="inline">12%</code> &amp; MP <code class="inline">4%</code> dari <em>final damage</em>.<br />
                 • <strong>Trade-off Risiko:</strong> Menerima <code class="inline">+10%</code> damage dari musuh.<br />
-                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+12%</code> (revisi dari <code class="inline">+15%</code>).
+                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+12%</code>.
               </td>
               <td>
                 <strong>Gerhana Kehancuran</strong> (<code class="inline">job_demon_eclipse</code>)<br />
                 • Biaya: <code class="inline">65 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">275% Max(ATK, MATK)</code> + tembus <code class="inline">25% DEF</code> (revisi dari <code class="inline">290%</code> / <code class="inline">30%</code>). Burst &amp; farming tinggi, tetapi rentan tumbang jika terkena stun/burst.
+                • Efek: <code class="inline">275% Max(ATK, MATK)</code> + tembus <code class="inline">25% DEF</code>. Burst &amp; farming tinggi, tetapi rentan tumbang jika terkena burst/stun.
               </td>
             </tr>
           </tbody>
@@ -1101,7 +1335,7 @@ function tickSafeHpRegen(player, gameState, deltaSec) {
   }
 
   // 2. Validasi delta waktu &amp; cegah overcap Max HP
-  const safeDelta = Number.isFinite(deltaSec) && deltaSec &gt; 0 ? deltaSec : 0;
+  const safeDelta = Number.isFinite(deltaSec) &amp;&amp; deltaSec &gt; 0 ? deltaSec : 0;
   if (player.hp &gt;= player.maxHp) {
     player.hp = player.maxHp;
     player.hpRegenElapsed = 0;
@@ -1236,26 +1470,30 @@ function resolveElementalDamage(damageAfterJob, attackElement, enemy, actionCont
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 06</span>
-          <h2 class="module-title">Save Migration Aman (Backup, Idempoten &amp; Rollback)</h2>
+          <h2 class="module-title">Save Migration Aman (Strict Backup, Idempoten &amp; Rollback)</h2>
         </div>
-        <span class="tag tag-audit">REVISI SAVE</span>
+        <span class="tag tag-high">PRIORITAS TINGGI</span>
       </div>
 
       <ul class="spec-list">
-        <li><strong>Auto-Backup Pra-Migrasi:</strong> Sebelum memodifikasi struktur save lama (<code class="inline">ALTA1</code> atau <code class="inline">ALTA2</code> v1.8), simpan salinan mentah ke <code class="inline">localStorage.setItem('ALTA_SAVE_BACKUP_PRE_V19', rawString)</code>.</li>
+        <li><strong>Strict Auto-Backup Pra-Migrasi:</strong> Sebelum memodifikasi save lama (<code class="inline">ALTA1</code> atau <code class="inline">ALTA2</code> v1.8), sistem wajib menyimpan dan memverifikasi salinan mentah ke <code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>. <strong>Jika penyimpanan backup gagal, migrasi wajib dibatalkan</strong> dan progres asli dipertahankan.</li>
         <li><strong>Idempoten (Anti-Migrasi Berulang):</strong> Gunakan penanda <code class="inline">schemaVersion: 19</code>. Jika save sudah memiliki <code class="inline">schemaVersion &gt;= 19</code>, lewati proses migrasi dan langsung jalankan validasi sanitizer ringan.</li>
-        <li><strong>Proteksi Kegagalan (Rollback Otomatis):</strong> Seluruh proses dibungkus <code class="inline">try { ... } catch (err) { ... }</code>. Jika terjadi error parsing atau validasi, <strong>jangan timpa save utama</strong>; pertahankan data asli dan tampilkan notifikasi kegagalan migrasi yang aman.</li>
+        <li><strong>Proteksi Kegagalan (Rollback Otomatis):</strong> Seluruh proses dibungkus <code class="inline">try { ... } catch (err) { ... }</code>. Jika terjadi error parsing atau validasi, <strong>jangan timpa save utama</strong>; pertahankan data asli dan tampilkan peringatan pembatalan migrasi.</li>
       </ul>
 
       <div class="code-card">
         <div class="code-topbar">
-          <span class="code-lang">JavaScript • safeMigrateToV19() dengan Backup &amp; Rollback Otomatis</span>
+          <span class="code-lang">JavaScript • safeMigrateToV19() dengan Strict Backup-Abort &amp; Rollback</span>
           <button class="copy-btn" data-copy="js-save-migration">Salin Kode</button>
         </div>
         <pre id="js-save-migration">const BACKUP_KEY_V19 = 'ALTA_SAVE_BACKUP_PRE_V19';
 
 function safeMigrateToV19(rawSaveString, parseLegacySaveFn, validSkillIds) {
   try {
+    if (typeof rawSaveString !== 'string' || !rawSaveString.trim()) {
+      throw new Error('String save kosong atau tidak valid.');
+    }
+
     const decoded = parseLegacySaveFn(rawSaveString);
     if (!decoded || typeof decoded !== 'object') {
       throw new Error('Payload save tidak valid atau korup.');
@@ -1266,14 +1504,18 @@ function safeMigrateToV19(rawSaveString, parseLegacySaveFn, validSkillIds) {
       return { ok: true, data: sanitizePlayerV19(decoded, validSkillIds), migrated: false };
     }
 
-    // 2. Buat backup mentah sebelum melakukan perubahan apa pun
+    // 2. STRICT BACKUP: Wajib berhasil disimpan dan terverifikasi sebelum migrasi lanjut
     try {
       localStorage.setItem(BACKUP_KEY_V19, rawSaveString);
-    } catch (_) {
-      // Tetap lanjutkan jika kuota storage penuh, namun jangan hapus save asli
+      const verifiedBackup = localStorage.getItem(BACKUP_KEY_V19);
+      if (verifiedBackup !== rawSaveString) {
+        throw new Error('Verifikasi isi backup tidak cocok.');
+      }
+    } catch (backupErr) {
+      throw new Error('Gagal membuat backup save pra-migrasi. Migrasi dibatalkan.');
     }
 
-    // 3. Klona objek agar objek asli tidak rusak di tengah jalan
+    // 3. Klona objek agar save asli tidak pernah berubah sebelum validasi lulus penuh
     const draft = JSON.parse(JSON.stringify(decoded));
     draft.skillLevels = draft.skillLevels || {};
     draft.crystals = Array.isArray(draft.crystals) ? draft.crystals : [];
@@ -1288,12 +1530,12 @@ function safeMigrateToV19(rawSaveString, parseLegacySaveFn, validSkillIds) {
 
     return { ok: true, data: sanitized, migrated: true };
   } catch (err) {
-    // 4. Rollback: jangan hapus atau timpa progres pemain apabila migrasi gagal
-    console.error('[ALTA Save Migration Error]', err);
+    // 4. Rollback total: jangan hapus atau timpa save asli apabila backup/migrasi gagal
+    console.error('[ALTA Save Migration Aborted]', err);
     return {
       ok: false,
       data: null,
-      error: 'Migrasi v1.9 dibatalkan demi keamanan data. Progres lama tetap dipertahankan.'
+      error: err.message || 'Migrasi v1.9 dibatalkan demi keamanan data. Save asli tetap utuh.'
     };
   }
 }
@@ -1361,13 +1603,13 @@ function sanitizePlayerV19(player, validSkillIds) {
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 07</span>
-          <h2 class="module-title">Draft Changelog Game Utama (Siap Pakai Saat Rilis v1.9)</h2>
+          <h2 class="module-title">Draft Changelog Game Utama (Terkunci Hingga Lolos Beta)</h2>
         </div>
-        <span class="tag tag-audit">DRAFT RILIS</span>
+        <span class="tag tag-audit">BELUM LIVE</span>
       </div>
 
       <p style="font-size: 13px; color: var(--accent-gold); margin-bottom: 10px;">
-        Catatan: Teks di bawah ini disiapkan khusus untuk dipasang ke tab <strong>Log</strong> game utama <strong>hanya setelah</strong> Core Programmer selesai mengimplementasikan seluruh modul blueprint v1.9.
+        Aturan Keputusan Rilis: Teks di bawah ini <strong>dilarang dipublikasikan ke tab Log game utama</strong> sebelum implementasi selesai, pengujian Dev Inti dinyatakan lolos, dan beta testing memberikan persetujuan.
       </p>
 
       <div class="ingame-log-list">
@@ -1393,34 +1635,118 @@ function sanitizePlayerV19(player, validSkillIds) {
         </div>
         <div class="ingame-item">
           <span class="tag tag-ubah">UBAH</span>
-          <div><strong>Filter Inventaris, Navigasi Mobile &amp; Migrasi Save ALTA2:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), grid 6 tombol bawah anti-terpotong, serta sistem migrasi save ALTA2 dengan cadangan otomatis pra-migrasi.</div>
+          <div><strong>Filter Inventaris, Navigasi Mobile &amp; Migrasi Save ALTA2:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), grid 6 tombol bawah anti-terpotong, serta sistem migrasi save ALTA2 dengan validasi backup ketat.</div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      SISTEM - ALTA • Blueprint v1.9 &amp; Audit Revisi Admin Dev (Belum Rilis di Game Utama)
+      SISTEM - ALTA • Draf Serah-Terima Audit Admin Dev &amp; Blueprint v1.9 (Menunggu Pemeriksaan Dev Inti)
     </footer>
   </div>
 
   <script>
+    // 1. Copy to Clipboard dengan Fallback Aman (Temuan Audit Prioritas Menengah)
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      return legacyCopy(text);
+    }
+
+    function legacyCopy(text) {
+      return new Promise((resolve, reject) => {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, textarea.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) resolve();
+          else reject(new Error('execCommand copy gagal'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-copy');
         const codeEl = document.getElementById(targetId);
         if (!codeEl) return;
 
-        navigator.clipboard.writeText(codeEl.textContent).then(() => {
-          const original = btn.textContent;
-          btn.textContent = 'Tersalin!';
-          btn.classList.add('copied');
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.classList.remove('copied');
-          }, 1800);
-        });
+        copyTextWithFallback(codeEl.textContent)
+          .then(() => {
+            const original = btn.textContent;
+            btn.textContent = 'Tersalin!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1800);
+          })
+          .catch(() => {
+            const original = btn.textContent;
+            btn.textContent = 'Gagal Salin';
+            setTimeout(() => {
+              btn.textContent = original;
+            }, 1800);
+          });
       });
     });
+
+    // 2. Checklist Interaktif Pemeriksaan Modul Dev Inti
+    const CHECKLIST_STORAGE_KEY = 'ALTA_AUDIT_REVIEW_CHECKLIST_V19';
+    const checklistInputs = document.querySelectorAll('#dev-checklist input[type="checkbox"]');
+    const checkCounter = document.getElementById('check-counter');
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function updateChecklistUI() {
+      const state = loadChecklistState();
+      let checkedCount = 0;
+      checklistInputs.forEach((input) => {
+        const key = input.getAttribute('data-check');
+        const isChecked = Boolean(state[key]);
+        input.checked = isChecked;
+        input.closest('.check-item').classList.toggle('checked', isChecked);
+        if (isChecked) checkedCount++;
+      });
+      if (checkCounter) {
+        checkCounter.textContent = `${checkedCount} / ${checklistInputs.length} Dicek`;
+      }
+    }
+
+    checklistInputs.forEach((input) => {
+      input.addEventListener('change', () => {
+        const state = loadChecklistState();
+        state[input.getAttribute('data-check')] = input.checked;
+        saveChecklistState(state);
+        updateChecklistUI();
+      });
+    });
+
+    updateChecklistUI();
   </script>
 </body>
 </html>
