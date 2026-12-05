@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ALTA | Update Center &amp; Sistem Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #050914;
+    --bg-panel: rgba(12, 22, 42, 0.78);
+    --bg-card: rgba(17, 30, 56, 0.85);
+    --cyan: #5ce1ff;
+    --cyan-glow: rgba(92, 225, 255, 0.28);
+    --violet: #a78bfa;
+    --emerald: #6ee7b7;
+    --amber: #fcd34d;
+    --border: rgba(92, 225, 255, 0.22);
+    --text-main: #edf5ff;
+    --text-muted: #9fb1cc;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -5%, rgba(28, 66, 138, 0.55), transparent 70%),
+      radial-gradient(circle at 85% 30%, rgba(167, 139, 250, 0.12), transparent 45%),
+      linear-gradient(rgba(92, 225, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(92, 225, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* HEADER STICKY GLASSMORPHISM */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(6, 11, 24, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(92, 225, 255, 0.45);
+    line-height: 1.1;
+  }
+
+  .logo small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #899cbb;
+    margin-top: 3px;
+    text-shadow: none;
+  }
+
+  .build-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(92, 225, 255, 0.1);
+    border: 1px solid rgba(92, 225, 255, 0.35);
+    color: var(--cyan);
+    letter-spacing: 1px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #b8cbe7;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: var(--cyan);
+    background: rgba(92, 225, 255, 0.1);
+    border-color: rgba(92, 225, 255, 0.32);
+  }
+
+  main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 24px 18px 64px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    text-align: center;
+    padding: 64px 14px 48px;
+    position: relative;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 7.5vw, 82px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 18px 0 20px;
+    letter-spacing: 2px;
+    background: linear-gradient(95deg, #ffffff 0%, #6ce5ff 48%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid rgba(92, 225, 255, 0.65);
+    border-radius: 999px;
+    background: rgba(92, 225, 255, 0.08);
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 24px rgba(92, 225, 255, 0.16);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .badge:hover {
+    background: rgba(92, 225, 255, 0.18);
+    box-shadow: 0 0 30px rgba(92, 225, 255, 0.32);
+    transform: translateY(-1px);
+  }
+
+  .badge-secondary {
+    border-color: rgba(167, 139, 250, 0.5);
+    background: rgba(167, 139, 250, 0.08);
+    color: #ddd6fe;
+    box-shadow: none;
+  }
+
+  .badge-secondary:hover {
+    background: rgba(167, 139, 250, 0.18);
+    box-shadow: 0 0 24px rgba(167, 139, 250, 0.25);
+  }
+
+  /* GLASS HUD PANEL */
+  .section {
+    position: relative;
+    margin: 26px 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 36px rgba(2, 6, 18, 0.55);
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(92, 225, 255, 0.55), transparent);
+  }
+
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.8px;
+    color: var(--cyan);
+    margin: 0;
+  }
+
+  .sec-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #899cbb;
+  }
+
+  /* FILTER TABS UNTUK SISTEM LOG UPDATE */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .filter-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(92, 225, 255, 0.22);
+    background: rgba(11, 20, 38, 0.85);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .filter-chip:hover {
+    border-color: rgba(92, 225, 255, 0.5);
+    color: #fff;
+  }
+
+  .filter-chip.active {
+    background: rgba(92, 225, 255, 0.18);
+    border-color: var(--cyan);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(92, 225, 255, 0.22);
+  }
+
+  /* SISTEM LOG UPDATE FEED */
+  .log-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .log-entry {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid rgba(48, 75, 114, 0.75);
+    border-left: 3.5px solid var(--cyan);
+    transition: transform 0.18s ease, border-color 0.2s ease;
+  }
+
+  .log-entry:hover {
+    transform: translateX(3px);
+    border-color: rgba(92, 225, 255, 0.55);
+  }
+
+  .log-entry[data-pillar="features"] { border-left-color: var(--violet); }
+  .log-entry[data-pillar="gameplay"] { border-left-color: var(--emerald); }
+  .log-entry[data-pillar="data"] { border-left-color: var(--amber); }
+
+  .log-entry.highlight-new {
+    background: linear-gradient(135deg, rgba(24, 39, 70, 0.92), rgba(17, 30, 56, 0.88));
+    border-color: rgba(252, 211, 77, 0.42);
+    box-shadow: 0 6px 22px rgba(252, 211, 77, 0.08);
+  }
+
+  .log-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+  }
+
+  .log-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .pill-ver {
+    background: rgba(92, 225, 255, 0.12);
+    border: 1px solid rgba(92, 225, 255, 0.35);
+    color: var(--cyan);
+  }
+
+  .pill-new {
+    background: rgba(252, 211, 77, 0.16);
+    border: 1px solid rgba(252, 211, 77, 0.5);
+    color: var(--amber);
+  }
+
+  .pill-cat {
+    background: rgba(167, 139, 250, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    color: #ddd6fe;
+  }
+
+  .pill-state {
+    background: rgba(252, 211, 77, 0.12);
+    border: 1px solid rgba(252, 211, 77, 0.35);
+    color: var(--amber);
+  }
+
+  .pill-state.ready {
+    background: rgba(110, 231, 183, 0.12);
+    border-color: rgba(110, 231, 183, 0.35);
+    color: var(--emerald);
+  }
+
+  .log-entry h3 {
+    margin: 4px 0 6px;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .log-entry p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ROADMAP 4 CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid rgba(48, 75, 114, 0.8);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(92, 225, 255, 0.55);
+    box-shadow: 0 10px 26px rgba(92, 225, 255, 0.1);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .card .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: rgba(92, 225, 255, 0.1);
+    border: 1px solid rgba(92, 225, 255, 0.25);
+  }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cyan);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(92, 225, 255, 0.08);
+    border: 1px solid rgba(92, 225, 255, 0.22);
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #ffffff;
+  }
+
+  .card p,
+  .muted {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  /* DEVELOPMENT STATUS & TIMELINE */
+  .status-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(110, 231, 183, 0.1);
+    border: 1px solid rgba(110, 231, 183, 0.32);
+    color: var(--emerald);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  .timeline {
+    position: relative;
+    border-left: 2px solid rgba(91, 220, 255, 0.45);
+    padding-left: 22px;
+    margin-top: 22px;
+    margin-left: 6px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin: 22px 0;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #13223d;
+    border: 2px solid var(--cyan);
+  }
+
+  .tl-item.active::before {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    box-shadow: 0 0 12px var(--emerald);
+  }
+
+  .tl-item b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* STAY TUNED CTA */
+  .stay-tuned-box {
+    text-align: center;
+    background: linear-gradient(160deg, rgba(16, 30, 56, 0.9), rgba(9, 16, 32, 0.95));
+  }
+
+  .stay-tuned-box p {
+    max-width: 540px;
+    margin: 0 auto 20px;
+  }
+
+  footer {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #7186a8;
+    padding: 32px 16px 42px;
+    border-top: 1px solid rgba(92, 225, 255, 0.14);
+  }
+
+  /* TOAST */
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(18px);
+    background: rgba(8, 16, 32, 0.96);
+    border: 1px solid var(--cyan);
+    color: #e0f7ff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 24px rgba(92, 225, 255, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 90;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 680px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      padding: 46px 6px 34px;
+    }
+    .section {
+      padding: 22px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast">Info update tersalin!</div>
+
+<header>
+  <div class="brand-wrap">
+    <div class="logo">ALTA<small>UPDATE CENTER</small></div>
+    <span class="build-chip">NEXT PATCH LOG</span>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#dev-log">Log Update</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#status">Status</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="tag">◈ THE NEXT EVOLUTION</div>
+    <h1>ALTA<br>IS EVOLVING</h1>
+    <p>Perjalanan belum selesai. Fitur baru, peningkatan sistem, dan pengalaman bermain yang lebih baik sedang dipersiapkan untuk update mendatang.</p>
+    <div class="hero-actions">
+      <a href="#dev-log" class="badge">◈ UPCOMING UPDATE</a>
+      <a href="#roadmap" class="badge badge-secondary">Lihat Roadmap</a>
+    </div>
+  </section>
+
+  <!-- SISTEM LOG UPDATE (RENCANA & CATATAN UPDATE MENDATANG) -->
+  <section class="section" id="dev-log">
+    <div class="sec-head">
+      <h2>◈ Sistem Log Update</h2>
+      <span class="sec-meta">Catatan Rencana Update Mendatang</span>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-chip active" onclick="filterLog('all', this)">Semua (5)</button>
+      <button type="button" class="filter-chip" onclick="filterLog('system', this)">System Enhancement</button>
+      <button type="button" class="filter-chip" onclick="filterLog('features', this)">New Features</button>
+      <button type="button" class="filter-chip" onclick="filterLog('gameplay', this)">Gameplay Evolution</button>
+      <button type="button" class="filter-chip" onclick="filterLog('data', this)">Data Protection</button>
+    </div>
+
+    <div class="log-stream" id="log-stream">
+      <article class="log-entry highlight-new" data-pillar="data">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-new">BARU</span>
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Data Protection</span>
+          </div>
+          <span class="pill pill-state ready">● DALAM PENGEMBANGAN</span>
+        </div>
+        <h3>Menyimpan Perubahan User Secara Lokal (Permanen)</h3>
+        <p>Setiap perubahan, pengaturan, dan progres user akan tersimpan secara otomatis dan permanen di penyimpanan lokal perangkat agar tidak hilang atau ter-reset.</p>
+      </article>
+
+      <article class="log-entry" data-pillar="features">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">New Features</span>
+          </div>
+          <span class="pill pill-state">● DALAM PERENCANAAN</span>
+        </div>
+        <h3>Ekspansi Konten &amp; Fitur Interaktif Baru</h3>
+        <p>Penambahan fitur-fitur baru yang dirancang untuk memperluas eksplorasi dan pengalaman bermain di dunia ALTA pada rilis berikutnya.</p>
+      </article>
+
+      <article class="log-entry" data-pillar="gameplay">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Gameplay Evolution</span>
+          </div>
+          <span class="pill pill-state">● DALAM PENGEMBANGAN</span>
+        </div>
+        <h3>Penyempurnaan Mekanisme &amp; Kedalaman Interaksi</h3>
+        <p>Penyesuaian alur permainan dan interaksi antar elemen agar ritme pertarungan maupun progres terasa semakin dinamis.</p>
+      </article>
+
+      <article class="log-entry" data-pillar="system">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">System Enhancement</span>
+          </div>
+          <span class="pill pill-state ready">● OPTIMALISASI BERKELANJUTAN</span>
+        </div>
+        <h3>Peningkatan Arsitektur &amp; Efisiensi Sistem</h3>
+        <p>Optimalisasi performa lintas perangkat agar transisi antarmuka dan pemrosesan sistem berjalan semakin ringan dan responsif.</p>
+      </article>
+
+      <article class="log-entry" data-pillar="data">
+        <div class="log-meta">
+          <div class="log-tags">
+            <span class="pill pill-ver">UPCOMING</span>
+            <span class="pill pill-cat">Data Protection</span>
+          </div>
+          <span class="pill pill-state">● TAHAP RANCANGAN</span>
+        </div>
+        <h3>Sistem Cadangan &amp; Perlindungan Progres Pemain</h3>
+        <p>Penguatan mekanisme penyimpanan serta opsi pencadangan progres agar data perjalanan pemain tetap aman di berbagai kondisi.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section" id="roadmap">
+    <div class="sec-head">
+      <h2>◈ Rencana Pengembangan</h2>
+      <span class="sec-meta">4 Pilar Utama Update ALTA</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="icon">⚙️</div>
+          <span class="card-tag">PILLAR 01</span>
+        </div>
+        <h3>System Enhancement</h3>
+        <p>Optimalisasi performa dan peningkatan stabilitas sistem.</p>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="icon">✨</div>
+          <span class="card-tag">PILLAR 02</span>
+        </div>
+        <h3>New Features</h3>
+        <p>Fitur-fitur baru untuk memperluas pengalaman bermain.</p>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="icon">🎮</div>
+          <span class="card-tag">PILLAR 03</span>
+        </div>
+        <h3>Gameplay Evolution</h3>
+        <p>Penyempurnaan mekanisme dan interaksi dalam game.</p>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="icon">💾</div>
+          <span class="card-tag">PILLAR 04</span>
+        </div>
+        <h3>Data Protection</h3>
+        <p>Perhatian khusus pada penyimpanan progres pemain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPMENT STATUS -->
+  <section class="section" id="status">
+    <div class="sec-head">
+      <h2>◈ Development Status</h2>
+      <span class="sec-meta">Pipeline Rilis Update</span>
+    </div>
+    <div class="status-banner">
+      <span class="pulse-dot"></span>
+      <span>● DEVELOPMENT IN PROGRESS</span>
+    </div>
+    <p class="muted">Tanggal rilis dan detail fitur akan diumumkan setelah proses pengembangan dan pengujian selesai.</p>
+    <div class="timeline">
+      <div class="tl-item active">
+        <b>01 — Development</b>
+        <p class="muted">Pengembangan fitur dan sistem.</p>
+      </div>
+      <div class="tl-item">
+        <b>02 — Testing</b>
+        <p class="muted">Pengujian dan penyempurnaan sebelum rilis.</p>
+      </div>
+      <div class="tl-item">
+        <b>03 — Release</b>
+        <p class="muted">Update tersedia untuk pemain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAY TUNED -->
+  <section class="section stay-tuned-box">
+    <h2 style="margin-bottom: 12px;">◈ Stay Tuned</h2>
+    <p class="muted">Perubahan besar dimulai dari satu update. Terima kasih telah menjadi bagian dari perjalanan ALTA.</p>
+    <button type="button" class="badge" style="cursor: pointer;" onclick="copyUpdateInfo()">◈ Bagikan Info Update Center</button>
+  </section>
+</main>
+
+<footer>ALTA UPDATE CENTER · Official Development Hub</footer>
+
+<script>
+  function filterLog(pillar, btn) {
+    document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('#log-stream .log-entry').forEach(card => {
+      const match = pillar === 'all' || card.getAttribute('data-pillar') === pillar;
+      card.style.display = match ? 'block' : 'none';
+    });
+  }
+
+  function copyUpdateInfo() {
+    const text = 'ALTA | Update Center — THE NEXT EVOLUTION. Pantau rencana pengembangan fitur baru, peningkatan sistem, dan status rilis resmi ALTA.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('✓ Info ALTA Update Center tersalin!'));
+    } else {
+      showToast('ALTA | Update Center — THE NEXT EVOLUTION');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+
+</body>
+  </html>
