@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | v1.9.1 Patch & Master Blueprint</title>
+  <title>SISTEM - ALTA | v1.9 Blueprint & Audit Revisi Admin Dev</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       --border-crimson: rgba(251, 113, 133, 0.45);
       --border-cyan: rgba(56, 189, 248, 0.45);
       --border-emerald: rgba(52, 211, 153, 0.45);
+      --border-amber: rgba(251, 191, 36, 0.48);
       --text-primary: #ffffff;
       --text-body: #f1f5f9;
       --text-label: #dbeafe;
@@ -52,14 +53,14 @@
     }
 
     .wrapper {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
     /* Hero Header */
     .hero {
       background: linear-gradient(145deg, #16111c, #0f131f);
-      border: 1px solid var(--border-crimson);
+      border: 1px solid var(--border-amber);
       border-radius: 20px;
       padding: 22px 20px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
@@ -75,7 +76,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan), var(--accent-crimson));
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan), var(--accent-emerald));
     }
 
     .status-bar {
@@ -91,9 +92,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid var(--border-emerald);
-      color: var(--accent-emerald);
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid var(--border-amber);
+      color: var(--accent-gold);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
@@ -105,9 +106,9 @@
     .live-dot {
       width: 7px;
       height: 7px;
-      background: var(--accent-emerald);
+      background: var(--accent-gold);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-gold);
       animation: pulse 2s infinite;
     }
 
@@ -135,12 +136,26 @@
     .hero-desc {
       font-size: 14px;
       color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .blueprint-notice {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--border-amber);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-primary);
       margin-bottom: 16px;
+    }
+
+    .blueprint-notice strong {
+      color: var(--accent-gold);
     }
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 8px;
     }
 
@@ -202,6 +217,12 @@
       transition: all 0.2s ease;
     }
 
+    .nav-strip a.nav-audit {
+      color: var(--accent-gold);
+      border-color: var(--border-amber);
+      background: rgba(251, 191, 36, 0.14);
+    }
+
     .nav-strip a.nav-hotfix {
       color: var(--accent-emerald);
       border-color: var(--border-emerald);
@@ -224,6 +245,11 @@
       margin-bottom: 16px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       scroll-margin-top: 68px;
+    }
+
+    .module-card.audit-highlight {
+      border-color: var(--border-amber);
+      background: linear-gradient(160deg, #1d1911, #111420);
     }
 
     .module-card.patch-highlight {
@@ -259,6 +285,12 @@
       border-radius: 6px;
     }
 
+    .mod-num.audit-num {
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.18);
+      border-color: var(--border-amber);
+    }
+
     .mod-num.patch-num {
       color: var(--accent-emerald);
       background: rgba(52, 211, 153, 0.18);
@@ -278,6 +310,12 @@
       padding: 3px 8px;
       border-radius: 6px;
       letter-spacing: 0.4px;
+    }
+
+    .tag-audit {
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-amber);
     }
 
     .tag-baru {
@@ -351,6 +389,35 @@
       padding: 1px 6px;
       border-radius: 5px;
       border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Audit Grid */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .audit-item {
+      background: #0b0d14;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .audit-item-head {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .audit-item p {
+      font-size: 13px;
+      color: var(--text-body);
     }
 
     /* Balance Split Grid */
@@ -456,7 +523,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
+      min-width: 580px;
       font-size: 13.5px;
     }
 
@@ -691,48 +758,99 @@
     <!-- HERO HEADER -->
     <header class="hero">
       <div class="status-bar">
-        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • v1.9.1 PATCH TERBARU</span>
+        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • BLUEPRINT v1.9 (REVISI AUDIT)</span>
         <span class="date-tag">5 Des 2026</span>
       </div>
-      <h1 class="hero-title">Patch Minor v1.9.1 &amp; Master Blueprint v1.9</h1>
-      <p class="hero-desc">Laporan pembaruan inti untuk Admin Dev &amp; Core Programmer: Rebalance regenerasi vitalitas HP/MP, penurunan ambang segel Menara kondisi sekarat, serta spesifikasi lengkap sistem endgame v1.9.</p>
+      <h1 class="hero-title">ALTA v1.9 | Blueprint Teknis &amp; Revisi Audit Admin Dev</h1>
+      <p class="hero-desc">Dokumen acuan implementasi resmi untuk Tim DV ATLA: mencakup seluruh hasil audit teknis Admin Dev (Combat Pipeline, Elemental Break, Scaling Skill Lv.1–5, Validasi HP Regen, Migrasi Save Aman, dan Rebalance Unique Job) beserta arsip patch balance v1.9.1.</p>
+
+      <div class="blueprint-notice">
+        <strong>STATUS DOKUMEN — BLUEPRINT &amp; REVISI KONSEP v1.9:</strong> Seluruh fitur pada v1.9 masih berstatus <em>rancangan teknis teraudit</em> sebagai acuan implementasi Core Programmer dan <strong>belum diterapkan ke build live game utama</strong> (build live saat ini berjalan di v1.8).
+      </div>
 
       <div class="meta-grid">
         <div class="meta-pill">
-          <span>Target Implementasi</span>
-          <strong>index.html (Game Utama ALTA)</strong>
+          <span>Status Rilis</span>
+          <strong>Blueprint v1.9 (Siap Eksekusi Kode)</strong>
         </div>
         <div class="meta-pill">
           <span>Alur Tim DV ATLA</span>
-          <strong>Admin Dev → Core Dev → Beta Test</strong>
+          <strong>Audit Admin Dev → Core Dev → Beta Test</strong>
         </div>
         <div class="meta-pill">
-          <span>Kompatibilitas Save</span>
-          <strong>ALTA2 (Migrasi Otomatis v1.8)</strong>
+          <span>Keamanan Save</span>
+          <strong>ALTA2 + Auto-Backup Pra-Migrasi</strong>
         </div>
       </div>
     </header>
 
     <!-- STICKY NAVIGATION -->
     <nav class="nav-strip" aria-label="Navigasi Modul ALTA">
-      <a href="#patch-191" class="nav-hotfix">★ v1.9.1 Patch</a>
+      <a href="#audit-admin" class="nav-audit">★ Audit Admin Dev</a>
+      <a href="#patch-191" class="nav-hotfix">Balance v1.9.1</a>
       <a href="#modul-1">1. Unique Job</a>
-      <a href="#modul-2">2. Kristal Skill</a>
-      <a href="#modul-3">3. Medan Menara</a>
-      <a href="#modul-4">4. UI Mobile</a>
+      <a href="#modul-2">2. Skill Lv.1–5</a>
+      <a href="#modul-3">3. Elemental &amp; Medan</a>
+      <a href="#modul-4">4. Regen &amp; UI</a>
       <a href="#modul-5">5. Combat Pipeline</a>
-      <a href="#modul-6">6. Save &amp; Sanitizer</a>
-      <a href="#modul-7">7. Log In-Game</a>
+      <a href="#modul-6">6. Save Migration</a>
+      <a href="#modul-7">7. Draft Log Game</a>
     </nav>
 
-    <!-- PATCH MINOR v1.9.1 -->
+    <!-- AUDIT & REVISI ADMIN DEV -->
+    <section id="audit-admin" class="module-card audit-highlight">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num audit-num">AUDIT &amp; REVISI</span>
+          <h2 class="module-title">Hasil Audit Teknis Admin Dev — ALTA v1.9</h2>
+        </div>
+        <span class="tag tag-audit">REVISI KONSEP</span>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--text-body); margin-bottom: 10px;">
+        Seluruh 7 poin koreksi di bawah ini telah dikunci ke dalam spesifikasi teknis v1.9 untuk mencegah celah eksploitasi, perkalian ganda, maupun risiko kerusakan data penyimpanan pemain:
+      </p>
+
+      <div class="audit-grid">
+        <div class="audit-item">
+          <div class="audit-item-head">1. COMBAT PIPELINE</div>
+          <p>Trigger pasif <strong>Saint</strong> dipantau lewat fungsi terpusat <code class="inline">applyHpChange()</code> setiap kali HP berubah, dikunci maksimal <code class="inline">1x/battle</code>, dan dilarang aktif di luar fase <code class="inline">IN_BATTLE</code>.</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">2. ELEMENTAL BREAK</div>
+          <p>Bonus damage <code class="inline">+40%</code> hanya dihitung satu kali lewat satu sumber kalkulasi <code class="inline">resolveElementalDamage()</code> tanpa menumpuk perkalian <em>weakness</em> ganda.</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">3. SKILL UPGRADE (LV.1–5)</div>
+          <p>Aturan skala eksplisit untuk <em>Damage/Healing</em>, <em>Status Effect</em>, <em>Durasi Skill</em>, <em>Summon/Skill Khusus</em>, serta pembulatan pasti (<code class="inline">Math.floor</code>).</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">4. HP REGEN</div>
+          <p>Validasi timer regen non-negatif (<code class="inline">Math.max(0, t)</code>), penguncian batas atas <code class="inline">Max HP</code>, dan pemblokiran regen saat fase terlarang (<code class="inline">IN_BATTLE</code> / <code class="inline">DEFEAT</code>).</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">5. SAVE MIGRATION</div>
+          <p>Wajib membuat cadangan mentah (<code class="inline">ALTA_SAVE_BACKUP_PRE_V19</code>) sebelum migrasi, bersifat idempoten (<code class="inline">schemaVersion: 19</code>), dan otomatis <em>rollback</em> tanpa menghapus progres jika gagal.</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">6. JOB BALANCING</div>
+          <p>Rebalance angka <code class="inline">HERO</code>, <code class="inline">SAINT</code>, dan <code class="inline">DEMON_LORD</code> agar punya identitas eksklusif dan <em>trade-off</em> jelas tanpa satu pilihan mutlak terbaik.</p>
+        </div>
+        <div class="audit-item">
+          <div class="audit-item-head">7. SISTEM LOG</div>
+          <p>Seluruh revisi tercatat sebagai pembaruan rancangan blueprint v1.9 tanpa menghapus fitur lama dan tanpa klaim rilis sebelum kode utama terpasang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATCH BALANCE v1.9.1 -->
     <section id="patch-191" class="module-card patch-highlight">
       <div class="module-header">
         <div class="module-title-wrap">
-          <span class="mod-num patch-num">PATCH v1.9.1</span>
-          <h2 class="module-title">Balance Update: Regenerasi Vital &amp; Batas Segel Menara</h2>
+          <span class="mod-num patch-num">BALANCE v1.9.1</span>
+          <h2 class="module-title">Penyesuaian Regenerasi Vital &amp; Batas Segel Menara</h2>
         </div>
-        <span class="tag tag-baru">TERBARU</span>
+        <span class="tag tag-ubah">REVISI ANGKA</span>
       </div>
 
       <div class="balance-grid">
@@ -766,58 +884,23 @@
           </div>
         </div>
       </div>
-
-      <h3 class="sub-heading">Rincian Teknis Implementasi untuk Core Dev</h3>
-      <ul class="spec-list">
-        <li><strong>Percepatan Interval HP Regen (<code class="inline">40s → 25s</code>):</strong> Ubah konstanta interval pemulihan pasif HP alami dari <code class="inline">40</code> detik menjadi <code class="inline">25</code> detik (<code class="inline">+1 HP / 25s</code>). Pastikan bonus pengali dari item Fusi, Gelar, dan Pasif Mutlak <em>Saint</em> (<code class="inline">+60%</code>) tetap dihitung di atas laju baru ini.</li>
-        <li><strong>Peningkatan Laju MP Regen (<code class="inline">0.2/s → 0.3/s</code>):</strong> Ubah laju pemulihan dasar MP per detik dari <code class="inline">0.2</code> menjadi <code class="inline">0.3</code> (<code class="inline">+50%</code>).</li>
-        <li><strong>Penurunan Ambang Batas Segel Menara (<code class="inline">50% → 30%</code>):</strong> Pada mekanik <em>Peringatan Kritis Darurat: Kondisi Sekarat</em>, segel <strong>Menara ALTA 100 Lantai</strong> otomatis terbuka kembali segera setelah HP pemain mencapai minimal <code class="inline">Math.ceil(maxHp * 0.30)</code> (turun dari sebelumnya <code class="inline">50%</code>).</li>
-        <li><strong>Sinkronisasi Teks &amp; Kalkulasi Timer UI (Tab Status):</strong>
-          Perbarui teks peringatan darurat menjadi: <em>"Segel otomatis terbuka saat HP pulih mencapai 30%."</em> serta perbarui indikator kecepatan dan hitung mundur buka segel menjadi <code class="inline">(+1/25s)</code> dengan rumus <code class="inline">sisaDetik = kekuranganHpKe30Persen * 25</code>.</li>
-      </ul>
-
-      <div class="code-card">
-        <div class="code-topbar">
-          <span class="code-lang">JavaScript • Konstanta Balance v1.9.1 &amp; Helper Segel Menara</span>
-          <button class="copy-btn" data-copy="js-balance-191">Salin Kode</button>
-        </div>
-        <pre id="js-balance-191">const BALANCE_V191 = {
-  HP_REGEN_SECONDS: 25,       // Diubah dari 40s -> 25s (+1 HP setiap 25 detik)
-  MP_REGEN_PER_SEC: 0.3,      // Diubah dari 0.2/s -> 0.3/s
-  TOWER_UNLOCK_HP_RATIO: 0.30 // Diubah dari 0.50 (50%) -> 0.30 (30% Max HP)
-};
-
-function getTowerSealStatus(currentHp, maxHp) {
-  const requiredHp = Math.ceil(maxHp * BALANCE_V191.TOWER_UNLOCK_HP_RATIO);
-  const missingHp = Math.max(0, requiredHp - Math.floor(currentHp));
-  const unlockSeconds = missingHp * BALANCE_V191.HP_REGEN_SECONDS;
-
-  return {
-    isSealed: Math.floor(currentHp) &lt; requiredHp,
-    requiredHp,
-    missingHp,
-    unlockSeconds
-  };
-}</pre>
-      </div>
     </section>
 
-    <div class="section-divider">ARSIP SPESIFIKASI INTI • MASTER BLUEPRINT v1.9</div>
+    <div class="section-divider">SPESIFIKASI TEKNIS TERAUDIT • BLUEPRINT v1.9</div>
 
-    <!-- MODUL 1 -->
+    <!-- MODUL 1: JOB BALANCING -->
     <section id="modul-1" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 01</span>
-          <h2 class="module-title">Mekanik Unique World Job (Hero, Saint, Raja Iblis)</h2>
+          <h2 class="module-title">Rebalance Unique World Job (Hero, Saint, Raja Iblis)</h2>
         </div>
-        <span class="tag tag-baru">BARU</span>
+        <span class="tag tag-audit">REVISI BALANCE</span>
       </div>
 
       <ul class="spec-list">
-        <li><strong>Syarat Aktivasi:</strong> Pasif Mutlak dan Skill Eksklusif aktif otomatis <strong>hanya</strong> setelah pemain membuka jalur dan menyelesaikan kebangkitan (<em>Awakening</em>) pada salah satu Unique Job (<code class="inline">HERO</code>, <code class="inline">SAINT</code>, atau <code class="inline">DEMON_LORD</code>).</li>
-        <li><strong>Slot Terpisah:</strong> Skill Eksklusif Job menempati <strong>1 slot khusus permanen</strong> di panel aksi Arena (tidak memakan slot skill drop monster, tidak dapat dilepas, dijual, maupun dilebur).</li>
-        <li><strong>Skala Level:</strong> Dikunci pada <code class="inline">Lv.1</code> dengan rasio dasar tinggi (tidak membutuhkan Kristal Skill).</li>
+        <li><strong>Prinsip Keseimbangan:</strong> Tidak ada satu Unique Job yang menjadi pilihan mutlak terbaik di semua situasi. Setiap jalur memiliki keunggulan spesifik sekaligus celah/biaya yang menjaga relevansi item Alkimia, Fusi, dan strategi lantai Menara.</li>
+        <li><strong>Slot Skill Eksklusif:</strong> Menempati <strong>1 slot khusus permanen</strong> di panel Arena (tidak memakan slot skill drop monster, tidak dapat dilepas/dijual/dilebur, dan dikunci pada <code class="inline">Lv.1</code>).</li>
       </ul>
 
       <div class="table-wrap">
@@ -825,48 +908,49 @@ function getTowerSealStatus(currentHp, maxHp) {
           <thead>
             <tr>
               <th style="width: 18%;">Unique Job</th>
-              <th style="width: 41%;">Pasif Mutlak (Otomatis Aktif)</th>
-              <th style="width: 41%;">Skill Eksklusif Job (Slot Khusus Arena)</th>
+              <th style="width: 41%;">Pasif Mutlak (Teraudit)</th>
+              <th style="width: 41%;">Skill Eksklusif &amp; Peran</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="job-badge job-hero">HERO</span></td>
+              <td><span class="job-badge job-hero">HERO</span><br /><small style="color: var(--accent-cyan);">Boss Slayer</small></td>
               <td>
                 <strong>Cahaya Penakluk:</strong><br />
-                • <code class="inline">+35%</code> Total Damage ke monster <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code>.<br />
-                • Kebal (<code class="inline">100%</code>) terhadap seluruh penalti stat &amp; MP dari Efek Medan Menara.
+                • <code class="inline">+25%</code> Total Damage ke <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code> (revisi dari <code class="inline">+35%</code>).<br />
+                • Mengurangi efek penalti Medan Menara sebesar <code class="inline">50%</code> (revisi dari kebal <code class="inline">100%</code> agar Potion &amp; Fusi tetap berguna).
               </td>
               <td>
                 <strong>Tebasan Pahlawan</strong> (<code class="inline">job_hero_slash</code>)<br />
                 • Biaya: <code class="inline">45 MP</code> | Cooldown: <code class="inline">3 giliran</code><br />
-                • Efek: <code class="inline">260% ATK</code> dan otomatis mengadopsi elemen kelemahan target.
+                • Efek: <code class="inline">240% ATK</code> (revisi dari <code class="inline">260%</code>) + adopsi elemen kelemahan target. Unggul di Boss, namun tetap butuh sustain eksternal.
               </td>
             </tr>
             <tr>
-              <td><span class="job-badge job-saint">SAINT</span></td>
+              <td><span class="job-badge job-saint">SAINT</span><br /><small style="color: var(--accent-cyan);">Sustain &amp; Anchor</small></td>
               <td>
                 <strong>Berkah Keabadian:</strong><br />
-                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+60%</code> (setelah bonus item Fusi/Gelar).<br />
-                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP <code class="inline">&lt; 25% Max HP</code> (belum mati), langsung pulih <code class="inline">40% Max HP</code> + catat log arena.
+                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+45%</code> (revisi dari <code class="inline">+60%</code>).<br />
+                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP turun ke <code class="inline">1%–25% Max HP</code> di fase <code class="inline">IN_BATTLE</code>, pulih <code class="inline">35% Max HP</code> (revisi dari <code class="inline">40%</code>).
               </td>
               <td>
                 <strong>Penghakiman Suci</strong> (<code class="inline">job_saint_judgment</code>)<br />
-                • Biaya: <code class="inline">50 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">210% Max(ATK, MATK)</code> sekaligus memulihkan <code class="inline">20% Max HP</code> pemain.
+                • Biaya: <code class="inline">55 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
+                • Efek: <code class="inline">190% Max(ATK, MATK)</code> + pulih <code class="inline">15% Max HP</code> (revisi dari <code class="inline">210%</code> / <code class="inline">20%</code>). Survivability tertinggi, namun DPS lebih lambat.
               </td>
             </tr>
             <tr>
               <td><span class="job-badge job-demon">RAJA IBLIS</span><br /><code class="inline">DEMON_LORD</code></td>
               <td>
                 <strong>Otoritas Kegelapan:</strong><br />
-                • <strong>Lifesteal:</strong> Pulihkan HP <code class="inline">18%</code> &amp; MP <code class="inline">8%</code> dari <em>final damage</em> setiap serangan.<br />
-                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+15%</code> (penjumlahan flat).
+                • <strong>Lifesteal:</strong> Pulih HP <code class="inline">12%</code> &amp; MP <code class="inline">4%</code> dari <em>final damage</em> (revisi dari <code class="inline">18%</code> / <code class="inline">8%</code>).<br />
+                • <strong>Trade-off Risiko:</strong> Menerima <code class="inline">+10%</code> damage dari musuh.<br />
+                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+12%</code> (revisi dari <code class="inline">+15%</code>).
               </td>
               <td>
                 <strong>Gerhana Kehancuran</strong> (<code class="inline">job_demon_eclipse</code>)<br />
-                • Biaya: <code class="inline">60 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
-                • Efek: <code class="inline">290% Max(ATK, MATK)</code> dan mengabaikan <code class="inline">30% DEF</code> musuh.
+                • Biaya: <code class="inline">65 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
+                • Efek: <code class="inline">275% Max(ATK, MATK)</code> + tembus <code class="inline">25% DEF</code> (revisi dari <code class="inline">290%</code> / <code class="inline">30%</code>). Burst &amp; farming tinggi, tetapi rentan tumbang jika terkena stun/burst.
               </td>
             </tr>
           </tbody>
@@ -874,45 +958,77 @@ function getTowerSealStatus(currentHp, maxHp) {
       </div>
     </section>
 
-    <!-- MODUL 2 -->
+    <!-- MODUL 2: SKILL UPGRADE -->
     <section id="modul-2" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 02</span>
-          <h2 class="module-title">Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal</h2>
+          <h2 class="module-title">Aturan Lengkap Skill Upgrade (Lv.1–Lv.5) &amp; Pembulatan</h2>
         </div>
-        <span class="tag tag-baru">BARU</span>
+        <span class="tag tag-audit">REVISI SCALING</span>
       </div>
 
       <ul class="spec-list">
-        <li><strong>Cakupan &amp; Batas Level:</strong> Berlaku untuk semua skill aktif dari drop monster / Appraisal (<code class="inline">Lv.1</code> hingga <code class="inline">Lv.5</code>).</li>
-        <li><strong>Syarat Material &amp; Gold:</strong> Membutuhkan <code class="inline">1 Kristal Skill</code> (<code class="inline">crystal.skillId === skill.id</code>) + Gold <code class="inline">250 × targetLevel</code> (<code class="inline">Lv.2</code>: 500G, <code class="inline">Lv.3</code>: 750G, <code class="inline">Lv.4</code>: 1.000G, <code class="inline">Lv.5</code>: 1.250G).</li>
-        <li><strong>Peleburan Kristal:</strong> Setiap Kristal Skill memiliki tombol <code class="inline">[Lebur +75G]</code> yang mengurangi <code class="inline">qty</code> sebanyak <code class="inline">1</code> (hapus entri jika <code class="inline">0</code>) dan menambah <code class="inline">+75 Gold</code>.</li>
+        <li><strong>Material &amp; Biaya Gold:</strong> Membutuhkan <code class="inline">1 Kristal Skill</code> (<code class="inline">crystal.skillId === skill.id</code>) + Gold <code class="inline">250 × targetLevel</code> (<code class="inline">Lv.2</code>: 500G, <code class="inline">Lv.3</code>: 750G, <code class="inline">Lv.4</code>: 1.000G, <code class="inline">Lv.5</code>: 1.250G). Kristal berlebih dapat dilebur menjadi <code class="inline">+75 Gold</code>.</li>
+        <li><strong>Aturan Pembulatan Pasti:</strong> Seluruh hasil kalkulasi <em>Damage</em>, <em>Healing</em>, <em>Shield</em>, dan stat <em>Summon</em> dibulatkan ke bawah dengan <code class="inline">Math.floor(val)</code> (minimum <code class="inline">1</code>). Biaya MP menggunakan <code class="inline">Math.max(1, Math.floor(mpCost))</code>. Peluang status dibulatkan 2 desimal (<code class="inline">Math.round(rate * 100) / 100</code>) dan dibatasi maksimal <code class="inline">1.0</code> (<code class="inline">100%</code>).</li>
       </ul>
 
-      <div class="formula-grid">
-        <div class="formula-box">
-          <div class="formula-label">Rumus Pengali Damage / Efek Skill</div>
-          <div class="formula-math">BaseMultiplier × (1 + 0.15 × (Level - 1))</div>
-          <div class="formula-note">Lv.1: 100% | Lv.2: 115% | Lv.3: 130% | Lv.4: 145% | Lv.5: 160%</div>
-        </div>
-        <div class="formula-box">
-          <div class="formula-label">Rumus Efisiensi Biaya MP</div>
-          <div class="formula-math">max(1, floor(BaseMPCost × (1 - 0.05 × (Level - 1))))</div>
-          <div class="formula-note">Lv.1: 100% | Lv.2: 95% | Lv.3: 90% | Lv.4: 85% | Lv.5: 80%</div>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Kategori Scaling</th>
+              <th style="width: 44%;">Rumus &amp; Aturan Lv.1 – Lv.5</th>
+              <th style="width: 32%;">Hasil per Level &amp; Pembulatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Damage &amp; Healing</strong></td>
+              <td><code class="inline">BaseVal × (1 + 0.15 × (Lvl - 1))</code></td>
+              <td><code class="inline">100% / 115% / 130% / 145% / 160%</code><br />Dibulatkan <code class="inline">Math.floor()</code> (min <code class="inline">1</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Efek Status</strong><br /><small style="color: var(--accent-cyan);">(Buff / Debuff / DoT)</small></td>
+              <td>Potensi efek: <code class="inline">BasePotency × (1 + 0.10 × (Lvl - 1))</code><br />Peluang aktif: <code class="inline">min(100%, BaseChance + 3% × (Lvl - 1))</code></td>
+              <td>Potensi: <code class="inline">100% / 110% / 120% / 130% / 140%</code><br />Chance naik <code class="inline">+3%</code> per level (cap <code class="inline">100%</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Durasi Skill</strong></td>
+              <td>Skill instan tetap <code class="inline">0 giliran</code>. Skill berdurasi (<code class="inline">BaseTurns &gt;= 1</code>) mendapat <code class="inline">+1 giliran</code> hanya pada <code class="inline">Lv.3</code> dan <code class="inline">Lv.5</code>.</td>
+              <td><code class="inline">Lv.1–2: Base</code><br /><code class="inline">Lv.3–4: Base + 1</code><br /><code class="inline">Lv.5: Base + 2</code></td>
+            </tr>
+            <tr>
+              <td><strong>4. Summon &amp; Skill Khusus</strong></td>
+              <td>• <strong>Summon:</strong> Stat warisan naik <code class="inline">+15%/lvl</code> (<code class="inline">Math.floor</code>) &amp; durasi <code class="inline">+1 giliran</code> di <code class="inline">Lv.5</code>.<br />• <strong>Skill Eksklusif Job &amp; Utility:</strong> Skill Job terkunci di <code class="inline">Lv.1</code>; skill utility mendapat <code class="inline">-1 CD</code> hanya di <code class="inline">Lv.5</code> (min CD <code class="inline">1</code>).</td>
+              <td>Mencegah loop <em>cooldown</em> 0 giliran maupun <em>over-scaling</em> pada skill eksklusif Job.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Efisiensi Biaya MP</strong></td>
+              <td><code class="inline">max(1, floor(BaseMP × (1 - 0.05 × (Lvl - 1))))</code></td>
+              <td><code class="inline">100% / 95% / 90% / 85% / 80%</code><br />Selalu bulat ke bawah, minimal <code class="inline">1 MP</code>.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- MODUL 3 -->
+    <!-- MODUL 3: ELEMENTAL BREAK & MEDAN MENARA -->
     <section id="modul-3" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 03</span>
-          <h2 class="module-title">Efek Medan Menara (Lt. 41–100) &amp; Elemental Break</h2>
+          <h2 class="module-title">Elemental Break (Single Source) &amp; Efek Medan Menara</h2>
         </div>
-        <span class="tag tag-baru">BARU</span>
+        <span class="tag tag-audit">REVISI ELEMENTAL</span>
       </div>
+
+      <h3 class="sub-heading">Aturan Anti-Perkalian Ganda Elemental Break</h3>
+      <ul class="spec-list">
+        <li><strong>Satu Sumber Kalkulasi (<code class="inline">resolveElementalDamage</code>):</strong> Seluruh pengali elemen dan kelemahan dihitung di dalam <strong>satu fungsi tunggal</strong> pada tahap kalkulasi damage. Fungsi skill <strong>dilarang</strong> mengalikan <em>weakness</em> secara terpisah sebelum masuk ke pipeline combat.</li>
+        <li><strong>Penerapan Tunggal (+40% Sekali Saja):</strong> Setiap aksi serangan memiliki penanda <code class="inline">elementalBreakApplied = false</code>. Jika <code class="inline">attackElement === enemy.weakness</code> dan <code class="inline">!elementalBreakApplied</code>, sistem menetapkan <code class="inline">elementalMultiplier = 1.40</code> (menggantikan pengali weakness standar agar tidak terjadi tumpukan <code class="inline">1.5 × 1.4</code>), menunda giliran musuh <code class="inline">25%</code>, dan mengunci <code class="inline">elementalBreakApplied = true</code>.</li>
+        <li><strong>Durasi Pelapis Elemen:</strong> Awal aktif <code class="inline">10 giliran</code>; berkurang <code class="inline">-1</code> <strong>hanya saat pemain mengeksekusi aksi serang/skill</strong> dan reset ke <code class="inline">null</code> saat mencapai <code class="inline">0</code>.</li>
+      </ul>
 
       <div class="table-wrap">
         <table>
@@ -921,7 +1037,7 @@ function getTowerSealStatus(currentHp, maxHp) {
               <th style="width: 17%;">Lantai</th>
               <th style="width: 23%;">Nama Medan</th>
               <th style="width: 30%;">Efek Negatif Medan</th>
-              <th style="width: 30%;">Penangkal / Resonansi</th>
+              <th style="width: 30%;">Penangkal (Teraudit)</th>
             </tr>
           </thead>
           <tbody>
@@ -935,150 +1051,254 @@ function getTowerSealStatus(currentHp, maxHp) {
               <td><code class="inline">Lt. 41 – 60</code></td>
               <td><strong>Zona Hampa Oksigen</strong></td>
               <td><code class="inline">MP Regen</code> alami <code class="inline">-50%</code> dan biaya MP seluruh skill naik <code class="inline">+20%</code>.</td>
-              <td>Penalti <strong>hilang 100%</strong> selama buff <code class="inline">Potion Oksigen Prima</code> aktif atau memakai Job <code class="inline">HERO</code>.</td>
+              <td><strong>Hilang 100%</strong> jika <code class="inline">Potion Oksigen Prima</code> aktif. Job <code class="inline">HERO</code> mengurangi penalti menjadi setengah (<code class="inline">-25%</code> regen / <code class="inline">+10%</code> MP).</td>
             </tr>
             <tr>
               <td><code class="inline">Lt. 61 – 80</code></td>
               <td><strong>Zona Distorsi Elemen</strong></td>
               <td>Musuh mendapat <code class="inline">+25% DEF</code> terhadap serangan elemen <code class="inline">NETRAL</code>.</td>
-              <td>Gunakan <code class="inline">Pelapis Elemen</code> (Alkimia) agar serangan non-elemen mengadopsi elemen &amp; memicu <strong>Elemental Break</strong>.</td>
+              <td>Gunakan <code class="inline">Pelapis Elemen</code> (Alkimia) agar serangan mengadopsi elemen &amp; memicu <strong>Elemental Break</strong>.</td>
             </tr>
             <tr>
               <td><code class="inline">Lt. 81 – 100</code></td>
               <td><strong>Zona Tekanan Abyss</strong></td>
               <td>Mengurangi <code class="inline">15%</code> stat dasar pemain (<code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code>).</td>
-              <td>Diabaikan <strong>100%</strong> jika memakai Job <code class="inline">HERO</code> <strong>ATAU</strong> mengenakan minimal <code class="inline">1</code> item hasil <code class="inline">Fusi</code>.</td>
+              <td><strong>Hilang 100%</strong> jika memakai minimal <code class="inline">1</code> item hasil <code class="inline">Fusi</code>. Job <code class="inline">HERO</code> tanpa item Fusi hanya terkena penalti <code class="inline">7.5%</code>.</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <h3 class="sub-heading">Aturan Elemental Break &amp; Durasi Buff Alkimia</h3>
-      <ul class="spec-list">
-        <li><strong>Pemicu &amp; Efek Elemental Break:</strong> Menyerang menggunakan elemen kelemahan musuh memberikan <code class="inline">+40% Final Damage</code>, menunda aksi musuh sebesar <code class="inline">25%</code> (<code class="inline">25%</code> peluang skip giliran pada turn-based atau <code class="inline">-25%</code> gauge pada ATB), dan menampilkan sorotan <code class="inline">[ELEMENTAL BREAK!]</code> di log arena.</li>
-        <li><strong>Durasi Pelapis Elemen:</strong> Awal aktif <code class="inline">10 giliran</code>; berkurang <code class="inline">-1</code> <strong>hanya saat pemain mengeksekusi aksi serang/skill</strong> (bukan berkurang karena tick regen per detik) dan reset ke <code class="inline">null</code> saat <code class="inline">0</code>.</li>
-        <li><strong>Durasi Potion Oksigen Prima:</strong> Aktif selama <code class="inline">1</code> pertarungan lantai dan otomatis mereset <code class="inline">oxygenActive = false</code> saat pertarungan selesai atau kabur.</li>
-      </ul>
     </section>
 
-    <!-- MODUL 4 -->
+    <!-- MODUL 4: VALIDASI HP REGEN & UI MOBILE -->
     <section id="modul-4" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 04</span>
-          <h2 class="module-title">Spesifikasi UI &amp; UX Mobile</h2>
+          <h2 class="module-title">Validasi HP Regen (Anti-Negatif/Overcap) &amp; UI Mobile</h2>
         </div>
-        <span class="tag tag-ubah">UBAH</span>
+        <span class="tag tag-audit">REVISI REGEN</span>
       </div>
 
       <ul class="spec-list">
-        <li><strong>Navigasi Bawah 6 Tab (Anti-Terpotong):</strong> Hapus tanda kurung siku <code class="inline">[ ]</code> pada label tombol menu bawah. Gunakan teks tepat: <code class="inline">Status</code>, <code class="inline">Menara</code>, <code class="inline">Toko</code>, <code class="inline">Bantuan</code>, <code class="inline">Karakter</code>, <code class="inline">Log</code>.</li>
-        <li><strong>Filter Kategori Inventaris:</strong> Tambahkan 4 tombol filter tampilan di atas daftar tas (<code class="inline">Semua</code>, <code class="inline">Equip</code>, <code class="inline">Alkimia</code>, <code class="inline">Kristal</code>) tanpa mengubah struktur array penyimpanan.</li>
-        <li><strong>Indikator Medan &amp; Buff Arena:</strong> Tampilkan 1 baris status di atas tombol aksi Arena dengan format: <code class="inline">Medan: [Nama Zona] | Oksigen: [Aktif/Normal] | Pelapis: [Elemen (N) / -]</code>.</li>
+        <li><strong>Pemblokiran Fase Terlarang:</strong> Siklus HP Regen alami <strong>wajib berhenti</strong> saat game berada pada fase <code class="inline">IN_BATTLE</code>, <code class="inline">DEFEAT</code>, <code class="inline">MIGRATING</code>, atau <code class="inline">PAUSED</code>. Regen hanya berjalan pada fase aman (<code class="inline">EXPLORE</code> / <code class="inline">TOWN</code> / <code class="inline">IDLE</code>).</li>
+        <li><strong>Cegah Overcap &amp; Timer Negatif:</strong> Jika <code class="inline">player.hp &gt;= player.maxHp</code>, kunci <code class="inline">player.hp = player.maxHp</code> dan reset <code class="inline">regenTimerSec = 0</code>. Seluruh kalkulasi sisa waktu wajib dibungkus <code class="inline">Math.max(0, Math.ceil(remaining))</code> agar UI tidak pernah menampilkan angka minus.</li>
+        <li><strong>Navigasi Bawah 6 Tab &amp; Filter Tas:</strong> Label menu bawah tanpa tanda kurung siku (<code class="inline">Status</code>, <code class="inline">Menara</code>, <code class="inline">Toko</code>, <code class="inline">Bantuan</code>, <code class="inline">Karakter</code>, <code class="inline">Log</code>) dengan grid 6 kolom responsif, ditambah 4 filter inventaris (<code class="inline">Semua</code>, <code class="inline">Equip</code>, <code class="inline">Alkimia</code>, <code class="inline">Kristal</code>) serta baris indikator medan &amp; buff di Arena.</li>
       </ul>
 
       <div class="code-card">
         <div class="code-topbar">
-          <span class="code-lang">CSS • .bottom-nav (Responsif 6 Kolom Mobile)</span>
-          <button class="copy-btn" data-copy="css-nav">Salin Kode</button>
+          <span class="code-lang">JavaScript • Validator Siklus HP Regen Aman (Anti-Negatif &amp; Phase-Locked)</span>
+          <button class="copy-btn" data-copy="js-regen-safe">Salin Kode</button>
         </div>
-        <pre id="css-nav">.bottom-nav {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  width: 100%;
-  padding: 6px 4px;
+        <pre id="js-regen-safe">const ALLOWED_REGEN_PHASES = ['IDLE', 'TOWN', 'EXPLORE'];
+const HP_REGEN_INTERVAL_SEC = 25;
+
+function tickSafeHpRegen(player, gameState, deltaSec) {
+  // 1. Tolak regen pada fase terlarang (IN_BATTLE, DEFEAT, MIGRATING, PAUSED)
+  if (!ALLOWED_REGEN_PHASES.includes(gameState.phase)) {
+    return;
+  }
+
+  // 2. Validasi delta waktu &amp; cegah overcap Max HP
+  const safeDelta = Number.isFinite(deltaSec) && deltaSec &gt; 0 ? deltaSec : 0;
+  if (player.hp &gt;= player.maxHp) {
+    player.hp = player.maxHp;
+    player.hpRegenElapsed = 0;
+    return;
+  }
+
+  // 3. Validasi timer &amp; cegah nilai negatif
+  const currentElapsed = Number.isFinite(player.hpRegenElapsed)
+    ? Math.max(0, player.hpRegenElapsed)
+    : 0;
+  const totalElapsed = currentElapsed + safeDelta;
+
+  if (totalElapsed &gt;= HP_REGEN_INTERVAL_SEC) {
+    const ticks = Math.floor(totalElapsed / HP_REGEN_INTERVAL_SEC);
+    const healPerTick = Math.max(1, Math.floor(1 * (player.regenMultiplier || 1)));
+    player.hp = Math.min(player.maxHp, player.hp + ticks * healPerTick);
+    player.hpRegenElapsed = player.hp &gt;= player.maxHp
+      ? 0
+      : Math.max(0, totalElapsed % HP_REGEN_INTERVAL_SEC);
+  } else {
+    player.hpRegenElapsed = totalElapsed;
+  }
 }
-.bottom-nav button {
-  padding: 8px 2px;
-  font-size: clamp(10px, 2.7vw, 12px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
-  text-align: center;
+
+function getRemainingHpRegenSeconds(player) {
+  if (player.hp &gt;= player.maxHp) return 0;
+  const elapsed = Number.isFinite(player.hpRegenElapsed) ? Math.max(0, player.hpRegenElapsed) : 0;
+  return Math.max(0, Math.ceil(HP_REGEN_INTERVAL_SEC - elapsed));
 }</pre>
       </div>
     </section>
 
-    <!-- MODUL 5 -->
+    <!-- MODUL 5: COMBAT PIPELINE -->
     <section id="modul-5" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 05</span>
-          <h2 class="module-title">Urutan Eksekusi Kalkulasi Combat (Pipeline 1–8)</h2>
+          <h2 class="module-title">Combat Pipeline Teraudit (Single Elemental &amp; Saint Watcher)</h2>
         </div>
-        <span class="tag tag-inti">INTI</span>
+        <span class="tag tag-inti">PIPELINE INTI</span>
       </div>
 
       <div class="pipeline">
         <div class="step-row">
           <span class="step-idx">1</span>
-          <div><strong>Stat Efektif Pemain:</strong> Ambil stat dasar + equip + gelar. Jika <code class="inline">floor &gt;= 81 &amp;&amp; job !== 'HERO' &amp;&amp; !hasFusedEquip</code>, kalikan <code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code> dengan <code class="inline">0.85</code>.</div>
+          <div><strong>Stat Efektif Pemain:</strong> Ambil stat dasar + equip + gelar. Jika <code class="inline">floor &gt;= 81 &amp;&amp; !hasFusedEquip</code>, kalikan <code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code> dengan <code class="inline">0.925</code> (jika <code class="inline">HERO</code>) atau <code class="inline">0.85</code> (job lain).</div>
         </div>
         <div class="step-row">
           <span class="step-idx">2</span>
-          <div><strong>Elemen Serangan:</strong> Pakai elemen bawaan skill; jika netral dan <code class="inline">activeBuffs.element !== null</code>, pakai elemen pelapis; jika <code class="inline">job === 'HERO'</code> memakai <em>Tebasan Pahlawan</em>, pakai elemen kelemahan musuh.</div>
+          <div><strong>Resolusi Elemen Tunggal:</strong> Tentukan <code class="inline">attackElement</code> (elemen skill → jika netral, pakai <code class="inline">activeBuffs.element</code> → jika <em>Tebasan Pahlawan</em>, pakai kelemahan target). Set flag aksi <code class="inline">elementalBreakApplied = false</code>.</div>
         </div>
         <div class="step-row">
           <span class="step-idx">3</span>
-          <div><strong>Raw Damage:</strong> <code class="inline">Stat × EffectiveSkillMultiplier</code> (serangan dasar <code class="inline">Multiplier = 1.0</code>).</div>
+          <div><strong>Raw Damage:</strong> <code class="inline">Math.floor(Stat × EffectiveSkillMultiplier)</code> (serangan dasar <code class="inline">Multiplier = 1.0</code>).</div>
         </div>
         <div class="step-row">
           <span class="step-idx">4</span>
-          <div><strong>DEF Efektif Musuh:</strong> Jika <code class="inline">floor 61..80</code> &amp; elemen <code class="inline">NEUTRAL</code>, kalikan <code class="inline">enemyDef × 1.25</code>. Jika skill <em>Gerhana Kehancuran</em> (<code class="inline">DEMON_LORD</code>), kalikan <code class="inline">enemyDef × 0.70</code>. Kurangi raw damage dengan DEF efektif (minimal <code class="inline">1</code> damage).</div>
+          <div><strong>DEF Efektif Musuh:</strong> Jika <code class="inline">floor 61..80</code> &amp; elemen <code class="inline">NEUTRAL</code>, kalikan <code class="inline">enemyDef × 1.25</code>. Jika <em>Gerhana Kehancuran</em> (<code class="inline">DEMON_LORD</code>), kalikan <code class="inline">enemyDef × 0.75</code>. Hitung <code class="inline">baseDmg = Math.max(1, Math.floor(rawDmg - effectiveDef))</code>.</div>
         </div>
         <div class="step-row">
           <span class="step-idx">5</span>
-          <div><strong>Pengali Pasif Job:</strong> Jika <code class="inline">job === 'HERO'</code> dan target <code class="inline">UNIQUE</code> atau <code class="inline">FLOOR_BOSS</code>, kalikan damage dengan <code class="inline">1.35</code>.</div>
+          <div><strong>Pengali Pasif Job:</strong> Jika <code class="inline">job === 'HERO'</code> dan target <code class="inline">UNIQUE</code> atau <code class="inline">FLOOR_BOSS</code>, kalikan <code class="inline">baseDmg</code> dengan <code class="inline">1.25</code>.</div>
         </div>
         <div class="step-row">
           <span class="step-idx">6</span>
-          <div><strong>Cek Elemental Break:</strong> Jika elemen serangan adalah kelemahan musuh, kalikan damage dengan <code class="inline">1.40</code> dan tunda giliran musuh sebesar <code class="inline">25%</code>.</div>
+          <div><strong>Single Source Elemental Break:</strong> Panggil <code class="inline">resolveElementalDamage(baseDmg, attackElement, enemy)</code>. Jika <code class="inline">attackElement === enemy.weakness &amp;&amp; !elementalBreakApplied</code>, kalikan <code class="inline">1.40</code> <strong>hanya sekali</strong>, tunda giliran musuh <code class="inline">25%</code>, dan set <code class="inline">elementalBreakApplied = true</code>. Bulatkan hasil akhir dengan <code class="inline">Math.floor()</code>.</div>
         </div>
         <div class="step-row">
           <span class="step-idx">7</span>
-          <div><strong>Lifesteal Raja Iblis:</strong> Jika <code class="inline">job === 'DEMON_LORD'</code>, pulihkan <code class="inline">HP += floor(finalDamage × 0.18)</code> dan <code class="inline">MP += floor(finalDamage × 0.08)</code> (dibatasi <code class="inline">maxHp</code> &amp; <code class="inline">maxMp</code>).</div>
+          <div><strong>Lifesteal Raja Iblis:</strong> Jika <code class="inline">job === 'DEMON_LORD'</code>, terapkan <code class="inline">applyHpChange(player, Math.floor(finalDamage * 0.12), 'IN_BATTLE')</code> dan <code class="inline">MP += Math.floor(finalDamage * 0.04)</code>.</div>
         </div>
         <div class="step-row">
           <span class="step-idx">8</span>
-          <div><strong>Kurangi Durasi Pelapis &amp; Cek Trigger Saint:</strong> Kurangi <code class="inline">elementTurns -= 1</code> (reset jika <code class="inline">&lt;= 0</code>). Saat giliran serang musuh dan <code class="inline">player.hp &gt; 0 &amp;&amp; player.hp &lt; player.maxHp * 0.25 &amp;&amp; job === 'SAINT' &amp;&amp; !battleRuntime.saintReviveUsed</code>, set <code class="inline">saintReviveUsed = true</code> dan pulihkan <code class="inline">40% Max HP</code>.</div>
+          <div><strong>Pengawas HP Saint &amp; Durasi Pelapis:</strong> Kurangi <code class="inline">elementTurns -= 1</code> (reset jika <code class="inline">&lt;= 0</code>). Setiap perubahan HP pemain di fase <code class="inline">IN_BATTLE</code> melewati <code class="inline">applyHpChange()</code>; jika <code class="inline">player.hp &gt; 0 &amp;&amp; player.hp &lt; Math.ceil(player.maxHp * 0.25) &amp;&amp; job === 'SAINT' &amp;&amp; !battleRuntime.saintReviveUsed</code>, kunci <code class="inline">saintReviveUsed = true</code> dan pulihkan <code class="inline">Math.floor(player.maxHp * 0.35)</code> HP.</div>
         </div>
-      </div>
-    </section>
-
-    <!-- MODUL 6 -->
-    <section id="modul-6" class="module-card">
-      <div class="module-header">
-        <div class="module-title-wrap">
-          <span class="mod-num">MODUL 06</span>
-          <h2 class="module-title">Skema Data JSON, Migrasi ALTA2 &amp; Sanitizer</h2>
-        </div>
-        <span class="tag tag-ubah">UBAH</span>
       </div>
 
       <div class="code-card">
         <div class="code-topbar">
-          <span class="code-lang">JavaScript • Default State v1.9 &amp; Migrasi Sanitizer</span>
-          <button class="copy-btn" data-copy="js-sanitizer">Salin Kode</button>
+          <span class="code-lang">JavaScript • Fungsi Terpusat applyHpChange() &amp; resolveElementalDamage()</span>
+          <button class="copy-btn" data-copy="js-combat-audit">Salin Kode</button>
         </div>
-        <pre id="js-sanitizer">// Penambahan field default pada state player v1.9
-const DEFAULT_V19_FIELDS = {
-  skillLevels: {}, // Contoh: { "fireball": 2, "slash": 1 } -> rentang 1..5
-  crystals: [],    // Contoh: [ { skillId: "fireball", qty: 2 } ]
-  activeBuffs: {
-    element: null,       // null | 'FIRE' | 'WATER' | 'ICE' | 'WIND' | 'LIGHT' | 'DARK'
-    elementTurns: 0,     // integer 0..10
-    oxygenActive: false  // boolean
-  }
-};
+        <pre id="js-combat-audit">// 1. Pengawas perubahan HP terpusat (menjamin trigger Saint konsisten &amp; fase valid)
+function applyHpChange(player, deltaHp, currentPhase, battleRuntime) {
+  const prevHp = player.hp;
+  player.hp = Math.min(player.maxHp, Math.max(0, Math.floor(prevHp + deltaHp)));
 
-// State sementara di memori per pertarungan (tidak disimpan ke string save)
-const battleRuntime = {
-  saintReviveUsed: false
-};
+  // Trigger Saint hanya sah di fase IN_BATTLE, HP masih &gt; 0, di bawah 25%, dan 1x/battle
+  if (
+    currentPhase === 'IN_BATTLE' &amp;&amp;
+    player.job === 'SAINT' &amp;&amp;
+    !battleRuntime.saintReviveUsed &amp;&amp;
+    player.hp &gt; 0 &amp;&amp;
+    player.hp &lt; Math.ceil(player.maxHp * 0.25)
+  ) {
+    battleRuntime.saintReviveUsed = true; // Kunci sebelum heal agar anti-reentry
+    const rescueHeal = Math.max(1, Math.floor(player.maxHp * 0.35));
+    player.hp = Math.min(player.maxHp, player.hp + rescueHeal);
+    return { triggeredSaintRescue: true, rescueHeal };
+  }
+
+  return { triggeredSaintRescue: false, rescueHeal: 0 };
+}
+
+// 2. Satu sumber kalkulasi elemental (mencegah perkalian weakness ganda)
+function resolveElementalDamage(damageAfterJob, attackElement, enemy, actionContext) {
+  if (
+    attackElement &amp;&amp;
+    attackElement !== 'NEUTRAL' &amp;&amp;
+    attackElement === enemy.weakness &amp;&amp;
+    !actionContext.elementalBreakApplied
+  ) {
+    actionContext.elementalBreakApplied = true;
+    return {
+      finalDamage: Math.max(1, Math.floor(damageAfterJob * 1.40)),
+      isElementalBreak: true,
+      delayRatio: 0.25
+    };
+  }
+
+  return {
+    finalDamage: Math.max(1, Math.floor(damageAfterJob)),
+    isElementalBreak: false,
+    delayRatio: 0
+  };
+}</pre>
+      </div>
+    </section>
+
+    <!-- MODUL 6: SAVE MIGRATION -->
+    <section id="modul-6" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 06</span>
+          <h2 class="module-title">Save Migration Aman (Backup, Idempoten &amp; Rollback)</h2>
+        </div>
+        <span class="tag tag-audit">REVISI SAVE</span>
+      </div>
+
+      <ul class="spec-list">
+        <li><strong>Auto-Backup Pra-Migrasi:</strong> Sebelum memodifikasi struktur save lama (<code class="inline">ALTA1</code> atau <code class="inline">ALTA2</code> v1.8), simpan salinan mentah ke <code class="inline">localStorage.setItem('ALTA_SAVE_BACKUP_PRE_V19', rawString)</code>.</li>
+        <li><strong>Idempoten (Anti-Migrasi Berulang):</strong> Gunakan penanda <code class="inline">schemaVersion: 19</code>. Jika save sudah memiliki <code class="inline">schemaVersion &gt;= 19</code>, lewati proses migrasi dan langsung jalankan validasi sanitizer ringan.</li>
+        <li><strong>Proteksi Kegagalan (Rollback Otomatis):</strong> Seluruh proses dibungkus <code class="inline">try { ... } catch (err) { ... }</code>. Jika terjadi error parsing atau validasi, <strong>jangan timpa save utama</strong>; pertahankan data asli dan tampilkan notifikasi kegagalan migrasi yang aman.</li>
+      </ul>
+
+      <div class="code-card">
+        <div class="code-topbar">
+          <span class="code-lang">JavaScript • safeMigrateToV19() dengan Backup &amp; Rollback Otomatis</span>
+          <button class="copy-btn" data-copy="js-save-migration">Salin Kode</button>
+        </div>
+        <pre id="js-save-migration">const BACKUP_KEY_V19 = 'ALTA_SAVE_BACKUP_PRE_V19';
+
+function safeMigrateToV19(rawSaveString, parseLegacySaveFn, validSkillIds) {
+  try {
+    const decoded = parseLegacySaveFn(rawSaveString);
+    if (!decoded || typeof decoded !== 'object') {
+      throw new Error('Payload save tidak valid atau korup.');
+    }
+
+    // 1. Cek idempoten: jika sudah v1.9+, jangan migrasi ulang
+    if (decoded.schemaVersion &gt;= 19) {
+      return { ok: true, data: sanitizePlayerV19(decoded, validSkillIds), migrated: false };
+    }
+
+    // 2. Buat backup mentah sebelum melakukan perubahan apa pun
+    try {
+      localStorage.setItem(BACKUP_KEY_V19, rawSaveString);
+    } catch (_) {
+      // Tetap lanjutkan jika kuota storage penuh, namun jangan hapus save asli
+    }
+
+    // 3. Klona objek agar objek asli tidak rusak di tengah jalan
+    const draft = JSON.parse(JSON.stringify(decoded));
+    draft.skillLevels = draft.skillLevels || {};
+    draft.crystals = Array.isArray(draft.crystals) ? draft.crystals : [];
+    draft.activeBuffs = draft.activeBuffs || {
+      element: null,
+      elementTurns: 0,
+      oxygenActive: false
+    };
+
+    const sanitized = sanitizePlayerV19(draft, validSkillIds);
+    sanitized.schemaVersion = 19;
+
+    return { ok: true, data: sanitized, migrated: true };
+  } catch (err) {
+    // 4. Rollback: jangan hapus atau timpa progres pemain apabila migrasi gagal
+    console.error('[ALTA Save Migration Error]', err);
+    return {
+      ok: false,
+      data: null,
+      error: 'Migrasi v1.9 dibatalkan demi keamanan data. Progres lama tetap dipertahankan.'
+    };
+  }
+}
 
 function sanitizePlayerV19(player, validSkillIds) {
-  // 1. Migrasi &amp; validasi skillLevels (1..5)
   const cleanSkillLevels = {};
   if (player.skillLevels &amp;&amp; typeof player.skillLevels === 'object') {
     for (const [skillId, lvl] of Object.entries(player.skillLevels)) {
@@ -1099,7 +1319,6 @@ function sanitizePlayerV19(player, validSkillIds) {
   }
   player.skillLevels = cleanSkillLevels;
 
-  // 2. Migrasi &amp; validasi crystals (qty &gt;= 1, gabung duplikat skillId)
   const crystalMap = new Map();
   if (Array.isArray(player.crystals)) {
     player.crystals.forEach((entry) =&gt; {
@@ -1116,7 +1335,6 @@ function sanitizePlayerV19(player, validSkillIds) {
     qty
   }));
 
-  // 3. Migrasi &amp; validasi activeBuffs
   const allowedElements = ['FIRE', 'WATER', 'ICE', 'WIND', 'LIGHT', 'DARK'];
   const rawBuffs = (player.activeBuffs &amp;&amp; typeof player.activeBuffs === 'object')
     ? player.activeBuffs
@@ -1138,36 +1356,36 @@ function sanitizePlayerV19(player, validSkillIds) {
       </div>
     </section>
 
-    <!-- MODUL 7 -->
+    <!-- MODUL 7: DRAFT LOG IN-GAME -->
     <section id="modul-7" class="module-card">
       <div class="module-header">
         <div class="module-title-wrap">
           <span class="mod-num">MODUL 07</span>
-          <h2 class="module-title">Entri Tab Log In-Game (Sinkronisasi Game Utama)</h2>
+          <h2 class="module-title">Draft Changelog Game Utama (Siap Pakai Saat Rilis v1.9)</h2>
         </div>
-        <span class="tag tag-inti">SALIN KE GAME</span>
+        <span class="tag tag-audit">DRAFT RILIS</span>
       </div>
+
+      <p style="font-size: 13px; color: var(--accent-gold); margin-bottom: 10px;">
+        Catatan: Teks di bawah ini disiapkan khusus untuk dipasang ke tab <strong>Log</strong> game utama <strong>hanya setelah</strong> Core Programmer selesai mengimplementasikan seluruh modul blueprint v1.9.
+      </p>
 
       <div class="ingame-log-list">
         <div class="ingame-item">
           <span class="tag tag-buff">BUFF ↑</span>
-          <div><strong>Regenerasi Alami HP &amp; MP (v1.9.1):</strong> Pemulihan alami HP dipercepat dari 1/40 detik menjadi 1/25 detik (+60%), dan pemulihan alami MP ditingkatkan dari 0.2/detik menjadi 0.3/detik (+50%).</div>
+          <div><strong>Regenerasi Alami HP &amp; MP:</strong> Pemulihan alami HP dipercepat dari 1/40 detik menjadi 1/25 detik (+60%) dengan validasi fase aman, dan pemulihan alami MP ditingkatkan dari 0.2/detik menjadi 0.3/detik (+50%).</div>
         </div>
         <div class="ingame-item">
           <span class="tag tag-nerf">NERF ↓</span>
-          <div><strong>Penurunan Batas Segel Menara (v1.9.1):</strong> Ambang batas minimal HP untuk membuka segel Menara ALTA 100 Lantai saat kondisi sekarat diturunkan dari 50% menjadi 30% Max HP.</div>
+          <div><strong>Penurunan Batas Segel Menara:</strong> Ambang batas minimal HP untuk membuka segel Menara ALTA 100 Lantai saat kondisi sekarat diturunkan dari 50% menjadi 30% Max HP.</div>
         </div>
         <div class="ingame-item">
           <span class="tag tag-baru">BARU</span>
-          <div><strong>Pasif Mutlak Unique World Job:</strong> Hero (Cahaya Penakluk: +35% damage Monster Unik/Boss &amp; kebal medan Menara), Saint (Berkah Keabadian: Regen +60% &amp; pemulihan darurat 40% Max HP 1x/battle saat HP &lt; 25%), dan Raja Iblis (Otoritas Kegelapan: Lifesteal 18% HP / 8% MP &amp; drop Artefak Tersegel +15%).</div>
+          <div><strong>Pasif &amp; Skill Eksklusif Unique World Job:</strong> Hero (Cahaya Penakluk: +25% damage Monster Unik/Boss, reduksi penalti medan 50%, &amp; Tebasan Pahlawan), Saint (Berkah Keabadian: Regen +45%, penyelamatan 35% Max HP 1x/battle saat HP &lt; 25%, &amp; Penghakiman Suci), dan Raja Iblis (Otoritas Kegelapan: Lifesteal 12% HP / 4% MP, drop Artefak Tersegel +12%, +10% damage diterima, &amp; Gerhana Kehancuran).</div>
         </div>
         <div class="ingame-item">
           <span class="tag tag-baru">BARU</span>
-          <div><strong>Skill Eksklusif Unique Job:</strong> Slot skill permanen khusus di Arena — Tebasan Pahlawan (Hero), Penghakiman Suci (Saint), dan Gerhana Kehancuran (Raja Iblis).</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-baru">BARU</span>
-          <div><strong>Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal:</strong> Gabungkan Kristal Skill + Gold (250G × level tujuan) untuk +15% efek &amp; -5% biaya MP per level. Kristal berlebih dapat dilebur menjadi +75 Gold.</div>
+          <div><strong>Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal:</strong> Gabungkan Kristal Skill + Gold (250G × level tujuan) untuk meningkatkan damage/healing (+15%/lvl), potensi status (+10%/lvl), dan durasi skill (+1 giliran di Lv.3 &amp; Lv.5). Kristal berlebih dapat dilebur menjadi +75 Gold.</div>
         </div>
         <div class="ingame-item">
           <span class="tag tag-baru">BARU</span>
@@ -1175,17 +1393,13 @@ function sanitizePlayerV19(player, validSkillIds) {
         </div>
         <div class="ingame-item">
           <span class="tag tag-ubah">UBAH</span>
-          <div><strong>Filter Inventaris &amp; Navigasi Mobile:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), indikator medan aktif di Arena, serta perbaikan grid 6 menu bawah agar seluruh label tab terbaca utuh di HP.</div>
-        </div>
-        <div class="ingame-item">
-          <span class="tag tag-ubah">UBAH</span>
-          <div><strong>Kompatibilitas Save ALTA2:</strong> Migrasi otomatis data progres dari v1.8 ke v1.9+ dengan validasi sanitizer penuh.</div>
+          <div><strong>Filter Inventaris, Navigasi Mobile &amp; Migrasi Save ALTA2:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), grid 6 tombol bawah anti-terpotong, serta sistem migrasi save ALTA2 dengan cadangan otomatis pra-migrasi.</div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      SISTEM - ALTA • Portal Log Perubahan &amp; Laporan Teknis v1.9.1
+      SISTEM - ALTA • Blueprint v1.9 &amp; Audit Revisi Admin Dev (Belum Rilis di Game Utama)
     </footer>
   </div>
 
