@@ -3,177 +3,990 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | Log Perubahan</title>
+  <title>SISTEM - ALTA | v1.9 Master Blueprint & Log Inti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-base: #07070b;
+      --bg-surface: rgba(18, 18, 26, 0.88);
+      --bg-elevated: rgba(26, 27, 38, 0.92);
+      --bg-code: #0b0c12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-crimson: rgba(244, 63, 94, 0.32);
+      --border-cyan: rgba(56, 189, 248, 0.32);
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1b5;
+      --text-muted: #71718a;
+      --accent-crimson: #fb7185;
+      --accent-cyan: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-violet: #c084fc;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #080406;
-      color: #d4d4d8;
-      font-family: 'Courier New', Courier, monospace;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 40%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
       min-height: 100vh;
-      padding: 16px;
+      padding: 16px 14px 48px;
+    }
+
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(145deg, rgba(24, 16, 26, 0.95), rgba(14, 16, 24, 0.95));
+      border: 1px solid var(--border-crimson);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(225, 29, 72, 0.12);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-cyan), var(--accent-gold));
+    }
+
+    .status-bar {
       display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 540px;
-      background-color: #11080b;
-      border: 1px solid #7f1d32;
-      border-radius: 14px;
-      padding: 18px 16px;
-      box-shadow: 0 0 24px rgba(159, 18, 57, 0.22);
-      height: fit-content;
-    }
-
-    .intro {
-      font-size: 13px;
-      line-height: 1.55;
-      color: #a1a1aa;
-      margin-bottom: 18px;
-    }
-
-    .version-card {
-      background-color: #160b0f;
-      border: 1px solid #4c1322;
-      border-radius: 10px;
-      padding: 16px 14px;
-    }
-
-    .version-header {
-      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    .version-left {
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-cyan);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .date-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-size: clamp(20px, 4.5vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffffff, #f3d999);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .meta-pill span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .meta-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Sticky Module Navigation */
+    .nav-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px;
+      margin-bottom: 18px;
+      background: rgba(13, 13, 19, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      scrollbar-width: none;
+    }
+
+    .nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-strip a {
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-strip a:hover,
+    .nav-strip a:focus {
+      color: var(--accent-cyan);
+      border-color: var(--border-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Module Cards */
+    .module-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      scroll-margin-top: 68px;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .module-title-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .version-num {
-      color: #5ce1e6;
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    .badge-latest {
-      background-color: #11424d;
-      color: #5ce1e6;
-      border: 1px solid #1e6b7b;
+    .mod-num {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: bold;
-      padding: 2px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--accent-crimson);
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid var(--border-crimson);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
-    .version-date {
-      color: #71717a;
-      font-size: 12px;
-    }
-
-    .version-title {
-      color: #f3d999;
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .log-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+    .module-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .tag {
-      flex-shrink: 0;
-      width: 48px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 0;
-      border-radius: 4px;
-      margin-top: 2px;
-      letter-spacing: 0.5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
     }
 
     .tag-baru {
-      background-color: #133e2b;
-      color: #4ade80;
-      border: 1px solid #1f6344;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
     }
 
     .tag-ubah {
-      background-color: #331952;
-      color: #c084fc;
-      border: 1px solid #522882;
+      background: rgba(192, 132, 252, 0.14);
+      color: var(--accent-violet);
+      border: 1px solid rgba(192, 132, 252, 0.3);
     }
 
-    .log-text {
+    .tag-inti {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .sub-heading {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 14px 0 8px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .spec-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .spec-list strong {
+      color: var(--text-primary);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent-cyan);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: rgba(10, 11, 16, 0.7);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
       font-size: 13px;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .job-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .job-hero {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .job-saint {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .job-demon {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--accent-crimson);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+    }
+
+    /* Formula Box */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .formula-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .formula-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .formula-math {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-cyan);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      overflow-x: auto;
+    }
+
+    .formula-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Pipeline Steps */
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .step-idx {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--border-cyan);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Code Container + Copy Button */
+    .code-card {
+      margin-top: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-code);
+    }
+
+    .code-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-cyan);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .copy-btn.copied {
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.16);
+    }
+
+    pre {
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
       line-height: 1.55;
-      color: #d4d4d8;
+      color: #e2e8f0;
+    }
+
+    /* In-Game Log Preview Box */
+    .ingame-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ingame-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <p class="intro">Catatan perubahan SISTEM - ALTA. Yang terbaru ada di paling atas.</p>
+  <div class="wrapper">
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="status-bar">
+        <span class="live-badge"><span class="live-dot"></span>SISTEM - ALTA • v1.9 TERBARU</span>
+        <span class="date-tag">5 Des 2026</span>
+      </div>
+      <h1 class="hero-title">Master Blueprint &amp; Log Perubahan v1.9</h1>
+      <p class="hero-desc">Dokumen spesifikasi teknis inti untuk Admin Dev &amp; Core Programmer: Pasif Mutlak Unique World Job, Upgrade Kristal Skill (Lv.1–Lv.5), Efek Medan Menara (Lt. 41–100), Pipeline Combat, dan Skema Save ALTA2.</p>
 
-    <section class="version-card">
-      <div class="version-header">
-        <div class="version-left">
-          <span class="version-num">v1.9</span>
-          <span class="badge-latest">TERBARU</span>
+      <div class="meta-grid">
+        <div class="meta-pill">
+          <span>Target Implementasi</span>
+          <strong>index.html (Game Utama ALTA)</strong>
         </div>
-        <span class="version-date">5 Des 2026</span>
+        <div class="meta-pill">
+          <span>Alur Tim DV ATLA</span>
+          <strong>Admin Dev → Core Dev → Beta Test</strong>
+        </div>
+        <div class="meta-pill">
+          <span>Kompatibilitas Save</span>
+          <strong>ALTA2 (Migrasi Otomatis v1.8)</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY NAVIGATION -->
+    <nav class="nav-strip" aria-label="Navigasi Modul v1.9">
+      <a href="#modul-1">1. Unique Job</a>
+      <a href="#modul-2">2. Kristal Skill</a>
+      <a href="#modul-3">3. Medan Menara</a>
+      <a href="#modul-4">4. UI Mobile</a>
+      <a href="#modul-5">5. Combat Pipeline</a>
+      <a href="#modul-6">6. Save &amp; Sanitizer</a>
+      <a href="#modul-7">7. Log In-Game</a>
+    </nav>
+
+    <!-- MODUL 1 -->
+    <section id="modul-1" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 01</span>
+          <h2 class="module-title">Mekanik Unique World Job (Hero, Saint, Raja Iblis)</h2>
+        </div>
+        <span class="tag tag-baru">BARU</span>
       </div>
 
-      <h1 class="version-title">Update Endgame: Pasif Unique Job, Upgrade Kristal &amp; Medan Menara</h1>
+      <ul class="spec-list">
+        <li><strong>Syarat Aktivasi:</strong> Pasif Mutlak dan Skill Eksklusif aktif otomatis <strong>hanya</strong> setelah pemain membuka jalur dan menyelesaikan kebangkitan (<em>Awakening</em>) pada salah satu Unique Job (<code class="inline">HERO</code>, <code class="inline">SAINT</code>, atau <code class="inline">DEMON_LORD</code>).</li>
+        <li><strong>Slot Terpisah:</strong> Skill Eksklusif Job menempati <strong>1 slot khusus permanen</strong> di panel aksi Arena (tidak memakan slot skill drop monster, tidak dapat dilepas, dijual, maupun dilebur).</li>
+        <li><strong>Skala Level:</strong> Dikunci pada <code class="inline">Lv.1</code> dengan rasio dasar tinggi (tidak membutuhkan Kristal Skill).</li>
+      </ul>
 
-      <div class="log-list">
-        <div class="log-item">
-          <span class="tag tag-baru">BARU</span>
-          <p class="log-text">Pasif &amp; Skill Eksklusif Unique Job: Hero (Cahaya Penakluk &amp; Tebasan Pahlawan), Saint (Berkah Keabadian &amp; Penghakiman Suci), dan Raja Iblis (Otoritas Kegelapan &amp; Gerhana Kehancuran) kini memiliki kemampuan khusus otomatis saat dibangkitkan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">Unique Job</th>
+              <th style="width: 41%;">Pasif Mutlak (Otomatis Aktif)</th>
+              <th style="width: 41%;">Skill Eksklusif Job (Slot Khusus Arena)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="job-badge job-hero">HERO</span></td>
+              <td>
+                <strong>Cahaya Penakluk:</strong><br />
+                • <code class="inline">+35%</code> Total Damage ke monster <code class="inline">UNIQUE</code> &amp; <code class="inline">FLOOR_BOSS</code>.<br />
+                • Kebal (<code class="inline">100%</code>) terhadap seluruh penalti stat &amp; MP dari Efek Medan Menara.
+              </td>
+              <td>
+                <strong>Tebasan Pahlawan</strong> (<code class="inline">job_hero_slash</code>)<br />
+                • Biaya: <code class="inline">45 MP</code> | Cooldown: <code class="inline">3 giliran</code><br />
+                • Efek: <code class="inline">260% ATK</code> dan otomatis mengadopsi elemen kelemahan target.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="job-badge job-saint">SAINT</span></td>
+              <td>
+                <strong>Berkah Keabadian:</strong><br />
+                • <code class="inline">HP Regen</code> &amp; <code class="inline">MP Regen</code> alami naik <code class="inline">+60%</code> (setelah bonus item Fusi/Gelar).<br />
+                • <strong>Penyelamatan Mutlak (1x/battle):</strong> Saat HP <code class="inline">&lt; 25% Max HP</code> (belum mati), langsung pulih <code class="inline">40% Max HP</code> + catat log arena.
+              </td>
+              <td>
+                <strong>Penghakiman Suci</strong> (<code class="inline">job_saint_judgment</code>)<br />
+                • Biaya: <code class="inline">50 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
+                • Efek: <code class="inline">210% Max(ATK, MATK)</code> sekaligus memulihkan <code class="inline">20% Max HP</code> pemain.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="job-badge job-demon">RAJA IBLIS</span><br /><code class="inline">DEMON_LORD</code></td>
+              <td>
+                <strong>Otoritas Kegelapan:</strong><br />
+                • <strong>Lifesteal:</strong> Pulihkan HP <code class="inline">18%</code> &amp; MP <code class="inline">8%</code> dari <em>final damage</em> setiap serangan.<br />
+                • Peluang drop <code class="inline">Artefak Tersegel</code> naik <code class="inline">+15%</code> (penjumlahan flat).
+              </td>
+              <td>
+                <strong>Gerhana Kehancuran</strong> (<code class="inline">job_demon_eclipse</code>)<br />
+                • Biaya: <code class="inline">60 MP</code> | Cooldown: <code class="inline">4 giliran</code><br />
+                • Efek: <code class="inline">290% Max(ATK, MATK)</code> dan mengabaikan <code class="inline">30% DEF</code> musuh.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODUL 2 -->
+    <section id="modul-2" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 02</span>
+          <h2 class="module-title">Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal</h2>
         </div>
+        <span class="tag tag-baru">BARU</span>
+      </div>
 
-        <div class="log-item">
-          <span class="tag tag-baru">BARU</span>
-          <p class="log-text">Upgrade Level Skill (Lv.1–Lv.5): Gunakan Kristal Skill kembar dan Gold untuk menaikkan level skill (+15% efek &amp; -5% biaya MP per level). Kristal berlebih dapat dilebur menjadi +75 Gold.</p>
+      <ul class="spec-list">
+        <li><strong>Cakupan &amp; Batas Level:</strong> Berlaku untuk semua skill aktif dari drop monster / Appraisal (<code class="inline">Lv.1</code> hingga <code class="inline">Lv.5</code>).</li>
+        <li><strong>Syarat Material &amp; Gold:</strong> Membutuhkan <code class="inline">1 Kristal Skill</code> (<code class="inline">crystal.skillId === skill.id</code>) + Gold <code class="inline">250 × targetLevel</code> (<code class="inline">Lv.2</code>: 500G, <code class="inline">Lv.3</code>: 750G, <code class="inline">Lv.4</code>: 1.000G, <code class="inline">Lv.5</code>: 1.250G).</li>
+        <li><strong>Peleburan Kristal:</strong> Setiap Kristal Skill memiliki tombol <code class="inline">[Lebur +75G]</code> yang mengurangi <code class="inline">qty</code> sebanyak <code class="inline">1</code> (hapus entri jika <code class="inline">0</code>) dan menambah <code class="inline">+75 Gold</code>.</li>
+      </ul>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <div class="formula-label">Rumus Pengali Damage / Efek Skill</div>
+          <div class="formula-math">BaseMultiplier × (1 + 0.15 × (Level - 1))</div>
+          <div class="formula-note">Lv.1: 100% | Lv.2: 115% | Lv.3: 130% | Lv.4: 145% | Lv.5: 160%</div>
         </div>
-
-        <div class="log-item">
-          <span class="tag tag-baru">BARU</span>
-          <p class="log-text">Efek Medan Menara &amp; Elemental Break (Lantai 41+): Zona Hampa Oksigen, Distorsi Elemen, dan Tekanan Abyss kini aktif di lantai tinggi. Gunakan Potion Oksigen Prima, Pelapis Elemen, atau item Fusi untuk menangkal penalti dan memicu Elemental Break (+40% damage).</p>
-        </div>
-
-        <div class="log-item">
-          <span class="tag tag-ubah">UBAH</span>
-          <p class="log-text">Filter Inventaris &amp; Navigasi Mobile: Penambahan kategori filter tas (Semua, Equip, Alkimia, Kristal) serta penyesuaian tata letak 6 tombol menu bawah agar seluruh label tab tampil utuh di layar ponsel.</p>
-        </div>
-
-        <div class="log-item">
-          <span class="tag tag-ubah">UBAH</span>
-          <p class="log-text">Kompatibilitas Save ALTA2: Data progres dari v1.8 otomatis dimuat dan disesuaikan ke struktur v1.9 tanpa menghapus karakter maupun item yang sudah dimiliki.</p>
+        <div class="formula-box">
+          <div class="formula-label">Rumus Efisiensi Biaya MP</div>
+          <div class="formula-math">max(1, floor(BaseMPCost × (1 - 0.05 × (Level - 1))))</div>
+          <div class="formula-note">Lv.1: 100% | Lv.2: 95% | Lv.3: 90% | Lv.4: 85% | Lv.5: 80%</div>
         </div>
       </div>
     </section>
-  </main>
+
+    <!-- MODUL 3 -->
+    <section id="modul-3" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 03</span>
+          <h2 class="module-title">Efek Medan Menara (Lt. 41–100) &amp; Elemental Break</h2>
+        </div>
+        <span class="tag tag-baru">BARU</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%;">Lantai</th>
+              <th style="width: 23%;">Nama Medan</th>
+              <th style="width: 30%;">Efek Negatif Medan</th>
+              <th style="width: 30%;">Penangkal / Resonansi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline">Lt. 1 – 40</code></td>
+              <td><strong>Zona Normal</strong></td>
+              <td>Tidak ada penalti lingkungan.</td>
+              <td>Pertarungan standar.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">Lt. 41 – 60</code></td>
+              <td><strong>Zona Hampa Oksigen</strong></td>
+              <td><code class="inline">MP Regen</code> alami <code class="inline">-50%</code> dan biaya MP seluruh skill naik <code class="inline">+20%</code>.</td>
+              <td>Penalti <strong>hilang 100%</strong> selama buff <code class="inline">Potion Oksigen Prima</code> aktif atau memakai Job <code class="inline">HERO</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">Lt. 61 – 80</code></td>
+              <td><strong>Zona Distorsi Elemen</strong></td>
+              <td>Musuh mendapat <code class="inline">+25% DEF</code> terhadap serangan elemen <code class="inline">NETRAL</code>.</td>
+              <td>Gunakan <code class="inline">Pelapis Elemen</code> (Alkimia) agar serangan non-elemen mengadopsi elemen &amp; memicu <strong>Elemental Break</strong>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">Lt. 81 – 100</code></td>
+              <td><strong>Zona Tekanan Abyss</strong></td>
+              <td>Mengurangi <code class="inline">15%</code> stat dasar pemain (<code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code>).</td>
+              <td>Diabaikan <strong>100%</strong> jika memakai Job <code class="inline">HERO</code> <strong>ATAU</strong> mengenakan minimal <code class="inline">1</code> item hasil <code class="inline">Fusi</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Aturan Elemental Break &amp; Durasi Buff Alkimia</h3>
+      <ul class="spec-list">
+        <li><strong>Pemicu &amp; Efek Elemental Break:</strong> Menyerang menggunakan elemen kelemahan musuh memberikan <code class="inline">+40% Final Damage</code>, menunda aksi musuh sebesar <code class="inline">25%</code> (<code class="inline">25%</code> peluang skip giliran pada turn-based atau <code class="inline">-25%</code> gauge pada ATB), dan menampilkan sorotan <code class="inline">[ELEMENTAL BREAK!]</code> di log arena.</li>
+        <li><strong>Durasi Pelapis Elemen:</strong> Awal aktif <code class="inline">10 giliran</code>; berkurang <code class="inline">-1</code> <strong>hanya saat pemain mengeksekusi aksi serang/skill</strong> (bukan berkurang karena tick regen per detik) dan reset ke <code class="inline">null</code> saat <code class="inline">0</code>.</li>
+        <li><strong>Durasi Potion Oksigen Prima:</strong> Aktif selama <code class="inline">1</code> pertarungan lantai dan otomatis mereset <code class="inline">oxygenActive = false</code> saat pertarungan selesai atau kabur.</li>
+      </ul>
+    </section>
+
+    <!-- MODUL 4 -->
+    <section id="modul-4" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 04</span>
+          <h2 class="module-title">Spesifikasi UI &amp; UX Mobile</h2>
+        </div>
+        <span class="tag tag-ubah">UBAH</span>
+      </div>
+
+      <ul class="spec-list">
+        <li><strong>Navigasi Bawah 6 Tab (Anti-Terpotong):</strong> Hapus tanda kurung siku <code class="inline">[ ]</code> pada label tombol menu bawah. Gunakan teks tepat: <code class="inline">Status</code>, <code class="inline">Menara</code>, <code class="inline">Toko</code>, <code class="inline">Bantuan</code>, <code class="inline">Karakter</code>, <code class="inline">Log</code>.</li>
+        <li><strong>Filter Kategori Inventaris:</strong> Tambahkan 4 tombol filter tampilan di atas daftar tas (<code class="inline">Semua</code>, <code class="inline">Equip</code>, <code class="inline">Alkimia</code>, <code class="inline">Kristal</code>) tanpa mengubah struktur array penyimpanan.</li>
+        <li><strong>Indikator Medan &amp; Buff Arena:</strong> Tampilkan 1 baris status di atas tombol aksi Arena dengan format: <code class="inline">Medan: [Nama Zona] | Oksigen: [Aktif/Normal] | Pelapis: [Elemen (N) / -]</code>.</li>
+      </ul>
+
+      <div class="code-card">
+        <div class="code-topbar">
+          <span class="code-lang">CSS • .bottom-nav (Responsif 6 Kolom Mobile)</span>
+          <button class="copy-btn" data-copy="css-nav">Salin Kode</button>
+        </div>
+        <pre id="css-nav">.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  width: 100%;
+  padding: 6px 4px;
+}
+.bottom-nav button {
+  padding: 8px 2px;
+  font-size: clamp(10px, 2.7vw, 12px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  text-align: center;
+}</pre>
+      </div>
+    </section>
+
+    <!-- MODUL 5 -->
+    <section id="modul-5" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 05</span>
+          <h2 class="module-title">Urutan Eksekusi Kalkulasi Combat (Pipeline 1–8)</h2>
+        </div>
+        <span class="tag tag-inti">INTI</span>
+      </div>
+
+      <div class="pipeline">
+        <div class="step-row">
+          <span class="step-idx">1</span>
+          <div><strong>Stat Efektif Pemain:</strong> Ambil stat dasar + equip + gelar. Jika <code class="inline">floor &gt;= 81 &amp;&amp; job !== 'HERO' &amp;&amp; !hasFusedEquip</code>, kalikan <code class="inline">ATK</code>, <code class="inline">MATK</code>, <code class="inline">DEF</code> dengan <code class="inline">0.85</code>.</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">2</span>
+          <div><strong>Elemen Serangan:</strong> Pakai elemen bawaan skill; jika netral dan <code class="inline">activeBuffs.element !== null</code>, pakai elemen pelapis; jika <code class="inline">job === 'HERO'</code> memakai <em>Tebasan Pahlawan</em>, pakai elemen kelemahan musuh.</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">3</span>
+          <div><strong>Raw Damage:</strong> <code class="inline">Stat × EffectiveSkillMultiplier</code> (serangan dasar <code class="inline">Multiplier = 1.0</code>).</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">4</span>
+          <div><strong>DEF Efektif Musuh:</strong> Jika <code class="inline">floor 61..80</code> &amp; elemen <code class="inline">NEUTRAL</code>, kalikan <code class="inline">enemyDef × 1.25</code>. Jika skill <em>Gerhana Kehancuran</em> (<code class="inline">DEMON_LORD</code>), kalikan <code class="inline">enemyDef × 0.70</code>. Kurangi raw damage dengan DEF efektif (minimal <code class="inline">1</code> damage).</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">5</span>
+          <div><strong>Pengali Pasif Job:</strong> Jika <code class="inline">job === 'HERO'</code> dan target <code class="inline">UNIQUE</code> atau <code class="inline">FLOOR_BOSS</code>, kalikan damage dengan <code class="inline">1.35</code>.</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">6</span>
+          <div><strong>Cek Elemental Break:</strong> Jika elemen serangan adalah kelemahan musuh, kalikan damage dengan <code class="inline">1.40</code> dan tunda giliran musuh sebesar <code class="inline">25%</code>.</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">7</span>
+          <div><strong>Lifesteal Raja Iblis:</strong> Jika <code class="inline">job === 'DEMON_LORD'</code>, pulihkan <code class="inline">HP += floor(finalDamage × 0.18)</code> dan <code class="inline">MP += floor(finalDamage × 0.08)</code> (dibatasi <code class="inline">maxHp</code> &amp; <code class="inline">maxMp</code>).</div>
+        </div>
+        <div class="step-row">
+          <span class="step-idx">8</span>
+          <div><strong>Kurangi Durasi Pelapis &amp; Cek Trigger Saint:</strong> Kurangi <code class="inline">elementTurns -= 1</code> (reset jika <code class="inline">&lt;= 0</code>). Saat giliran serang musuh dan <code class="inline">player.hp &gt; 0 &amp;&amp; player.hp &lt; player.maxHp * 0.25 &amp;&amp; job === 'SAINT' &amp;&amp; !battleRuntime.saintReviveUsed</code>, set <code class="inline">saintReviveUsed = true</code> dan pulihkan <code class="inline">40% Max HP</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 6 -->
+    <section id="modul-6" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 06</span>
+          <h2 class="module-title">Skema Data JSON, Migrasi ALTA2 &amp; Sanitizer</h2>
+        </div>
+        <span class="tag tag-ubah">UBAH</span>
+      </div>
+
+      <div class="code-card">
+        <div class="code-topbar">
+          <span class="code-lang">JavaScript • Default State v1.9 &amp; Migrasi Sanitizer</span>
+          <button class="copy-btn" data-copy="js-sanitizer">Salin Kode</button>
+        </div>
+        <pre id="js-sanitizer">// Penambahan field default pada state player v1.9
+const DEFAULT_V19_FIELDS = {
+  skillLevels: {}, // Contoh: { "fireball": 2, "slash": 1 } -> rentang 1..5
+  crystals: [],    // Contoh: [ { skillId: "fireball", qty: 2 } ]
+  activeBuffs: {
+    element: null,       // null | 'FIRE' | 'WATER' | 'ICE' | 'WIND' | 'LIGHT' | 'DARK'
+    elementTurns: 0,     // integer 0..10
+    oxygenActive: false  // boolean
+  }
+};
+
+// State sementara di memori per pertarungan (tidak disimpan ke string save)
+const battleRuntime = {
+  saintReviveUsed: false
+};
+
+function sanitizePlayerV19(player, validSkillIds) {
+  // 1. Migrasi &amp; validasi skillLevels (1..5)
+  const cleanSkillLevels = {};
+  if (player.skillLevels &amp;&amp; typeof player.skillLevels === 'object') {
+    for (const [skillId, lvl] of Object.entries(player.skillLevels)) {
+      if (validSkillIds.includes(skillId)) {
+        const parsed = parseInt(lvl, 10);
+        cleanSkillLevels[skillId] = Number.isFinite(parsed)
+          ? Math.min(5, Math.max(1, parsed))
+          : 1;
+      }
+    }
+  }
+  if (Array.isArray(player.learnedSkills)) {
+    player.learnedSkills.forEach((id) =&gt; {
+      if (validSkillIds.includes(id) &amp;&amp; !cleanSkillLevels[id]) {
+        cleanSkillLevels[id] = 1;
+      }
+    });
+  }
+  player.skillLevels = cleanSkillLevels;
+
+  // 2. Migrasi &amp; validasi crystals (qty &gt;= 1, gabung duplikat skillId)
+  const crystalMap = new Map();
+  if (Array.isArray(player.crystals)) {
+    player.crystals.forEach((entry) =&gt; {
+      if (entry &amp;&amp; validSkillIds.includes(entry.skillId)) {
+        const qty = parseInt(entry.qty, 10);
+        if (Number.isFinite(qty) &amp;&amp; qty &gt; 0) {
+          crystalMap.set(entry.skillId, (crystalMap.get(entry.skillId) || 0) + Math.min(999, qty));
+        }
+      }
+    });
+  }
+  player.crystals = Array.from(crystalMap.entries()).map(([skillId, qty]) =&gt; ({
+    skillId,
+    qty
+  }));
+
+  // 3. Migrasi &amp; validasi activeBuffs
+  const allowedElements = ['FIRE', 'WATER', 'ICE', 'WIND', 'LIGHT', 'DARK'];
+  const rawBuffs = (player.activeBuffs &amp;&amp; typeof player.activeBuffs === 'object')
+    ? player.activeBuffs
+    : {};
+  const validEl = allowedElements.includes(rawBuffs.element) ? rawBuffs.element : null;
+  const rawTurns = parseInt(rawBuffs.elementTurns, 10);
+  const validTurns = validEl &amp;&amp; Number.isFinite(rawTurns)
+    ? Math.min(10, Math.max(0, rawTurns))
+    : 0;
+
+  player.activeBuffs = {
+    element: validTurns &gt; 0 ? validEl : null,
+    elementTurns: validTurns,
+    oxygenActive: Boolean(rawBuffs.oxygenActive)
+  };
+
+  return player;
+}</pre>
+      </div>
+    </section>
+
+    <!-- MODUL 7 -->
+    <section id="modul-7" class="module-card">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="mod-num">MODUL 07</span>
+          <h2 class="module-title">Entri Tab Log In-Game (Sinkronisasi Game Utama)</h2>
+        </div>
+        <span class="tag tag-inti">SALIN KE GAME</span>
+      </div>
+
+      <div class="ingame-log-list">
+        <div class="ingame-item">
+          <span class="tag tag-baru">BARU</span>
+          <div><strong>Pasif Mutlak Unique World Job:</strong> Hero (Cahaya Penakluk: +35% damage Monster Unik/Boss &amp; kebal medan Menara), Saint (Berkah Keabadian: Regen +60% &amp; pemulihan darurat 40% Max HP 1x/battle saat HP &lt; 25%), dan Raja Iblis (Otoritas Kegelapan: Lifesteal 18% HP / 8% MP &amp; drop Artefak Tersegel +15%).</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-baru">BARU</span>
+          <div><strong>Skill Eksklusif Unique Job:</strong> Slot skill permanen khusus di Arena — Tebasan Pahlawan (Hero), Penghakiman Suci (Saint), dan Gerhana Kehancuran (Raja Iblis).</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-baru">BARU</span>
+          <div><strong>Upgrade Level Skill (Lv.1–Lv.5) &amp; Peleburan Kristal:</strong> Gabungkan Kristal Skill + Gold (250G × level tujuan) untuk +15% efek &amp; -5% biaya MP per level. Kristal berlebih dapat dilebur menjadi +75 Gold.</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-baru">BARU</span>
+          <div><strong>Efek Medan Menara (Lt. 41–100) &amp; Elemental Break:</strong> Zona Hampa Oksigen, Distorsi Elemen, dan Tekanan Abyss aktif di lantai tinggi. Gunakan Potion Oksigen Prima, Pelapis Elemen, atau item Fusi untuk menangkal penalti serta memicu Elemental Break (+40% damage &amp; tunda giliran musuh 25%).</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-ubah">UBAH</span>
+          <div><strong>Filter Inventaris &amp; Navigasi Mobile:</strong> Penambahan filter tas (Semua, Equip, Alkimia, Kristal), indikator medan aktif di Arena, serta perbaikan grid 6 menu bawah agar seluruh label tab terbaca utuh di HP.</div>
+        </div>
+        <div class="ingame-item">
+          <span class="tag tag-ubah">UBAH</span>
+          <div><strong>Kompatibilitas Save ALTA2:</strong> Migrasi otomatis data progres dari v1.8 ke v1.9 dengan validasi sanitizer penuh.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      SISTEM - ALTA • Portal Log Perubahan &amp; Laporan Teknis v1.9
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy');
+        const codeEl = document.getElementById(targetId);
+        if (!codeEl) return;
+
+        navigator.clipboard.writeText(codeEl.textContent).then(() => {
+          const original = btn.textContent;
+          btn.textContent = 'Tersalin!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
