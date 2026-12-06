@@ -3,411 +3,242 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SISTEM - ALTA | Update Log & Blueprint v1.9-REV2</title>
+  <title>SISTEM - ALTA | Portal Log Pembaruan</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #121826;
-      --panel-alt: #172033;
-      --border: #26334d;
-      --text: #e6edf7;
-      --muted: #93a4c3;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --red: #f87171;
-      --red-soft: rgba(248, 113, 113, 0.14);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.14);
+      --bg: #050a14;
+      --panel: rgba(10, 20, 38, 0.88);
+      --border: rgba(0, 240, 255, 0.28);
+      --cyan: #00f0ff;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #0b1930 0%, var(--bg) 65%);
       color: var(--text);
-      line-height: 1.6;
-      padding: 20px 14px 48px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 60px;
     }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: linear-gradient(145deg, var(--panel), var(--panel-alt));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .sys-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-
-    .meta-item span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .meta-item strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    section {
+    .container { max-width: 920px; margin: 0 auto; }
+    .hud-header {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .hud-title h1 {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+    }
+    .hud-title p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .hud-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-hud {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'Consolas', monospace;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-hud:hover { background: rgba(0, 240, 255, 0.22); }
+    .filter-bar {
+      display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .badge-live {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .badge-patch {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .badge-hold {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-
-    .badge-locked {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
+    .filter-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    ul.clean-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 0.92rem;
-    }
-
-    ul.clean-list li {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    ul.clean-list li strong {
-      color: var(--accent);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84em;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.78rem;
+      padding: 6px 12px;
       border-radius: 5px;
-      color: #cbd5e1;
+      cursor: pointer;
+      transition: 0.2s;
     }
-
-    .fix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
     }
-
-    .fix-card {
-      background: var(--panel-alt);
+    .log-card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.87rem;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
     }
-
-    .fix-card .num {
-      font-size: 0.74rem;
+    .log-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .version-tag {
+      font-family: 'Consolas', monospace;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-      display: block;
+      color: #fff;
     }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 24px;
+    .status-badge {
+      font-family: 'Consolas', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--amber);
+      color: var(--amber);
     }
+    .pillar-group { margin-bottom: 14px; }
+    .pillar-group:last-child { margin-bottom: 0; }
+    .pillar-title {
+      font-family: 'Consolas', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .p-new { color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
+    .p-evo { color: var(--purple); background: rgba(168, 85, 247, 0.12); }
+    .p-sys { color: var(--blue); background: rgba(56, 189, 248, 0.12); }
+    .p-sec { color: var(--green); background: rgba(16, 185, 129, 0.12); }
+    .log-list { list-style: none; padding-left: 4px; }
+    .log-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .log-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+    .log-list strong { color: #fff; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="sys-tag">ALTA UPDATE CENTER • LOG RESMI SISTEM</div>
-      <h1>SISTEM - ALTA | Changelog &amp; Blueprint v1.9-REV2</h1>
-      <p class="subtitle">Dokumentasi pembaruan sistem, penyelarasan arsitektur runtime, dan status modul pengembangan dunia ALTA.</p>
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span>Versi Dokumen</span>
-          <strong>v1.9-REV2 (Revisi Terselaras)</strong>
-        </div>
-        <div class="meta-item">
-          <span>Baseline Canon</span>
-          <strong>Build Live v1.8</strong>
-        </div>
-        <div class="meta-item">
-          <span>Skema Penyimpanan</span>
-          <strong>SISTEM_ALTA_CANON_V6 (v19)</strong>
-        </div>
-        <div class="meta-item">
-          <span>Status Log</span>
-          <strong>Aktif &amp; Terverifikasi Runtime</strong>
-        </div>
+    <header class="hud-header">
+      <div class="hud-title">
+        <h1>[ SISTEM - ALTA // UPDATE LOG ]</h1>
+        <p>Portal Status Pengembangan &amp; Sinkronisasi Tim Inti DV ATLA</p>
+      </div>
+      <div class="hud-actions">
+        <button class="btn-hud" onclick="copyPatchReport()">SALIN LAPORAN PATCH v10</button>
       </div>
     </header>
 
-    <!-- BAGIAN 1: MATRIKS MODUL -->
-    <section>
-      <h2>
-        <span>I. Status Modul Sistem v1.9-REV2</span>
-        <span class="badge badge-patch">Penyelarasan Aktif</span>
-      </h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Modul</th>
-              <th>Cakupan Sistem</th>
-              <th>Status</th>
-              <th>Keterangan Teknis</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>MOD-01</strong></td>
-              <td>Sanitasi Data &amp; Struktur Runtime</td>
-              <td><span class="badge badge-patch">Siap Patch</span></td>
-              <td>Selaras dengan <code>worldState</code>, 8 elemen <code>ELEMENT_ORDER</code>, dan key Job aktual.</td>
-            </tr>
-            <tr>
-              <td><strong>MOD-02</strong></td>
-              <td>Tingkat Level Skill (Lv. 1–5)</td>
-              <td><span class="badge badge-locked">Ditahan</span></td>
-              <td>Mempertahankan hukum canon skill statis tanpa level.</td>
-            </tr>
-            <tr>
-              <td><strong>MOD-03</strong></td>
-              <td>Kalkulasi Elemen &amp; Elemental Break</td>
-              <td><span class="badge badge-hold">Menunggu Keputusan</span></td>
-              <td>Kalkulasi tunggal dikunci pada <code>getElementMultiplier()</code>; efek lanjutan menunggu ketetapan.</td>
-            </tr>
-            <tr>
-              <td><strong>MOD-04</strong></td>
-              <td>Vitalitas, Regenerasi &amp; Segel Menara</td>
-              <td><span class="badge badge-hold">Menunggu Keputusan</span></td>
-              <td>Baseline dikoreksi ke MP <code>+0.1/s</code> &amp; HP <code>+1/40s</code>; usulan penyesuaian menunggu ketetapan.</td>
-            </tr>
-            <tr>
-              <td><strong>MOD-05</strong></td>
-              <td>Sentralisasi <code>applyHpChange()</code> &amp; Pasif Saint</td>
-              <td><span class="badge badge-patch">Siap Patch</span></td>
-              <td>Terikat ke <code>worldState.activeBattle</code> dan <code>b.rescueUsed</code> (1x per pertempuran).</td>
-            </tr>
-            <tr>
-              <td><strong>MOD-06</strong></td>
-              <td>Inventaris &amp; Peleburan Kristal Skill</td>
-              <td><span class="badge badge-locked">Ditahan</span></td>
-              <td>Modul ekspansi ditangguhkan di luar paket rilis v1.9.</td>
-            </tr>
-            <tr>
-              <td><strong>PATCH-RT</strong></td>
-              <td>Stabilitas Runtime &amp; Migrasi Save</td>
-              <td><span class="badge badge-patch">Siap Patch</span></td>
-              <td>Mencakup strict backup, 7 perbaikan logika tempur/UI, dan fallback salin mobile.</td>
-            </tr>
-          </tbody>
-        </table>
+    <nav class="filter-bar">
+      <button class="filter-btn active" data-filter="all">SEMUA PILAR</button>
+      <button class="filter-btn" data-filter="new">NEW FEATURES</button>
+      <button class="filter-btn" data-filter="evo">GAMEPLAY EVOLUTION</button>
+      <button class="filter-btn" data-filter="sys">SYSTEM ENHANCEMENT</button>
+      <button class="filter-btn" data-filter="sec">DATA PROTECTION</button>
+    </nav>
+
+    <!-- UPDATE v10 -->
+    <section class="log-card" id="patch-v10">
+      <div class="log-meta">
+        <span class="version-tag">UPDATE v10 — Ekspansi Endgame, Pasif Job &amp; Taktik Otomatis</span>
+        <span class="status-badge">&gt; PROSES</span>
+      </div>
+
+      <div class="pillar-group" data-category="new">
+        <span class="pillar-title p-new">New Features</span>
+        <ul class="log-list">
+          <li><strong>Equipment Tier Puncak (Toko ALTA):</strong> Menambahkan 4 perlengkapan baru: <em>Pedang Kaisar Matahari</em> (+45 ATK, +12 AGI), <em>Tongkat Kosmos Alta</em> (+48 INT, +15 VIT), <em>Perisai Aegis Abadi</em> (+35 DEF, +20 VIT), dan <em>Mahkota Roh Oksigen</em> (+25 INT, +20 LUK).</li>
+          <li><strong>Resep Alkimia — Elixir Pemurni:</strong> Dapat diracik dari 1 Potion HP + 1 Potion MP + 200 Gold untuk memulihkan 25% HP &amp; MP sekaligus menghapus seluruh debuff elemen aktif.</li>
+          <li><strong>Penukaran Artefak Tersegel:</strong> Menambahkan opsi menukar 1 Artefak Tersegel berlebih menjadi 75 Gold langsung di Toko.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-group" data-category="evo">
+        <span class="pillar-title p-evo">Gameplay Evolution</span>
+        <ul class="log-list">
+          <li><strong>Pasif Khas 8 Job Dasar:</strong> Warrior (+10% damage fisik saat HP &gt; 70%), Knight (-12% damage masuk saat Bertahan), Mage (-15% biaya MP skill sihir), Healer (+25% efektivitas pemulihan HP), Archer (+10% Critical Rate), Assassin (Critical Damage naik menjadi 1.85x), Blacksmith (diskon -20% Gold Fusi &amp; Appraisal), dan Adventurer (+15% perolehan EXP &amp; Gold Menara).</li>
+          <li><strong>Fitur Latih Tanding (Sparring):</strong> Duel simulasi di Tab Karakter melawan <em>Alden (Hero Lv. 42)</em>, <em>Selene (Saint Lv. 39)</em>, dan <em>Malakor (Raja Iblis Lv. 48)</em> tanpa penalti kekalahan dengan hadiah gelar &amp; Gold kemenangan perdana.</li>
+          <li><strong>Afiks Mutasi Monster Unik (Lantai 20+):</strong> Monster <code>[UNIK]</code> memperoleh 1 sifat acak (<em>Kulit Baja</em>, <em>Penyerap Mana</em>, atau <em>Regenerasi Liar</em>) dengan bonus imbalan +25% Gold dasar.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-group" data-category="sys">
+        <span class="pillar-title p-sys">System Enhancement</span>
+        <ul class="log-list">
+          <li><strong>Taktik Auto-Serang Gelombang:</strong> Menambahkan opsi <em>Auto-Potion HP (Ambang 55%)</em> agar siklus tidak terputus batas Segel Menara serta <em>Auto-Skill Elemen Unggul</em> saat elemen karakter unggul dan MP &gt; 40%.</li>
+          <li><strong>Sinkronisasi Versi Sistem:</strong> Menyelaraskan penomoran versi internal aplikasi dengan indeks rilis pada portal publik Sistem-log-update.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-group" data-category="sec">
+        <span class="pillar-title p-sec">Data Protection</span>
+        <ul class="log-list">
+          <li><strong>Migrasi SAVE_SCHEMA = 20:</strong> Kompatibilitas penuh dengan penyimpanan lama (<code>SAVE_SCHEMA &lt;= 19</code>) melalui inisialisasi otomatis properti baru tanpa menghapus progres karakter.</li>
+        </ul>
       </div>
     </section>
-
-    <!-- BAGIAN 2: HUKUM CANON AKTIF -->
-    <section>
-      <h2>
-        <span>II. Parameter Canon Aktif</span>
-        <span class="badge badge-live">Canon Live v1.8</span>
-      </h2>
-      <ul class="clean-list">
-        <li>
-          <strong>Regenerasi Vitalitas &amp; Oksigen Real-Time:</strong> Pemulihan HP alami berjalan pada <code>+1 HP / 40 detik</code> (<code>char.hpAccumMs</code>), sedangkan pemulihan MP dasar berjalan pada <code>+0.1 MP / detik</code> dan meningkat menjadi <code>+0.15 MP / detik</code> dengan pasif <em>Pernapasan Mana Oksigen</em>.
-        </li>
-        <li>
-          <strong>Sumber Tunggal 8 Elemen Murni:</strong> Validasi elemen menggunakan <code>ELEMENT_ORDER</code> (<em>Api, Air, Tanah, Angin, Petir, Es, Cahaya, Gelap</em>) dengan satu fungsi pengali tunggal <code>getElementMultiplier()</code>: <code>1.5x</code> (unggul), <code>2.0x</code> (Resonansi Elemen), <code>1.0x</code> (netral), dan <code>0.75x</code> (lemah/sesama elemen).
-        </li>
-        <li>
-          <strong>Struktur Skill &amp; Kasta MP:</strong> Seluruh skill bersifat statis tanpa level dengan biaya MP tetap: <em>Skill</em> (<code>15–25 MP</code>), <em>Unique Skill</em> (<code>45–65 MP</code>), dan <em>Ultimate Skill</em> (<code>90–130 MP</code>).
-        </li>
-        <li>
-          <strong>Unique World Job &amp; Menara 100 Lantai:</strong> Tiga Job tunggal dunia menggunakan identifikasi <code>Hero</code>, <code>Saint</code>, dan <code>Raja Iblis</code>. Setiap lantai Menara terdiri dari <code>35 gelombang</code> dengan hukum Medan Zona aktif.
-        </li>
-      </ul>
-    </section>
-
-    <!-- BAGIAN 3: RINCIAN PATCH RUNTIME -->
-    <section>
-      <h2>
-        <span>III. Rincian Perbaikan Runtime &amp; Keamanan Data</span>
-        <span class="badge badge-patch">Paket v1.9-REV2</span>
-      </h2>
-      <ul class="clean-list">
-        <li>
-          <strong>Protokol Migrasi Save &amp; Strict Backup-Abort:</strong> Pembuatan cadangan <code>ALTA_SAVE_BACKUP_PRE_V19</code> saat transisi ke <code>schemaVersion: 19</code> bersifat idempoten. Jika penyimpanan cadangan gagal dan belum ada backup pra-v19 yang valid, migrasi dibatalkan secara aman tanpa mengubah save utama.
-        </li>
-        <li>
-          <strong>Sentralisasi Mutasi HP Tempur:</strong> Seluruh pengurangan dan pemulihan HP selama pertempuran aktif (<code>worldState.activeBattle</code>) disatukan melalui <code>applyHpChange()</code> agar pemicu pasif <em>Penyelamatan Mutlak Saint</em> berjalan akurat satu kali per pertempuran.
-        </li>
-        <li>
-          <strong>Kompatibilitas Salin Kode Cadangan Mobile:</strong> Ekspor kode cadangan <code>ALTA2:</code> dilengkapi fungsi <code>copyTextWithFallback()</code> agar tetap berfungsi optimal pada browser perangkat seluler.
-        </li>
-      </ul>
-
-      <div class="fix-grid">
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #01</span>
-          Reset otomatis debuff <code>b.enemyDebuffs</code> (<em>Retak Elemen</em>) di dalam <code>handleMonsterDefeated()</code> saat berpindah gelombang.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #02</span>
-          Inisialisasi <code>playerPattern</code> pada gelombang baru serta pencatatan hitung skill di <code>battleUseSkill()</code> dan <code>battleJobSkill()</code>.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #03</span>
-          Pengurangan durasi aktif <code>c.coat.turns</code> (<em>Pelapis Elemen</em>) saat mengeksekusi <code>battleJobSkill()</code>.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #04</span>
-          Sinkronisasi biaya MP aktual <code>skillMpCost()</code> pada log tempur dan tampilan elemen <code>getAtkEl(char)</code> pada tombol skill.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #05</span>
-          Aktivasi efek <code>o2Turns = 12</code> dari <em>Potion Oksigen Prima</em> tetap berjalan meskipun MP sedang penuh.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #06</span>
-          Perlindungan imunitas status <em>Kelelahan</em> pada <code>consumePlayerMp()</code> ketika buff <em>Aliran Oksigen Murni</em> aktif.
-        </div>
-        <div class="fix-card">
-          <span class="num">PERBAIKAN #07</span>
-          Koreksi label antarmuka gelombang awal pada <code>#bt-wave-badge</code> menjadi <code>GELOMBANG 1 / 35</code>.
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      SISTEM - ALTA • Update Log &amp; Arsitektur Sistem • Disusun oleh Tim Log ALTA
-    </footer>
   </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pillarGroups = document.querySelectorAll('.pillar-group');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        pillarGroups.forEach(group => {
+          group.style.display = (target === 'all' || group.dataset.category === target) ? 'block' : 'none';
+        });
+      });
+    });
+
+    function copyPatchReport() {
+      const v10 = document.getElementById('patch-v10').innerText;
+      navigator.clipboard.writeText(`[SISTEM - ALTA | LAPORAN PATCH TIM INTI]\n\n${v10}`).then(() => {
+        alert('Laporan Patch Update v10 berhasil disalin ke clipboard.');
+      });
+    }
+  </script>
 </body>
 </html>
