@@ -14,6 +14,7 @@
       --green: #10b981;
       --amber: #f59e0b;
       --purple: #a855f7;
+      --rose: #f43f5e;
       --text: #e2e8f0;
       --muted: #94a3b8;
     }
@@ -90,7 +91,7 @@
     .log-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--amber);
+      border-left: 4px solid var(--cyan);
       border-radius: 8px;
       padding: 20px 22px;
       margin-bottom: 20px;
@@ -107,7 +108,7 @@
     }
     .version-tag {
       font-family: 'Consolas', monospace;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #fff;
     }
@@ -118,9 +119,9 @@
       padding: 4px 10px;
       border-radius: 4px;
       letter-spacing: 0.8px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--amber);
-      color: var(--amber);
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
     }
     .pillar-group { margin-bottom: 14px; }
     .pillar-group:last-child { margin-bottom: 0; }
@@ -137,6 +138,7 @@
     .p-new { color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
     .p-evo { color: var(--purple); background: rgba(168, 85, 247, 0.12); }
     .p-sys { color: var(--blue); background: rgba(56, 189, 248, 0.12); }
+    .p-fix { color: var(--rose); background: rgba(244, 63, 94, 0.12); }
     .p-sec { color: var(--green); background: rgba(16, 185, 129, 0.12); }
     .log-list { list-style: none; padding-left: 4px; }
     .log-list li {
@@ -164,7 +166,7 @@
         <p>Portal Status Pengembangan &amp; Sinkronisasi Tim Inti DV ATLA</p>
       </div>
       <div class="hud-actions">
-        <button class="btn-hud" id="btn-copy-patch" onclick="copyPatchReport()">SALIN LAPORAN PATCH v10</button>
+        <button class="btn-hud" id="btn-copy-patch" onclick="copyPatchReport()">SALIN LAPORAN PATCH v10.1</button>
       </div>
     </header>
 
@@ -173,48 +175,57 @@
       <button class="filter-btn" data-filter="new">NEW FEATURES</button>
       <button class="filter-btn" data-filter="evo">GAMEPLAY EVOLUTION</button>
       <button class="filter-btn" data-filter="sys">SYSTEM ENHANCEMENT</button>
+      <button class="filter-btn" data-filter="fix">BUG FIXES</button>
       <button class="filter-btn" data-filter="sec">DATA PROTECTION</button>
     </nav>
 
-    <!-- UPDATE v10 -->
-    <section class="log-card" id="patch-v10">
+    <!-- UPDATE v10.1 -->
+    <section class="log-card" id="patch-v10-1">
       <div class="log-meta">
-        <span class="version-tag">UPDATE v10 — Ekspansi Endgame, Pasif Job &amp; Taktik Otomatis</span>
-        <!-- Ubah ke "LOG PUBLISHED" setelah uji runtime & audit final lulus -->
-        <span class="status-badge">&gt; PROSES</span>
+        <span class="version-tag">UPDATE v10.1 — Peningkatan QoL, Roster Sparring Menengah &amp; Perbaikan Sistem</span>
+        <span class="status-badge">&gt; DIRENCANAKAN</span>
       </div>
 
       <div class="pillar-group" data-category="new">
         <span class="pillar-title p-new">New Features</span>
         <ul class="log-list">
-          <li><strong>Equipment Tier Puncak (Eksklusif Toko ALTA):</strong> Menambahkan 4 perlengkapan non-gacha dengan aturan slot tunggal (maksimal 1 Senjata &amp; 1 Artefak, tanpa stacking): <em>Pedang Kaisar Matahari</em> (+45 ATK, +12 AGI), <em>Tongkat Kosmos Alta</em> (+48 INT, +15 VIT), <em>Perisai Aegis Abadi</em> (+35 DEF, +20 VIT), dan <em>Mahkota Roh Oksigen</em> (+25 INT, +20 LUK).</li>
-          <li><strong>Resep Alkimia — Elixir Pemurni (Transaksi Atomik):</strong> Dirancang dari 1 Potion HP + 1 Potion MP + 200 Gold secara atomik untuk memulihkan 25% total Max HP &amp; Max MP (tanpa overflow) sekaligus menghapus seluruh debuff berstatus elemental aktif.</li>
-          <li><strong>Penukaran Artefak Tersegel:</strong> Menambahkan opsi menukar 1 Artefak Tersegel berlebih menjadi 75 Gold langsung di Toko.</li>
+          <li><strong>Ekspansi Roster Sparring Level Menengah:</strong> Menambahkan 2 lawan latih tanding baru pada Tab Karakter: <em>Garrick (Kapten Pengawal Lv. 20)</em> dengan hadiah perdana 500 Gold + gelar <em>Murid Arena</em>, serta <em>Lyra (Penyihir Menara Lv. 30)</em> dengan hadiah perdana 900 Gold + gelar <em>Penantang Menara</em> dalam mode sandbox terisolasi.</li>
+          <li><strong>Tukar Massal Artefak Tersegel:</strong> Menambahkan tombol <em>Tukar Semua</em> di Toko untuk mengonversi seluruh stok Artefak Tersegel berlebih menjadi 75 Gold per item dalam satu kali konfirmasi.</li>
         </ul>
       </div>
 
       <div class="pillar-group" data-category="evo">
         <span class="pillar-title p-evo">Gameplay Evolution</span>
         <ul class="log-list">
-          <li><strong>Penyesuaian Batas Segel Menara (35% Max HP):</strong> Menurunkan ambang aktivasi <em>Segel Menara</em> dari 50% menjadi <strong>35% Max HP</strong> secara konsisten pada seluruh validasi Menara untuk memberi ruang manuver lebih luas bagi strategi agresif.</li>
-          <li><strong>Pasif Khas 8 Job Dasar (Single-Pass &amp; Hard-Capped):</strong> Warrior (+10% damage fisik saat HP &gt; 70% total Max HP), Knight (-12% damage masuk saat aksi Bertahan dengan hard cap total mitigasi 75%), Mage (-15% biaya MP skill sihir dengan batas minimum 1 MP), Healer (+25% efektivitas pemulihan HP single-pass tanpa overflow maupun duplikasi), Archer (+10 percentage points Critical Rate dengan hard cap 75%), Assassin (Critical Damage dasar 1.85x menggantikan 1.50x tanpa perkalian ulang dengan hard cap 2.25x), Blacksmith (diskon -20% biaya Gold Fusi &amp; Appraisal dengan biaya minimum 10 Gold), dan Adventurer (+15% EXP &amp; Gold penyelesaian lantai Menara, 1x payout).</li>
-          <li><strong>Fitur Latih Tanding (Sparring — Zero-Mutation Sandbox):</strong> Duel simulasi berbasis <em>deep-clone state</em> terisolasi penuh tanpa mengubah HP, MP, item, maupun progres Menara melawan <em>Alden (Hero Lv. 42)</em>, <em>Selene (Saint Lv. 39)</em>, dan <em>Malakor (Raja Iblis Lv. 48)</em> dengan flag klaim hadiah perdana permanen lintas restart karakter dan impor save lama.</li>
-          <li><strong>Afiks Mutasi Monster Unik (Lantai 20+):</strong> Setiap monster <code>[UNIK]</code> memperoleh tepat 1 afiks tunggal saat spawn: <em>Kulit Baja</em> (-20% damage fisik masuk, sihir 100%), <em>Penyerap Mana</em> (pemain kehilangan 3 MP per serangan monster yang mengenai target, minimum 0 MP, tidak aktif saat meleset), dan <em>Regenerasi Liar</em> (pulih 5% Max HP maksimal 1x pada siklus akhir giliran monster, nonaktif selama status <em>Terbakar</em> atau <em>Retak Elemen</em> aktif), dengan bonus +25% Gold dihitung 1x dari Gold dasar tanpa respawn/re-entry farming.</li>
+          <li><strong>Indikator Pasif Job &amp; Hard Cap Real-Time:</strong> Menampilkan lencana status aktif/nonaktif pasif Job dan batas maksimal statistik (seperti kondisi HP &gt; 70% Warrior serta batas 75% Critical Rate Archer) secara langsung di Tab Karakter.</li>
+          <li><strong>Panel Informasi Afiks Monster Unik:</strong> Menambahkan keterangan mekanis pada label mutasi monster <code>[UNIK]</code> Lantai 20+ mengenai efek <em>Kulit Baja</em>, <em>Penyerap Mana</em>, serta cara menonaktifkan <em>Regenerasi Liar</em> melalui status <em>Terbakar</em> atau <em>Retak Elemen</em>.</li>
         </ul>
       </div>
 
       <div class="pillar-group" data-category="sys">
         <span class="pillar-title p-sys">System Enhancement</span>
         <ul class="log-list">
-          <li><strong>Taktik Auto-Serang Gelombang:</strong> Menambahkan opsi <em>Auto-Potion HP (ambang 55% Max HP, maksimal 1x per giliran tanpa loop konsumsi)</em> serta <em>Auto-Skill Elemen Unggul</em> (saat elemen unggul berdasarkan tabel pengali kanonis &amp; MP &gt; 40% Max MP) dengan prioritas mutlak tetap tunduk pada batas aman Segel Menara (<strong>35% Max HP</strong>).</li>
-          <li><strong>Sinkronisasi Versi &amp; Portal Log:</strong> Penyelarasan indeks versi sistem pada <strong>Update v10</strong> beserta dukungan fallback penyalinan laporan patch.</li>
+          <li><strong>Telemetri Log Pertarungan:</strong> Menampilkan pemicu efek otomatis dan pasif secara eksplisit di log arena (seperti konsumsi <em>Auto-Potion</em>, pemblokiran <em>Regenerasi Liar</em>, dan pengurangan MP dari <em>Penyerap Mana</em>).</li>
+          <li><strong>Ringkasan Sesi Auto-Serang Gelombang:</strong> Menampilkan rekap jumlah lantai yang ditembus, total EXP, dan total Gold yang terkumpul setiap kali siklus otomatis berhenti.</li>
+          <li><strong>Filter &amp; Pengurutan Daftar Skill:</strong> Menambahkan penyaringan daftar skill berdasarkan elemen dan biaya MP guna mempermudah pengaturan prioritas <em>Auto-Skill Elemen Unggul</em>.</li>
+          <li><strong>Optimasi Siklus Render Arena:</strong> Mengurangi pembaruan DOM berulang selama gelombang <em>Auto-Serang</em> berlangsung agar transisi antar-lantai lebih ringan dan responsif.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-group" data-category="fix">
+        <span class="pillar-title p-fix">Bug Fixes</span>
+        <ul class="log-list">
+          <li><strong>Sinkronisasi Label Biaya MP Mage:</strong> Memastikan tampilan angka biaya MP pada tombol skill selalu identik dengan biaya aktual setelah diskon pasif Mage (-15%, minimal 1 MP).</li>
+          <li><strong>Pembersihan Sisa Ikon Status Pasca-Sparring:</strong> Memperbaiki sisa tampilan ikon status elemental pada bilah karakter setelah keluar dari simulasi <em>Sparring</em>.</li>
+          <li><strong>Validasi Kondisi Batas Pembelian &amp; Alkimia:</strong> Memperbaiki pengecekan saldo (<code>&gt;=</code>) pada tombol pembelian perlengkapan Tier Puncak dan peracikan <em>Elixir Pemurni</em> saat Gold pemain tepat sama dengan biaya.</li>
+          <li><strong>Pencegahan Klik Ganda Auto-Serang:</strong> Menambahkan penguncian tombol aksi sesaat ketika sistem sedang memproses pergantian gelombang otomatis.</li>
         </ul>
       </div>
 
       <div class="pillar-group" data-category="sec">
         <span class="pillar-title p-sec">Data Protection</span>
         <ul class="log-list">
-          <li><strong>Migrasi SAVE_SCHEMA = 20 (Transaksional &amp; Idempoten):</strong> Migrasi aman dari <code>SAVE_SCHEMA &lt;= 19</code> dengan snapshot backup otomatis pra-migrasi, mekanisme rollback penuh bila validasi gagal, penolakan timpa terhadap schema lebih tinggi (<code>&gt; 20</code>), serta penjagaan utuh progres karakter dan flag klaim hadiah.</li>
+          <li><strong>Kompatibilitas Penuh SAVE_SCHEMA = 20:</strong> Mempertahankan skema penyimpanan v20 tanpa migrasi ulang, menambahkan inisialisasi flag klaim global <em>Garrick</em> dan <em>Lyra</em> pada <code>alta_global_claims_v20</code>, serta menyediakan opsi pembersihan manual snapshot backup <code>v19</code>.</li>
         </ul>
       </div>
     </section>
@@ -256,8 +267,8 @@
 
     async function copyPatchReport() {
       const btn = document.getElementById('btn-copy-patch');
-      const v10 = document.getElementById('patch-v10').innerText;
-      const payload = `[SISTEM - ALTA | LAPORAN PATCH TIM INTI]\n\n${v10}`;
+      const v101 = document.getElementById('patch-v10-1').innerText;
+      const payload = `[SISTEM - ALTA | LAPORAN PATCH TIM INTI]\n\n${v101}`;
       let copied = false;
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -273,9 +284,10 @@
 
       btn.textContent = copied ? 'LAPORAN TERSALIN ✓' : 'GAGAL SALIN — SELEKSI MANUAL';
       setTimeout(() => {
-        btn.textContent = 'SALIN LAPORAN PATCH v10';
+        btn.textContent = 'SALIN LAPORAN PATCH v10.1';
       }, 2400);
     }
   </script>
 </body>
 </html>
+
