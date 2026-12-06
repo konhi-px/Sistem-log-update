@@ -164,7 +164,7 @@
         <p>Portal Status Pengembangan &amp; Sinkronisasi Tim Inti DV ATLA</p>
       </div>
       <div class="hud-actions">
-        <button class="btn-hud" onclick="copyPatchReport()">SALIN LAPORAN PATCH v10</button>
+        <button class="btn-hud" id="btn-copy-patch" onclick="copyPatchReport()">SALIN LAPORAN PATCH v10</button>
       </div>
     </header>
 
@@ -180,6 +180,7 @@
     <section class="log-card" id="patch-v10">
       <div class="log-meta">
         <span class="version-tag">UPDATE v10 — Ekspansi Endgame, Pasif Job &amp; Taktik Otomatis</span>
+        <!-- Ubah ke "LOG PUBLISHED" saat build v10 resmi live -->
         <span class="status-badge">&gt; PROSES</span>
       </div>
 
@@ -195,16 +196,16 @@
       <div class="pillar-group" data-category="evo">
         <span class="pillar-title p-evo">Gameplay Evolution</span>
         <ul class="log-list">
-          <li><strong>Pasif Khas 8 Job Dasar:</strong> Warrior (+10% damage fisik saat HP &gt; 70%), Knight (-12% damage masuk saat Bertahan), Mage (-15% biaya MP skill sihir), Healer (+25% efektivitas pemulihan HP), Archer (+10% Critical Rate), Assassin (Critical Damage naik menjadi 1.85x), Blacksmith (diskon -20% Gold Fusi &amp; Appraisal), dan Adventurer (+15% perolehan EXP &amp; Gold Menara).</li>
-          <li><strong>Fitur Latih Tanding (Sparring):</strong> Duel simulasi di Tab Karakter melawan <em>Alden (Hero Lv. 42)</em>, <em>Selene (Saint Lv. 39)</em>, dan <em>Malakor (Raja Iblis Lv. 48)</em> tanpa penalti kekalahan dengan hadiah gelar &amp; Gold kemenangan perdana.</li>
-          <li><strong>Afiks Mutasi Monster Unik (Lantai 20+):</strong> Monster <code>[UNIK]</code> memperoleh 1 sifat acak (<em>Kulit Baja</em>, <em>Penyerap Mana</em>, atau <em>Regenerasi Liar</em>) dengan bonus imbalan +25% Gold dasar.</li>
+          <li><strong>Pasif Khas 8 Job Dasar (Non-Stacking):</strong> Warrior (+10% damage fisik saat HP &gt; 70%), Knight (-12% damage masuk saat aksi Bertahan), Mage (-15% biaya MP skill sihir, min. 1 MP), Healer (+25% efektivitas pemulihan HP), Archer (+10 percentage points Critical Rate, cap 75%), Assassin (Critical Damage 1.85x, cap 2.25x), Blacksmith (diskon -20% Gold Fusi &amp; Appraisal), dan Adventurer (+15% EXP &amp; Gold Menara).</li>
+          <li><strong>Fitur Latih Tanding (Sparring):</strong> Duel simulasi terisolasi tanpa mengubah HP/MP/item asli melawan <em>Alden (Hero Lv. 42)</em>, <em>Selene (Saint Lv. 39)</em>, dan <em>Malakor (Raja Iblis Lv. 48)</em> dengan kunci klaim hadiah perdana permanen.</li>
+          <li><strong>Afiks Mutasi Monster Unik (Lantai 20+):</strong> Monster <code>[UNIK]</code> memperoleh 1 sifat acak tunggal (<em>Kulit Baja</em>, <em>Penyerap Mana</em>, atau <em>Regenerasi Liar</em> yang nonaktif saat terbakar/retak elemen) dengan bonus +25% Gold dasar.</li>
         </ul>
       </div>
 
       <div class="pillar-group" data-category="sys">
         <span class="pillar-title p-sys">System Enhancement</span>
         <ul class="log-list">
-          <li><strong>Taktik Auto-Serang Gelombang:</strong> Menambahkan opsi <em>Auto-Potion HP (Ambang 55%)</em> agar siklus tidak terputus batas Segel Menara serta <em>Auto-Skill Elemen Unggul</em> saat elemen karakter unggul dan MP &gt; 40%.</li>
+          <li><strong>Taktik Auto-Serang Gelombang:</strong> Menambahkan opsi <em>Auto-Potion HP (Ambang 55%, maks. 1x/giliran)</em> serta <em>Auto-Skill Elemen Unggul</em> (saat elemen unggul &amp; MP &gt; 40%) yang tetap tunduk pada prioritas batas aman Segel Menara (50% HP).</li>
           <li><strong>Sinkronisasi Versi Sistem:</strong> Menyelaraskan penomoran versi internal aplikasi dengan indeks rilis pada portal publik Sistem-log-update.</li>
         </ul>
       </div>
@@ -212,7 +213,7 @@
       <div class="pillar-group" data-category="sec">
         <span class="pillar-title p-sec">Data Protection</span>
         <ul class="log-list">
-          <li><strong>Migrasi SAVE_SCHEMA = 20:</strong> Kompatibilitas penuh dengan penyimpanan lama (<code>SAVE_SCHEMA &lt;= 19</code>) melalui inisialisasi otomatis properti baru tanpa menghapus progres karakter.</li>
+          <li><strong>Migrasi SAVE_SCHEMA = 20:</strong> Migrasi idempoten dari <code>SAVE_SCHEMA &lt;= 19</code> dengan snapshot backup otomatis pra-migrasi dan mekanisme rollback penuh tanpa menghapus progres karakter.</li>
         </ul>
       </div>
     </section>
@@ -233,11 +234,46 @@
       });
     });
 
-    function copyPatchReport() {
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    async function copyPatchReport() {
+      const btn = document.getElementById('btn-copy-patch');
       const v10 = document.getElementById('patch-v10').innerText;
-      navigator.clipboard.writeText(`[SISTEM - ALTA | LAPORAN PATCH TIM INTI]\n\n${v10}`).then(() => {
-        alert('Laporan Patch Update v10 berhasil disalin ke clipboard.');
-      });
+      const payload = `[SISTEM - ALTA | LAPORAN PATCH TIM INTI]\n\n${v10}`;
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(payload);
+          copied = true;
+        } catch (err) {
+          copied = fallbackCopyText(payload);
+        }
+      } else {
+        copied = fallbackCopyText(payload);
+      }
+
+      btn.textContent = copied ? 'LAPORAN TERSALIN ✓' : 'GAGAL SALIN — SELEKSI MANUAL';
+      setTimeout(() => {
+        btn.textContent = 'SALIN LAPORAN PATCH v10';
+      }, 2400);
     }
   </script>
 </body>
