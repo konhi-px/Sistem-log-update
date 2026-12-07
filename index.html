@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATLA — Log Pembaruan Resmi v12.7</title>
+  <title>ALTA — Log Pembaruan Resmi v12.7</title>
   <style>
     :root {
       --bg-main: #090a0f;
@@ -357,11 +356,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header Portal -->
     <header class="portal-header">
       <div class="rune-accent">✦ ❖ ✦</div>
-      <h1 class="portal-title">ATLA UPDATE LOG</h1>
-      <p class="portal-subtitle">Catatan Pembaruan Resmi Dunia ATLA</p>
+      <h1 class="portal-title">ALTA UPDATE LOG</h1>
+      <p class="portal-subtitle">Catatan Pembaruan Resmi Dunia ALTA</p>
     </header>
 
     <main>
@@ -373,7 +371,7 @@
 
         <h2 class="update-title">Memori Sistem v13, Pembaruan Guild, dan Ekspansi +50 Artefak &amp; 52 Skill Baru</h2>
 
-        <!-- Seksi 1: Sistem -->
+        <!-- Sistem -->
         <section class="feature-block">
           <div class="feature-header"><span>⚙️ Sistem</span></div>
           <ul class="feature-list">
@@ -383,17 +381,17 @@
           </ul>
         </section>
 
-        <!-- Seksi 2: Memori Sistem v13 -->
+        <!-- Memori Sistem v13 -->
         <section class="feature-block">
           <div class="feature-header"><span>💾 Memori Sistem v13</span></div>
           <ul class="feature-list">
             <li><span class="highlight">Penghapusan Bug Data:</span> Membersihkan bug penyimpanan dan pembacaan progres lokal agar sesi permainan bebas galat.</li>
-            <li><span class="highlight">Optimalisasi Penyimpanan Lokal v13:</span> Pembaruan struktur penyimpanan lokal ke <span class="highlight">v13</span> agar proses simpan/muat jauh lebih cepat dan hemat memori tanpa menghapus progres pemain.</li>
-            <li><span class="highlight">UI Lebih Seragam:</span> Penyelarasan kartu, tipografi, warna border, dan tombol pada menu Memori Sistem agar menyatu dengan tema emas ATLA.</li>
+            <li><span class="highlight">Optimalisasi Penyimpanan Lokal:</span> Pembaruan struktur penyimpanan lokal ke <span class="highlight">v13</span> agar proses simpan/muat jauh lebih cepat dan hemat memori tanpa menghapus progres pemain.</li>
+            <li><span class="highlight">UI Lebih Seragam:</span> Penyelarasan kartu, tipografi, warna border, dan tombol pada menu Memori Sistem agar menyatu dengan tema emas ALTA.</li>
           </ul>
         </section>
 
-        <!-- Seksi 3: Guild - Jiwa ALTA -->
+        <!-- Guild - Jiwa ALTA -->
         <section class="feature-block">
           <div class="feature-header"><span>🛡️ Guild — Jiwa ALTA</span></div>
           <ul class="feature-list">
@@ -402,7 +400,7 @@
           </ul>
         </section>
 
-        <!-- Seksi 4: Toko - Artefak -->
+        <!-- Toko - Artefak -->
         <section class="feature-block">
           <div class="feature-header">
             <span>🏺 Toko — Artefak</span>
@@ -421,18 +419,18 @@
           </div>
 
           <div class="filter-bar" id="artifact-filters">
-            <button type="button" class="filter-btn active" onclick="filterItems('artifact', 'all', this)">Semua (50)</button>
-            <button type="button" class="filter-btn" onclick="filterItems('artifact', 't1', this)">Tier I</button>
-            <button type="button" class="filter-btn" onclick="filterItems('artifact', 't2', this)">Tier II</button>
-            <button type="button" class="filter-btn" onclick="filterItems('artifact', 't3', this)">Tier III</button>
-            <button type="button" class="filter-btn" onclick="filterItems('artifact', 't4', this)">Tier IV</button>
-            <button type="button" class="filter-btn" onclick="filterItems('artifact', 't5', this)">Tier V</button>
+            <button class="filter-btn active" onclick="filterItems('artifact', 'all', this)">Semua (50)</button>
+            <button class="filter-btn" onclick="filterItems('artifact', 't1', this)">Tier I</button>
+            <button class="filter-btn" onclick="filterItems('artifact', 't2', this)">Tier II</button>
+            <button class="filter-btn" onclick="filterItems('artifact', 't3', this)">Tier III</button>
+            <button class="filter-btn" onclick="filterItems('artifact', 't4', this)">Tier IV</button>
+            <button class="filter-btn" onclick="filterItems('artifact', 't5', this)">Tier V</button>
           </div>
 
           <div class="catalog-grid" id="artifact-list"></div>
         </section>
 
-        <!-- Seksi 5: Toko - Skill -->
+        <!-- Toko - Skill -->
         <section class="feature-block">
           <div class="feature-header">
             <span>📜 Toko — Skill</span>
@@ -451,12 +449,12 @@
           </div>
 
           <div class="filter-bar" id="skill-filters">
-            <button type="button" class="filter-btn active" onclick="filterItems('skill', 'all', this)">Semua (52)</button>
-            <button type="button" class="filter-btn" onclick="filterItems('skill', 't1', this)">Tier I</button>
-            <button type="button" class="filter-btn" onclick="filterItems('skill', 't2', this)">Tier II</button>
-            <button type="button" class="filter-btn" onclick="filterItems('skill', 't3', this)">Tier III</button>
-            <button type="button" class="filter-btn" onclick="filterItems('skill', 't4', this)">Tier IV</button>
-            <button type="button" class="filter-btn" onclick="filterItems('skill', 't5', this)">Tier V</button>
+            <button class="filter-btn active" onclick="filterItems('skill', 'all', this)">Semua (52)</button>
+            <button class="filter-btn" onclick="filterItems('skill', 't1', this)">Tier I</button>
+            <button class="filter-btn" onclick="filterItems('skill', 't2', this)">Tier II</button>
+            <button class="filter-btn" onclick="filterItems('skill', 't3', this)">Tier III</button>
+            <button class="filter-btn" onclick="filterItems('skill', 't4', this)">Tier IV</button>
+            <button class="filter-btn" onclick="filterItems('skill', 't5', this)">Tier V</button>
           </div>
 
           <div class="catalog-grid" id="skill-list"></div>
@@ -465,12 +463,11 @@
     </main>
 
     <footer class="footer">
-      ATLA Dev Team • Pembaruan v12.7
+      ALTA Dev Team • Pembaruan v12.7
     </footer>
   </div>
 
   <script>
-    // Database lengkap 50 Artefak baru (#A01 - #A50)
     const artifacts = [
       // Tier I (A01 - A10)
       { id: "A01", name: "Cincin Besi Pemula", tier: "t1", tierLabel: "Tier I", stat: "+6 ATK", desc: "Menambah daya serang dasar karakter.", price: "180 Gold" },
@@ -523,17 +520,16 @@
       // Tier V (A41 - A50)
       { id: "A41", name: "Pedang Kaisar Matahari", tier: "t5", tierLabel: "Tier V", stat: "+45 ATK, +35% Crit DMG", desc: "Senjata legendaris dengan pancaran api surya.", price: "6.500 Gold" },
       { id: "A42", name: "Perisai Aegis Abadi", tier: "t5", tierLabel: "Tier V", stat: "+35 DEF, +650 HP", desc: "Benteng absolut yang menahan gempuran terberat.", price: "5.800 Gold" },
-      { id: "A43", name: "Jantung Dunia ATLA", tier: "t5", tierLabel: "Tier V", stat: "+28 All Stats, +400 HP", desc: "Inti energi murni yang membangkitkan potensi penuh.", price: "6.800 Gold" },
+      { id: "A43", name: "Jantung Dunia ALTA", tier: "t5", tierLabel: "Tier V", stat: "+28 All Stats, +400 HP", desc: "Inti energi murni yang membangkitkan potensi penuh.", price: "6.800 Gold" },
       { id: "A44", name: "Mahkota Dewa Perang", tier: "t5", tierLabel: "Tier V", stat: "+42 ATK, +18% Crit Rate", desc: "Dominasi penuh di medan pertempuran Menara.", price: "6.400 Gold" },
       { id: "A45", name: "Cincin Waktu Kronos", tier: "t5", tierLabel: "Tier V", stat: "-25% Cooldown, +35 AGI", desc: "Memanipulasi alur waktu demi rotasi skill tanpa jeda.", price: "6.600 Gold" },
       { id: "A46", name: "Jubah Astral Tanpa Batas", tier: "t5", tierLabel: "Tier V", stat: "+32 DEF, +20% Evasion, +300 MP", desc: "Menyatukan pertahanan fisik dan kelincahan dimensi.", price: "6.100 Gold" },
       { id: "A47", name: "Singgasana Emas Abadi", tier: "t5", tierLabel: "Tier V", stat: "+45% Gold Drop, +35% EXP", desc: "Artefak puncak untuk efisiensi progres dan kekayaan.", price: "7.000 Gold" },
       { id: "A48", name: "Taring Naga Primordial", tier: "t5", tierLabel: "Tier V", stat: "+40 ATK, +25% Armor Pierce", desc: "Menembus pertahanan musuh berlapis baja sekalipun.", price: "6.550 Gold" },
       { id: "A49", name: "Cawan Keabadian Surga", tier: "t5", tierLabel: "Tier V", stat: "+800 HP, +10% Lifesteal", desc: "Menjaga karakter tetap hidup di tengah badai serangan.", price: "6.300 Gold" },
-      { id: "A50", name: "Relik Jiwa ALTA", tier: "t5", tierLabel: "Tier V", stat: "+35 All Stats, +25% Boss DMG", desc: "Artefak tertinggi peninggalan pendiri dunia ATLA.", price: "7.500 Gold" }
+      { id: "A50", name: "Relik Jiwa ALTA", tier: "t5", tierLabel: "Tier V", stat: "+35 All Stats, +25% Boss DMG", desc: "Artefak tertinggi peninggalan pendiri dunia ALTA.", price: "7.500 Gold" }
     ];
 
-    // Database lengkap 52 Skill baru (#S01 - #S52)
     const skills = [
       // Tier I (S01 - S11)
       { id: "S01", name: "Tebasan Cepat", tier: "t1", tierLabel: "Tier I", meta: "Aktif • 8 MP • CD 3d", desc: "Menebas musuh dengan 130% ATK fisik.", price: "200 Gold" },
@@ -589,13 +585,13 @@
       { id: "S43", name: "Penghakiman Surya", tier: "t5", tierLabel: "Tier V", meta: "Aktif • 68 MP • CD 11d", desc: "Ledakan cahaya 420% ATK yang menembus 50% DEF.", price: "6.500 Gold" },
       { id: "S44", name: "Tebasan Dimensi Nol", tier: "t5", tierLabel: "Tier V", meta: "Aktif • 65 MP • CD 10d", desc: "5 tebasan kilat masing-masing 90% ATK.", price: "6.600 Gold" },
       { id: "S45", name: "Avatar Dewa Perang", tier: "t5", tierLabel: "Tier V", meta: "Buff • 70 MP • CD 20d", desc: "+45% ATK, +30% DEF, dan +20% Crit Rate selama 12d.", price: "7.000 Gold" },
-      { id: "S46", name: "Keabadian Jiwa ATLA", tier: "t5", tierLabel: "Tier V", meta: "Heal • 75 MP • CD 22d", desc: "Memulihkan 75% HP dan kebal damage selama 2.5 detik.", price: "6.800 Gold" },
+      { id: "S46", name: "Keabadian Jiwa ALTA", tier: "t5", tierLabel: "Tier V", meta: "Heal • 75 MP • CD 22d", desc: "Memulihkan 75% HP dan kebal damage selama 2.5 detik.", price: "6.800 Gold" },
       { id: "S47", name: "Napas Naga Primordial", tier: "t5", tierLabel: "Tier V", meta: "Aktif • 72 MP • CD 12d", desc: "450% ATK elemen murni dengan efek bakar besar.", price: "6.750 Gold" },
       { id: "S48", name: "Distorsi Ruang & Waktu", tier: "t5", tierLabel: "Tier V", meta: "Buff • 60 MP • CD 18d", desc: "Mereset cooldown skill lain dan +35% AGI selama 10d.", price: "6.900 Gold" },
       { id: "S49", name: "Hukuman Langit Terakhir", tier: "t5", tierLabel: "Tier V", meta: "Aktif • 80 MP • CD 14d", desc: "Serangan pemungkas sebesar 500% ATK.", price: "7.200 Gold" },
       { id: "S50", name: "Otoritas Kaisar Emas", tier: "t5", tierLabel: "Tier V", meta: "Pasif • Permanen", desc: "+22% ATK, +25% Gold Drop, dan +20% EXP permanen.", price: "7.400 Gold" },
       { id: "S51", name: "Inti Keabadian", tier: "t5", tierLabel: "Tier V", meta: "Pasif • Permanen", desc: "+30% Max HP, +25% Max MP, dan +5% Lifesteal.", price: "7.100 Gold" },
-      { id: "S52", name: "Warisan Pendiri ATLA", tier: "t5", tierLabel: "Tier V", meta: "Pasif • Permanen", desc: "+18% All Stats dan -15% Cooldown seluruh skill.", price: "7.600 Gold" }
+      { id: "S52", name: "Warisan Pendiri ALTA", tier: "t5", tierLabel: "Tier V", meta: "Pasif • Permanen", desc: "+18% All Stats dan -15% Cooldown seluruh skill.", price: "7.600 Gold" }
     ];
 
     function renderCatalog(list, containerId, isSkill) {
@@ -631,5 +627,4 @@
     renderCatalog(skills, "skill-list", true);
   </script>
 </body>
-</html>
-```
+  </html>
