@@ -1,18 +1,383 @@
-<section id="update-log">
-  <article class="update-entry">
-    <h2>v12 — Era Emas, Batuan Kegelapan &amp; Cahaya Ilahi, dan Login Harian <span class="date">(7 Des 2026)</span></h2>
-    <ul>
-      <li><strong>UI &amp; Sistem — Tema Emas &amp; Evolusi Lv. 50+:</strong> Antarmuka utama kini menggunakan tema emas default. Mencapai <strong>Level 50 ke atas</strong> akan membuka tampilan <strong>Emas Menyala</strong> dengan aksen tulisan kuno di sisi panel Status, disertai pengoptimalan performa sistem.</li>
-      <li><strong>Menara — Kunci Lantai Berjenjang &amp; Penyesuaian Gold:</strong> Lantai Menara kini terbuka secara berurutan (lantai berikutnya terkunci hingga lantai sebelumnya selesai), disertai pengurangan hadiah sebesar <code>-2 Gold</code> di setiap lantai dan pengoptimalan sistem Menara.</li>
-      <li><strong>Baru — Sistem Buff Batuan:</strong>
-        <ul>
-          <li><strong>Buff Kegelapan:</strong> Meningkatkan seluruh stat sebesar <strong>+90%</strong> selama <strong>30 menit</strong> (Cooldown: 1 jam, kelemahan: Cahaya).</li>
-          <li><strong>Buff Cahaya Ilahi:</strong> Meningkatkan seluruh status sebesar <strong>+90%</strong> selama <strong>31 menit</strong> (kelemahan: Kegelapan).</li>
-          <li><strong>Aturan Eksklusif:</strong> Kedua buff tidak dapat ditumpuk—mengaktifkan keduanya bersamaan akan membuat kedua efek saling menghilang/saling serang, sehingga pemain harus memilih salah satu.</li>
-        </ul>
-      </li>
-      <li><strong>Event — Kupon Emas:</strong> Item event lama dihapus dan digantikan dengan <strong>Kupon Emas</strong> untuk <strong>1x pembelian item gratis</strong> di Toko (langsung hilang setelah digunakan).</li>
-      <li><strong>Login Harian:</strong> Hadiah harian yang dapat diklaim 1x setiap hari berupa <strong>20 Gold, 20 EXP, 1 Potion HP, dan 1 Potion MP</strong>.</li>
-    </ul>
-  </article>
-</section>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLA — Log Pembaruan Resmi</title>
+  <style>
+    :root {
+      --bg-main: #090a0f;
+      --bg-card: #12141d;
+      --bg-subcard: #181b26;
+      --gold-primary: #f5c542;
+      --gold-soft: #d4af37;
+      --gold-dim: rgba(245, 197, 66, 0.16);
+      --gold-border: rgba(245, 197, 66, 0.35);
+      --text-main: #f1f3f9;
+      --text-muted: #a4acc4;
+      --shadow-color: #a855f7;
+      --light-color: #38bdf8;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.4);
+      --danger-text: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b1710 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header Portal */
+    .portal-header {
+      text-align: center;
+      padding: 24px 16px 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--gold-border);
+      position: relative;
+    }
+
+    .rune-accent {
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .portal-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fff3b0 0%, var(--gold-primary) 50%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(245, 197, 66, 0.25);
+    }
+
+    .portal-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Kartu Utama Update */
+    .update-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 197, 66, 0.08);
+    }
+
+    .version-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.25), rgba(184, 134, 11, 0.15));
+      border: 1px solid var(--gold-primary);
+      color: #ffe885;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .release-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .update-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Seksi Fitur */
+    .feature-block {
+      background: var(--bg-subcard);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+
+    .feature-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #dce1ef;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .feature-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.65rem;
+      color: var(--gold-soft);
+    }
+
+    .highlight {
+      color: #ffe885;
+      font-weight: 600;
+    }
+
+    .tag-nerf {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    /* Grid Buff Batuan */
+    .buff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .buff-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .buff-card {
+      background: rgba(10, 11, 16, 0.65);
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .buff-card.darkness {
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .buff-card.divine {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .buff-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .buff-card.darkness .buff-name {
+      color: #d8b4fe;
+    }
+
+    .buff-card.divine .buff-name {
+      color: #7dd3fc;
+    }
+
+    .buff-stats {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .buff-stats strong {
+      color: var(--text-main);
+    }
+
+    .warning-box {
+      margin-top: 10px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    /* Grid Hadiah Login Harian */
+    .reward-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .reward-pills {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .reward-pill {
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffe885;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="portal-header">
+      <div class="rune-accent">✦ ❖ ✦</div>
+      <h1 class="portal-title">ATLA UPDATE LOG</h1>
+      <p class="portal-subtitle">Catatan Pembaruan Resmi Dunia ATLA</p>
+    </header>
+
+    <main>
+      <article class="update-card">
+        <div class="version-meta">
+          <span class="version-badge">★ UPDATE BESAR • v12</span>
+          <span class="release-date">7 Desember 2026</span>
+        </div>
+
+        <h2 class="update-title">Era Emas, Batuan Kegelapan &amp; Cahaya Ilahi, dan Login Harian</h2>
+
+        <!-- UI & Sistem -->
+        <section class="feature-block">
+          <div class="feature-header">👑 UI &amp; Sistem</div>
+          <ul class="feature-list">
+            <li>Antarmuka utama kini menggunakan <span class="highlight">Tema Emas Default</span>.</li>
+            <li>Mencapai <span class="highlight">Level 50 ke atas</span> membuka evolusi tampilan <span class="highlight">Emas Menyala</span> disertai aksen tulisan kuno di sisi panel Status.</li>
+            <li>Pengoptimalan performa dan stabilitas sistem game.</li>
+          </ul>
+        </section>
+
+        <!-- Menara -->
+        <section class="feature-block">
+          <div class="feature-header">🗼 Menara</div>
+          <ul class="feature-list">
+            <li><span class="highlight">Kunci Lantai Berjenjang:</span> Lantai berikutnya kini terkunci hingga lantai sebelumnya ditaklukkan (jika Lantai 1 belum selesai, Lantai 2–100 terkunci).</li>
+            <li><span class="highlight">Penyesuaian Hadiah:</span> Hadiah setiap lantai disesuaikan sebesar <span class="tag-nerf">-2 Gold</span> serta pengoptimalan alur Menara.</li>
+          </ul>
+        </section>
+
+        <!-- Batuan -->
+        <section class="feature-block">
+          <div class="feature-header">🔮 Sistem Buff Batuan</div>
+          <div class="buff-grid">
+            <div class="buff-card darkness">
+              <div class="buff-name">🌑 Buff Kegelapan</div>
+              <div class="buff-stats">
+                <span>Efek: <strong>Stat ↑ +90%</strong></span>
+                <span>Durasi: <strong>30 Menit</strong></span>
+                <span>Cooldown: <strong>1 Jam</strong></span>
+                <span>Kelemahan: <strong>Cahaya</strong></span>
+              </div>
+            </div>
+
+            <div class="buff-card divine">
+              <div class="buff-name">✨ Buff Cahaya Ilahi</div>
+              <div class="buff-stats">
+                <span>Efek: <strong>Status ↑ +90%</strong></span>
+                <span>Durasi: <strong>31 Menit</strong></span>
+                <span>Kelemahan: <strong>Kegelapan</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            ⚠️ <strong>Aturan Eksklusif:</strong> Kedua buff tidak dapat ditumpuk. Jika diaktifkan bersamaan, kedua energi akan saling serang dan langsung menghilang—pemain wajib memilih salah satu.
+          </div>
+        </section>
+
+        <!-- Event -->
+        <section class="feature-block">
+          <div class="feature-header">✉️ Event — Kupon Emas</div>
+          <ul class="feature-list">
+            <li>Item event lama telah dihapus dan digantikan oleh <span class="highlight">Kupon Emas</span>.</li>
+            <li>Memberikan <span class="highlight">1x pembelian gratis</span> di Toko dan langsung hilang setelah digunakan.</li>
+          </ul>
+        </section>
+
+        <!-- Login Harian -->
+        <section class="feature-block">
+          <div class="feature-header">📅 Login Harian (1x / Hari)</div>
+          <div class="reward-pills">
+            <div class="reward-pill">🪙 20 Gold</div>
+            <div class="reward-pill">⚡ 20 EXP</div>
+            <div class="reward-pill">❤️ 1 Potion HP</div>
+            <div class="reward-pill">💧 1 Potion MP</div>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      ATLA Dev Team • Pembaruan v12
+    </footer>
+  </div>
+</body>
+</html>
