@@ -36,7 +36,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -137,6 +137,8 @@
     .feature-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       font-size: 0.96rem;
       font-weight: 700;
@@ -183,32 +185,6 @@
       border-radius: 6px;
     }
 
-    /* Grid Tier Bantuan Sistem */
-    .tier-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 480px) {
-      .tier-pills {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .tier-pill {
-      background: rgba(245, 197, 66, 0.08);
-      border: 1px solid var(--gold-border);
-      border-radius: 8px;
-      padding: 7px 6px;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #ffe885;
-      letter-spacing: 0.03em;
-    }
-
     .info-box {
       margin-top: 10px;
       background: var(--info-bg);
@@ -218,6 +194,163 @@
       padding: 9px 12px;
       font-size: 0.83rem;
       line-height: 1.45;
+    }
+
+    /* Filter Bar Katalog 50 Buff */
+    .filter-section {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: rgba(10, 11, 16, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold-border);
+      color: #fff;
+    }
+
+    .filter-btn.active {
+      background: rgba(245, 197, 66, 0.2);
+      border-color: var(--gold-primary);
+      color: #ffe885;
+    }
+
+    /* Kategori & Daftar Buff */
+    .category-group {
+      margin-top: 14px;
+    }
+
+    .category-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffe885;
+      padding: 6px 10px;
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .buff-catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .buff-catalog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .buff-item {
+      background: rgba(10, 11, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .buff-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .buff-item-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tier-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .tier-1 {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .tier-2 {
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .tier-3 {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tier-4 {
+      background: rgba(192, 132, 252, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+
+    .tier-5 {
+      background: rgba(245, 197, 66, 0.22);
+      color: #ffe885;
+      border: 1px solid rgba(245, 197, 66, 0.55);
+    }
+
+    .buff-item-effect {
+      font-size: 0.82rem;
+      color: #ffe885;
+      font-weight: 600;
+    }
+
+    .buff-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.07);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .footer {
@@ -246,48 +379,541 @@
 
         <h2 class="update-title">Ekspansi 50 Buff Bantuan Sistem (Tier I–V) &amp; Mekanisme Waktu Aktif</h2>
 
-        <!-- Katalog Buff Baru -->
+        <!-- Ringkasan Sistem -->
         <section class="feature-block">
-          <div class="feature-header">✨ Ekspansi Katalog Bantuan Sistem</div>
+          <div class="feature-header">⚙️ Mekanisme &amp; Aturan Bantuan Sistem</div>
           <ul class="feature-list">
-            <li>Menambahkan <span class="highlight">50 buff Bantuan Sistem baru</span> yang terbagi ke dalam <span class="highlight">5 tingkatan kasta (Tier I hingga Tier V)</span>.</li>
-            <li>Melengkapi <span class="highlight">6 buff sebelumnya</span>, sehingga kini tersedia total <span class="tag-buff">56 Buff</span> untuk variasi strategi pertempuran.</li>
-          </ul>
-          <div class="tier-pills">
-            <div class="tier-pill">Tier I</div>
-            <div class="tier-pill">Tier II</div>
-            <div class="tier-pill">Tier III</div>
-            <div class="tier-pill">Tier IV</div>
-            <div class="tier-pill">Tier V</div>
-          </div>
-        </section>
-
-        <!-- Navigasi & Filter -->
-        <section class="feature-block">
-          <div class="feature-header">🧭 Navigasi &amp; Filter Tier</div>
-          <ul class="feature-list">
-            <li>Menambahkan <span class="highlight">filter kategori Tier I – Tier V</span> pada halaman <span class="highlight">Bantuan Sistem</span> agar pemain lebih cepat menemukan buff sesuai kebutuhan build maupun lantai Menara.</li>
-          </ul>
-        </section>
-
-        <!-- Penyeimbangan Durasi & Waktu Aktif -->
-        <section class="feature-block">
-          <div class="feature-header">⏳ Penyeimbangan Durasi &amp; Waktu Aktif</div>
-          <ul class="feature-list">
-            <li><span class="highlight">Durasi &amp; Cooldown Proporsional:</span> Waktu durasi dan cooldown kini disesuaikan secara proporsional mengikuti kekuatan serta tingkat Tier tiap buff.</li>
-            <li><span class="highlight">Waktu Aktif Dinamis:</span> Durasi aktif buff kini <span class="highlight">hanya berkurang saat bertarung di Menara ATLA</span> atau ketika mode <span class="highlight">Auto-Serang</span> sedang berlangsung.</li>
+            <li>Menambahkan <span class="highlight">50 buff Bantuan Sistem baru</span> (melengkapi 6 buff lama menjadi total <span class="tag-buff">56 Buff</span>) dalam <span class="highlight">5 Kategori</span> dan <span class="highlight">Tier I – Tier V</span>.</li>
+            <li>Menambahkan <span class="highlight">filter kategori Tier I – Tier V</span> pada halaman <span class="highlight">Bantuan Sistem</span> untuk memudahkan navigasi build.</li>
+            <li><span class="highlight">Durasi &amp; Cooldown Proporsional:</span> Durasi aktif (6–30 menit) dan cooldown (1,5–48 jam) seimbang mengikuti kekuatan tiap Tier.</li>
+            <li><span class="highlight">Waktu Aktif Dinamis:</span> Durasi buff hanya berkurang saat bertarung di <span class="highlight">Menara ATLA</span> atau mode <span class="highlight">Auto-Serang</span> aktif (cooldown berjalan real-time).</li>
+            <li><span class="highlight">Batas Harian:</span> Maksimal <span class="highlight">2 buff unik per hari</span> dengan reset otomatis pukul <span class="highlight">00.00</span>.</li>
           </ul>
           <div class="info-box">
             💡 <strong>Efisiensi Farming &amp; Push:</strong> Durasi buff tidak akan terbuang saat berada di luar pertempuran, sehingga jauh lebih optimal untuk push lantai Menara maupun farming otomatis.
           </div>
         </section>
 
-        <!-- Aturan Penggunaan -->
+        <!-- Katalog Lengkap 50 Buff Baru -->
         <section class="feature-block">
-          <div class="feature-header">📜 Aturan Penggunaan Harian</div>
-          <ul class="feature-list">
-            <li>Pemain tetap dibatasi maksimal <span class="highlight">2 buff unik per hari</span> dengan jadwal reset otomatis setiap pukul <span class="highlight">00.00</span>.</li>
-          </ul>
+          <div class="feature-header">
+            <span>📜 Katalog Lengkap 50 Buff Bantuan Sistem</span>
+            <span class="tag-buff" id="visible-count">Menampilkan 50 Buff</span>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-row" id="tier-filters">
+              <button class="filter-btn active" data-tier="all">Semua Tier</button>
+              <button class="filter-btn" data-tier="1">Tier I</button>
+              <button class="filter-btn" data-tier="2">Tier II</button>
+              <button class="filter-btn" data-tier="3">Tier III</button>
+              <button class="filter-btn" data-tier="4">Tier IV</button>
+              <button class="filter-btn" data-tier="5">Tier V</button>
+            </div>
+            <div class="filter-row" id="cat-filters">
+              <button class="filter-btn active" data-cat="all">Semua Kategori</button>
+              <button class="filter-btn" data-cat="agresi">⚔️ Agresi</button>
+              <button class="filter-btn" data-cat="pertahanan">🛡️ Pertahanan</button>
+              <button class="filter-btn" data-cat="regenerasi">💚 Regenerasi</button>
+              <button class="filter-btn" data-cat="progresi">💰 Progresi</button>
+              <button class="filter-btn" data-cat="taktis">🎯 Taktis</button>
+            </div>
+          </div>
+
+          <!-- 1. AGRESI -->
+          <div class="category-group" data-category="agresi">
+            <div class="category-title">
+              <span>⚔️ Kategori Agresi</span>
+              <span class="category-count">10 Buff</span>
+            </div>
+            <div class="buff-catalog-grid">
+              <div class="buff-item" data-tier="1" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Taring Serigala</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+15% ATK</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 1,5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="1" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Mata Elang</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+18% Crit Rate</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Tebasan Kilat</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+15% Kecepatan Serang</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 4 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Bara Amarah</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+12% ATK &amp; +10% Crit Rate</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Amukan Berserker</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+30% ATK, -10% DEF</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Eksekusi Fatal</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+45% Crit Damage</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 8 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Naluri Pembunuh</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+35% DMG ke Musuh HP &lt; 30%</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 10 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Pemecah Zirah</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">Menembus 20% DEF Musuh</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Pemburu Raja</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+30% DMG ke Penguasa Lantai (Boss)</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 18 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="5" data-category="agresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Overdrive Kritis</span>
+                  <span class="tier-badge tier-5">Tier V</span>
+                </div>
+                <div class="buff-item-effect">+25% Crit Rate &amp; +55% Crit Damage</div>
+                <div class="buff-item-meta"><span>⏳ 8 Menit</span><span>🔄 CD 36 Jam</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PERTAHANAN -->
+          <div class="category-group" data-category="pertahanan">
+            <div class="category-title">
+              <span>🛡️ Kategori Pertahanan</span>
+              <span class="category-count">10 Buff</span>
+            </div>
+            <div class="buff-catalog-grid">
+              <div class="buff-item" data-tier="1" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Kulit Baja</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+20% DEF</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 1,5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="1" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Jantung Raksasa</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+25% Max HP</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Refleks Bayangan</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+12% Evasion (Menghindar)</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 4 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Zirah Duri</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">Memantulkan 15% Damage Masuk</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Tempurung Kura-Kura</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+35% DEF, -10% Speed</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Perisai Aether</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">Reduksi 18% Semua Damage</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 10 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Benteng Abadi</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+25% DEF &amp; +20% Max HP</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Penangkal Boss</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">-30% Damage dari Boss</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 18 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Tekad Baja</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">Kebal 1x Serangan Mematikan</div>
+                <div class="buff-item-meta"><span>⏳ 10 Menit</span><span>🔄 CD 24 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="5" data-category="pertahanan">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Aegis Ilahi</span>
+                  <span class="tier-badge tier-5">Tier V</span>
+                </div>
+                <div class="buff-item-effect">-30% Damage Masuk &amp; +25% DEF</div>
+                <div class="buff-item-meta"><span>⏳ 8 Menit</span><span>🔄 CD 36 Jam</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. REGENERASI -->
+          <div class="category-group" data-category="regenerasi">
+            <div class="category-title">
+              <span>💚 Kategori Regenerasi</span>
+              <span class="category-count">10 Buff</span>
+            </div>
+            <div class="buff-catalog-grid">
+              <div class="buff-item" data-tier="1" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Napas Kehidupan</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+35% HP Regen Tempur</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 1,5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="1" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Mata Air Mana</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+40% MP Regen Tempur</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 1,5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Efisiensi Astral</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">-20% Konsumsi MP Skill</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 4 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Aliran Harmoni</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+25% HP &amp; MP Regen</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Tetes Embun Suci</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">Pulih +3% Max HP per Kill</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Penyerap Jiwa</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">Pulih +5% Max MP per Kill</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Vampirisme Minor</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">Lifesteal 6% dari Serangan</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 10 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Inti Samudra</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+60% MP Regen &amp; -15% Biaya MP</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Darah Naga</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+50% HP Regen &amp; +8% Lifesteal</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 24 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="5" data-category="regenerasi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Kelahiran Kembali</span>
+                  <span class="tier-badge tier-5">Tier V</span>
+                </div>
+                <div class="buff-item-effect">+45% HP/MP Regen &amp; +10% Lifesteal</div>
+                <div class="buff-item-meta"><span>⏳ 8 Menit</span><span>🔄 CD 36 Jam</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. PROGRESI -->
+          <div class="category-group" data-category="progresi">
+            <div class="category-title">
+              <span>💰 Kategori Progresi</span>
+              <span class="category-count">10 Buff</span>
+            </div>
+            <div class="buff-catalog-grid">
+              <div class="buff-item" data-tier="1" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Nalar Cendekia</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+25% EXP</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="1" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Kantung Emas</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+25% Gold</div>
+                <div class="buff-item-meta"><span>⏳ 25 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Mata Pemulung</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+15% Drop Item &amp; Material</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Sentuhan Midas</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+20% Gold &amp; +15% EXP</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Pencari Batuan</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+25% Peluang Drop Fragmen</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 10 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Insting Saudagar</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+40% Gold</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Berkah Keberuntungan</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+20% Drop Rate &amp; Gold</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Katalis Naik Kelas</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+35% EXP &amp; +15% Drop Rate</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 18 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Akselerasi Season</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+50% EXP</div>
+                <div class="buff-item-meta"><span>⏳ 10 Menit</span><span>🔄 CD 24 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="5" data-category="progresi">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Harta Karun Menara</span>
+                  <span class="tier-badge tier-5">Tier V</span>
+                </div>
+                <div class="buff-item-effect">+50% Gold, +35% EXP &amp; +20% Drop</div>
+                <div class="buff-item-meta"><span>⏳ 8 Menit</span><span>🔄 CD 48 Jam</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. TAKTIS -->
+          <div class="category-group" data-category="taktis">
+            <div class="category-title">
+              <span>🎯 Kategori Taktis</span>
+              <span class="category-count">10 Buff</span>
+            </div>
+            <div class="buff-catalog-grid">
+              <div class="buff-item" data-tier="1" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Fokus Otomatis</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+15% Damage Auto-Serang</div>
+                <div class="buff-item-meta"><span>⏳ 30 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="1" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Efisiensi Mesin</span>
+                  <span class="tier-badge tier-1">Tier I</span>
+                </div>
+                <div class="buff-item-effect">+20% Regen &amp; +10% DEF</div>
+                <div class="buff-item-meta"><span>⏳ 30 Menit</span><span>🔄 CD 2 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Insting Bertahan</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+30% DEF &amp; Regen saat HP &lt; 40%</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 5 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="2" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Langkah Hantu</span>
+                  <span class="tier-badge tier-2">Tier II</span>
+                </div>
+                <div class="buff-item-effect">+15% SPD &amp; +10% Evasion</div>
+                <div class="buff-item-meta"><span>⏳ 20 Menit</span><span>🔄 CD 6 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Kombo Berantai</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+2% Damage per Hit Beruntun</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 8 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Protokol Pendaki</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+25% Damage di Lantai Baru</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 10 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="3" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Keseimbangan Yin-Yang</span>
+                  <span class="tier-badge tier-3">Tier III</span>
+                </div>
+                <div class="buff-item-effect">+15% Semua Stat Dasar</div>
+                <div class="buff-item-meta"><span>⏳ 15 Menit</span><span>🔄 CD 12 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Resonansi Kegelapan</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+25% Efek Batuan Kegelapan</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 24 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="4" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Resonansi Cahaya</span>
+                  <span class="tier-badge tier-4">Tier IV</span>
+                </div>
+                <div class="buff-item-effect">+25% Efek Batuan Cahaya Ilahi</div>
+                <div class="buff-item-meta"><span>⏳ 12 Menit</span><span>🔄 CD 24 Jam</span></div>
+              </div>
+
+              <div class="buff-item" data-tier="5" data-category="taktis">
+                <div class="buff-item-top">
+                  <span class="buff-item-name">Singularity Sistem</span>
+                  <span class="tier-badge tier-5">Tier V</span>
+                </div>
+                <div class="buff-item-effect">+25% Semua Stat, EXP &amp; Gold</div>
+                <div class="buff-item-meta"><span>⏳ 6 Menit</span><span>🔄 CD 48 Jam</span></div>
+              </div>
+            </div>
+          </div>
         </section>
       </article>
     </main>
@@ -296,5 +922,60 @@
       ATLA Dev Team • Pembaruan v12.5
     </footer>
   </div>
+
+  <script>
+    (function () {
+      let activeTier = "all";
+      let activeCat = "all";
+
+      const tierBtns = document.querySelectorAll("#tier-filters .filter-btn");
+      const catBtns = document.querySelectorAll("#cat-filters .filter-btn");
+      const items = document.querySelectorAll(".buff-item");
+      const groups = document.querySelectorAll(".category-group");
+      const countBadge = document.getElementById("visible-count");
+
+      function applyFilter() {
+        let shown = 0;
+
+        items.forEach((item) => {
+          const matchTier = activeTier === "all" || item.dataset.tier === activeTier;
+          const matchCat = activeCat === "all" || item.dataset.category === activeCat;
+          if (matchTier && matchCat) {
+            item.classList.remove("hidden");
+            shown++;
+          } else {
+            item.classList.add("hidden");
+          }
+        });
+
+        groups.forEach((group) => {
+          const visibleInGroup = group.querySelectorAll(".buff-item:not(.hidden)").length;
+          group.classList.toggle("hidden", visibleInGroup === 0);
+          const counter = group.querySelector(".category-count");
+          if (counter) counter.textContent = visibleInGroup + " Buff";
+        });
+
+        countBadge.textContent = "Menampilkan " + shown + " Buff";
+      }
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tierBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTier = btn.dataset.tier;
+          applyFilter();
+        });
+      });
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          catBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          applyFilter();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
